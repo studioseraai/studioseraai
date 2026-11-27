@@ -33,16 +33,41 @@ function arrange(arts:Artwork[]){
  }
  return assigned;
 }
-export default function LivingCollage({artworks,initialQuery='',initialArtist=''}:{artworks:Artwork[];initialQuery?:string;initialArtist?:string}){
+// Seeded shuffle keeps server rendering and hydration consistent, while each visit gets a fresh mix.
+// Prefer variety among the next few random candidates without excluding any artworks.
+function mixedOrder(arts:Artwork[],seed:number){
+ const pool=[...arts];let state=seed>>>0;
+ const random=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+ const mixed:Artwork[]=[];
+ const normalized=(s:string)=>s.trim().toLowerCase().replace(/\s*id\s*\d+\s*$/i,'');
+ while(pool.length){
+  const previous=mixed[mixed.length-1];
+  let chosen=0,best=Infinity;
+  for(let i=0;i<Math.min(12,pool.length);i++){
+   const candidate=pool[i];
+   const artist=normalized(candidate.artist||''),style=normalized(candidate.style||''),size=sizeGroup(candidate);
+   const penalty=previous?((artist&&artist===normalized(previous.artist||'')?4:0)+(style&&style===normalized(previous.style||'')?1:0)+(size&&size===sizeGroup(previous)?2:0)):0;
+   if(penalty<best){chosen=i;best=penalty;if(best===0)break;}
+  }
+  mixed.push(pool.splice(chosen,1)[0]);
+ }
+ return mixed;
+}
+export default function LivingCollage({artworks,initialQuery='',initialArtist='',shuffleSeed=0}:{artworks:Artwork[];initialQuery?:string;initialArtist?:string;shuffleSeed?:number}){
  const [imageRatios,setImageRatios]=useState<Record<number,number>>({});
- const [query,setQuery]=useState(initialQuery),[filters,setFilters]=useState<Record<FilterKey,string>>({medium:'',surface:'',style:'',theme:'',artist:initialArtist,status:''}),[size,setSize]=useState(''),[sort,setSort]=useState('featured'),[limit,setLimit]=useState(24),[view,setView]=useState<'collage'|'grid'>('collage');
+ const [query,setQuery]=useState(initialQuery),[filters,setFilters]=useState<Record<FilterKey,string>>({medium:'',surface:'',style:'',theme:'',artist:initialArtist,status:''}),[size,setSize]=useState(''),[sort,setSort]=useState('random'),[limit,setLimit]=useState(24),[view,setView]=useState<'collage'|'grid'>('collage');
  const options=(key:FilterKey)=>[...new Set(artworks.map(a=>a[key]).filter(Boolean))].sort();
- const result=useMemo(()=>artworks.filter(a=>{
+ const result=useMemo(()=>{
+ const matched=artworks.filter(a=>{
   if(query&&!([a.title,a.artist,a.medium,a.style,a.theme,a.surface,a.size].join(' ').toLowerCase().includes(query.toLowerCase())))return false;
   for(const k of Object.keys(filters) as FilterKey[]){if(filters[k]&&a[k]!==filters[k])return false;}
   return !size||sizeGroup(a)===size;
- }).sort((a,b)=>sort==='title'?a.title.localeCompare(b.title):sort==='artist'?a.artist.localeCompare(b.artist):sort==='newest'?b.id-a.id:Number(b.featured)-Number(a.featured)),[artworks,query,filters,size,sort]);
- const visible=useMemo(()=>view==='collage'?arrange(result.slice(0,limit)):result.slice(0,limit).map((art,i)=>({art,shape:orientation(art),frame:slots[i%slots.length].frame})),[result,limit,view]);
+ });
+ if(sort==='random')return mixedOrder(matched,shuffleSeed);
+ return matched.sort((a,b)=>sort==='title'?a.title.localeCompare(b.title):sort==='artist'?a.artist.localeCompare(b.artist):sort==='newest'?b.id-a.id:Number(b.featured)-Number(a.featured));
+ },[artworks,query,filters,size,sort,shuffleSeed]);
+ const visible=useMemo(()=>view==='collage'&&sort!=='random'?arrange(result.slice(0,limit)):result.slice(0,limit).map((art,i)=>({art,shape:orientation(art),frame:slots[i%slots.length].frame})),[result,limit,view,sort]);
  const setFilter=(key:FilterKey,v:string)=>{setFilters(prev=>({...prev,[key]:v}));setLimit(24);};
  const reset=()=>{setQuery('');setFilters({medium:'',surface:'',style:'',theme:'',artist:'',status:''});setSize('');setLimit(24);};
  const active=Boolean(query||size||Object.values(filters).some(Boolean));
@@ -64,7 +89,7 @@ export default function LivingCollage({artworks,initialQuery='',initialArtist=''
    <label className={styles.search}><Search size={16} aria-hidden="true"/><input type="search" aria-label="Search artworks and artists" placeholder="Search artworks, artists, or keywords..." value={query} onChange={e=>{setQuery(e.target.value);setLimit(24)}}/></label>
    <label className={styles.extra}><span className={styles.sr}>Artist</span><select aria-label="Filter by artist" value={filters.artist} onChange={e=>setFilter('artist',e.target.value)}><option value="">All artists</option>{options('artist').map(x=><option value={x} key={x}>{x}</option>)}</select></label>
    <label className={styles.extra}><span className={styles.sr}>Availability</span><select aria-label="Filter by availability" value={filters.status} onChange={e=>setFilter('status',e.target.value)}><option value="">All availability</option>{options('status').map(x=><option value={x} key={x}>{x}</option>)}</select></label>
-   <label className={styles.sort}><span className={styles.sr}>Sort artworks</span><select value={sort} aria-label="Sort artworks" onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="newest">Newest</option><option value="title">Title A–Z</option><option value="artist">Artist A–Z</option></select></label>
+   <label className={styles.sort}><span className={styles.sr}>Sort artworks</span><select value={sort} aria-label="Sort artworks" onChange={e=>{setSort(e.target.value);setLimit(24)}}><option value="random">Random</option><option value="featured">Featured</option><option value="newest">Newest</option><option value="title">Title A–Z</option><option value="artist">Artist A–Z</option></select></label>
    {active&&<button className={styles.clear} onClick={reset}>Clear filters <X size={13}/></button>}
   </div>
   {visible.length?<div className={view==='collage'?styles.collage:styles.grid} aria-label="Artwork collection">
