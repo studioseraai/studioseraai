@@ -9,7 +9,7 @@ export async function galleryBackend(path:string,init:RequestInit={},service:'pu
  const base=new URL(origin);if(base.protocol!=='https:')throw Error('Invalid gallery backend');
  const url=new URL(base.origin+'/functions/v1/'+service+'/'+path);
  const catalog=path==='catalog'&&(!init.method||init.method==='GET');
- const options={...init,headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`,...init.headers},...(catalog?{next:{revalidate:10}}:{cache:'no-store'})};
+ const options={...init,headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`,...init.headers},...(catalog?{next:{revalidate:10}}:{cache:'no-store' as const})};
  // A transient Supabase TLS reset should not blank the entire homepage.
  if(catalog){
   try{return await fetch(url,{...options,signal:AbortSignal.timeout(12000)});}
