@@ -1,5 +1,7 @@
 import 'server-only';
 import type {GalleryData} from './types';
+// Legacy inventory annotations are not artist identities.
+const isPlaceholderArtist=(name?:string)=>['sanat','blue'].includes((name||'').replace(/[\s"'()\\]/g,'').toLowerCase());
 
 // Cache only successful public catalog GET responses at the fetch layer.
 // Staff writes, inquiries, and artwork image responses remain uncached here.
@@ -26,7 +28,7 @@ export async function getGallery():Promise<GalleryData>{
   ]);
   if(!original.ok)throw Error('Public catalog failed');
   const data=await original.json() as GalleryData;
-  const base=(data.artworks||[]).map(a=>({...a,theme:a.theme||'',surface:a.surface||'',size:a.size||''}));
+  const base=(data.artworks||[]).map(a=>({...a,artist:isPlaceholderArtist(a.artist)?'':a.artist,theme:a.theme||'',surface:a.surface||'',size:a.size||''}));
   if(attributes?.ok){
    try{
     const payload=await attributes.json() as {attributes?:Array<{id:number;theme:string;style:string;surface:string;size:string;medium:string}>};
