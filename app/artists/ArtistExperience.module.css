@@ -76,8 +76,12 @@
 .noResults button:hover{background:#e8d2bd}
 @media(max-width:700px){.searchArea{gap:9px;margin:-14px auto 30px;padding:0}.searchBox{min-height:44px;padding:0 12px}.searchBox input{font-size:13px}.searchCount{min-width:56px;font-size:11px}}
 
-/* Static artist directory: three equal columns, in reading order. */
-.artistGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,34px);max-width:1080px;margin:0 auto;align-items:stretch}
-.artistGrid>.card{grid-column:auto;width:auto;min-width:0;min-height:clamp(150px,18vw,230px);aspect-ratio:4/3}
-@media(max-width:700px){.artistGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.artistGrid>.card{min-height:112px;aspect-ratio:4/3}}
-@media(max-width:360px){.artistGrid{gap:12px 10px}}
+/* Static artist directory: four equal square cards in reading order. */
+.artistGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.3vw,30px);max-width:1360px;margin:0 auto;align-items:start}
+.artistGrid>.card{box-sizing:border-box;grid-column:auto;width:100%;min-width:0;min-height:0;height:auto;aspect-ratio:1/1;padding:clamp(12px,1.6vw,24px) 10px}
+.artistGrid>.card:has(.artistPortrait){justify-content:flex-end;padding-bottom:clamp(25px,3vw,42px)}
+.artistGrid>.card .artistPortrait{object-fit:cover;object-position:center 34%}
+.artistGrid>.card .artistName{font-size:clamp(17px,1.75vw,29px)}
+.artistGrid>.card:has(.artistPortrait) .cardMark{margin-top:9px}
+@media(max-width:700px){.artistGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.artistGrid>.card{min-height:0;padding:12px 8px}.artistGrid>.card:has(.artistPortrait){padding-bottom:20px}.artistGrid>.card .artistName{font-size:clamp(15px,3.7vw,22px)}}
+@media(max-width:360px){.artistGrid{gap:12px 10px}.artistGrid>.card{min-height:0!important}}
