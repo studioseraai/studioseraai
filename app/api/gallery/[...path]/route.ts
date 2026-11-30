@@ -22,12 +22,13 @@ export async function POST(request:Request,{params}:{params:Promise<{path:string
    const secret=process.env.SERAAI_CONTACT_MAIL_SECRET;
    if(!secret)throw Error('Notification integration is not configured');
    const subjects=['General inquiry','Private viewing','Artwork inquiry','Collaboration','Other'];
-   const result=await fetch('https://seraai-mail.vercel.app/api/seraai/contact-notification',{
+   const result=await fetch('https://seraai-mail.vercel.app/mail/api/seraai/contact-notification',{
     method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+secret},
     body:JSON.stringify({name:b.name,email:b.email,phone:b.phone,message:b.message,subject:subjects.includes(b.subject)?b.subject:undefined,preferred_date:b.preferred_date||'',artwork_id:b.artwork_id||'',consent:b.consent}),
     cache:'no-store',redirect:'error',signal:AbortSignal.timeout(25000)
    });
    emailSent=result.ok;
+   if(!emailSent)console.error('Website inquiry mail endpoint returned status',result.status);
   }catch{ /* Never discard or retry a saved inquiry on a mail transport error. */ }
   if(!emailSent)console.error('Website inquiry saved; Gmail notification unavailable');
   return Response.json({ok:true,emailSent},{status:201,headers:{'Cache-Control':'no-store'}});
