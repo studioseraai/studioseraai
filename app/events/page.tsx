@@ -12,8 +12,8 @@ export const dynamic='force-dynamic';
 
 const covers:Record<string,{src:string;alt:string;date:string}>={
  'sm-naqvi-november-2026':{
-  src:'/gallery/naqvi-upcoming-exhibition.webp',
-  alt:'S. M. Naqvi seated in his art studio',
+  src:'/gallery/symphony-of-hues-exhibition.png',
+  alt:'Ribbon-cutting ceremony at The Symphony of Hues exhibition',
   date:'25 NOVEMBER 2026'
  },
  'an-ode-to-the-masters-2026':{
