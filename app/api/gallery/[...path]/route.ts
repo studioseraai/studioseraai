@@ -14,6 +14,24 @@ export async function POST(request:Request,{params}:{params:Promise<{path:string
  try{const raw=await request.text();if(raw.length>12000)return new Response('Request too large',{status:413});const b=JSON.parse(raw);
  const ip=request.headers.get('x-vercel-forwarded-for')||request.headers.get('x-forwarded-for')||'unknown';
  b.rateKey=createHash('sha256').update((process.env.SERAAI_BACKEND_TOKEN||'')+ip.split(',')[0]).digest('hex');
- const r=await galleryBackend('inquire',{method:'POST',body:JSON.stringify(b)});return new Response(r.body,{status:r.status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
+ const r=await galleryBackend('inquire',{method:'POST',body:JSON.stringify(b)});
+ // Preserve the durable inquiry even if the email provider is temporarily unavailable.
+ if(r.status===201){
+  let emailSent=false;
+  try{
+   const secret=process.env.SERAAI_CONTACT_MAIL_SECRET;
+   if(!secret)throw Error('Notification integration is not configured');
+   const subjects=['General inquiry','Private viewing','Artwork inquiry','Collaboration','Other'];
+   const result=await fetch('https://seraai-mail.vercel.app/api/seraai/contact-notification',{
+    method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+secret},
+    body:JSON.stringify({name:b.name,email:b.email,phone:b.phone,message:b.message,subject:subjects.includes(b.subject)?b.subject:undefined,preferred_date:b.preferred_date||'',artwork_id:b.artwork_id||'',consent:b.consent}),
+    cache:'no-store',redirect:'error',signal:AbortSignal.timeout(25000)
+   });
+   emailSent=result.ok;
+  }catch{ /* Never discard or retry a saved inquiry on a mail transport error. */ }
+  if(!emailSent)console.error('Website inquiry saved; Gmail notification unavailable');
+  return Response.json({ok:true,emailSent},{status:201,headers:{'Cache-Control':'no-store'}});
+ }
+ return new Response(r.body,{status:r.status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
  }catch{return Response.json({error:'Unable to send your inquiry. Please try again.'},{status:503});}
 }
