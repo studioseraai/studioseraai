@@ -2,7 +2,7 @@
 import {useMemo,useState} from 'react';
 import Link from 'next/link';
 import {Search,Grid2X2,Rows3,ChevronDown,ArrowRight,X} from 'lucide-react';
-import type {Artwork} from '../../lib/gallery/types';
+import {formatArtworkDimensions,type Artwork} from '../../lib/gallery/types';
 import styles from './LivingCollage.module.css';
 
 type FilterKey='medium'|'surface'|'style'|'theme'|'artist'|'status';
@@ -105,7 +105,7 @@ export default function LivingCollage({artworks,initialQuery='',initialArtist=''
       <strong>{art.title}</strong>
       <small>{art.artist||'Studio Seraai collection'}</small>
       <span className={styles.attributeLine}>{[art.medium,art.surface,art.style,art.theme].filter(Boolean).join(' · ')}</span>
-      <span className={styles.dimensionLine}>{Number(art.width)>0&&Number(art.height)>0?`${art.width} × ${art.height} ${art.dimensionUnit||'cm'}`:art.size||''}</span>
+      <span className={styles.dimensionLine}>{formatArtworkDimensions(art)}</span>
       <span className={styles.attributeLine}>Price: Contact with the gallery</span>
     </span>
    </Link>})}
