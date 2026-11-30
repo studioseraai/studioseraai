@@ -17,8 +17,12 @@
 .form>input:not([type=checkbox]),.form>select,.form>textarea{width:100%;border:1px solid #ceb4a1;border-radius:0;background:#fffdfb27;color:#30261e;padding:12px 14px;font:400 15px/1.35 var(--font-interface),Arial,sans-serif;margin:0 0 23px;min-height:44px;outline-offset:3px}
 .form>textarea{min-height:116px;resize:vertical}
 .form>input:focus-visible,.form>select:focus-visible,.form>textarea:focus-visible{outline:2px solid #a77545}
-.consent{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px;font:400 12px/1.55 var(--font-interface),Arial,sans-serif;color:#564537}
-.consent input{accent-color:#80502d;margin-top:3px;flex:none}
+.form>label.consent{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;text-align:left;margin:0 0 18px;font:400 12px/1.55 var(--font-interface,Arial),sans-serif;color:#564537;cursor:pointer}
+.form>label.consent>input[type=checkbox]{appearance:none!important;-webkit-appearance:none!important;display:inline-block!important;box-sizing:border-box;width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;max-width:20px!important;max-height:20px!important;flex:0 0 20px!important;margin:0!important;padding:0!important;border:1.5px solid #9b6e47!important;border-radius:4px!important;background:#fff9f1!important;box-shadow:none!important;cursor:pointer;outline-offset:3px;transition:background-color .15s,border-color .15s}
+.form>label.consent>input[type=checkbox]:checked{background:#88501e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 10 3.2 3.2L15 6.5' fill='none' stroke='%23fffaf4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px 16px no-repeat!important;border-color:#88501e!important}
+.form>label.consent>input[type=checkbox]:focus-visible{outline:2px solid #88501e!important}
+.form>label.consent>span{display:block;min-width:0;line-height:1.55}
+@media(prefers-reduced-motion:reduce){.form>label.consent>input[type=checkbox]{transition:none}}
 .consent a{text-decoration:underline;color:inherit}
 .honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .send{display:flex;align-items:center;justify-content:center;gap:15px;width:100%;min-height:51px;padding:13px 20px;background:#88501e;border:1px solid #88501e;border-radius:2px;color:#fffaf4;cursor:pointer;font:700 12px/1.3 var(--font-interface),Arial,sans-serif;letter-spacing:.15em;transition:background .2s}
