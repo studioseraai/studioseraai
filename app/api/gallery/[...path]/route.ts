@@ -71,7 +71,8 @@ async function submitPortfolio(request:Request){
   outbound.set('inquiry',JSON.stringify(payload));
   try{
    const result=await fetch('https://seraai-mail.vercel.app/mail/api/seraai/contact-notification',{method:'POST',headers:{Authorization:'Bearer '+secret},body:outbound,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(25000)});
-   if(result.ok&&(await result.json()).ok===true)return Response.json({ok:true,emailSent:true},{status:201,headers:{'Cache-Control':'no-store'}});
+   const receipt:unknown=await result.json();
+   if(result.ok&&typeof receipt==='object'&&receipt!==null&&'ok' in receipt&&receipt.ok===true)return Response.json({ok:true,emailSent:true},{status:201,headers:{'Cache-Control':'no-store'}});
   }catch{/* Do not claim successful document delivery. */}
   return Response.json({error:'Your inquiry was recorded, but the documents could not be confirmed as emailed. Please email studioseraai@gmail.com directly with your documents.',emailSent:false},{status:502});
  }catch{return Response.json({error:'Unable to submit your portfolio. Please try again.'},{status:503});}
