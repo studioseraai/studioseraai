@@ -44,8 +44,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{period?
    <div className={styles.waveLeft} aria-hidden="true"/>
    <div className={styles.waveRight} aria-hidden="true"/>
    <div className={styles.intro}>
-    <h1 id="exhibition-page-heading" className={styles.eyebrow}>THE EXHIBITIONS</h1>
-    <p className={styles.subtitle}>A journey through our past and upcoming exhibitions.</p>
+    <h1 id="exhibition-page-heading" className={styles.eyebrow}>The <em>Exhibitions</em></h1>
    </div>
    <div className={styles.list} id="exhibitions-list">
     {ordered.map((event,i)=>{
