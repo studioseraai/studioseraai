@@ -72,7 +72,7 @@ export default function LivingCollage({artworks,initialQuery='',initialArtist=''
  const reset=()=>{setQuery('');setFilters({medium:'',surface:'',style:'',theme:'',artist:'',status:''});setSize('');setLimit(24);};
  const active=Boolean(query||size||Object.values(filters).some(Boolean));
  return <div className={styles.page}>
-  <div className={styles.heading}><span className={styles.eyebrow}>THE COLLECTION</span><span className={styles.line} aria-hidden="true"/><h1>Artworks</h1><p>A Curated Selection from Studio Seraai</p></div>
+  <div className={styles.heading}><h1 id="artworks-heading">Artworks</h1></div>
   <div className={styles.tools}>
    <button className={styles.allButton} type="button" onClick={reset}>All Artworks</button>
    <div className={styles.filters} aria-label="Artwork filters">
@@ -109,7 +109,7 @@ export default function LivingCollage({artworks,initialQuery='',initialArtist=''
       <span className={styles.attributeLine}>Price: Contact with the gallery</span>
     </span>
    </Link>})}
-  </div>:<div className={styles.empty}><span className={styles.eyebrow}>THE COLLECTION</span><h2>{artworks.length?'No artworks match your selection.':'A collection, thoughtfully considered.'}</h2><p>{artworks.length?'Try another search or clear your filters.':'Our online selection is being curated. Contact the gallery to discover available works.'}</p><Link href="/contact">Inquire with the gallery <ArrowRight size={17}/></Link></div>}
+  </div>:<div className={styles.empty}><h2>{artworks.length?'No artworks match your selection.':'A collection, thoughtfully considered.'}</h2><p>{artworks.length?'Try another search or clear your filters.':'Our online selection is being curated. Contact the gallery to discover available works.'}</p><Link href="/contact">Inquire with the gallery <ArrowRight size={17}/></Link></div>}
   {result.length>limit&&<button className={styles.more} onClick={()=>setLimit(n=>n+24)}>Explore More Artworks <ArrowRight size={19}/></button>}
   {visible.length>0&&result.length<=limit&&<p className={styles.endNote}>EVERY WORK TELLS A STORY.</p>}
  </div>;
