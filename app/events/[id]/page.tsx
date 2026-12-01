@@ -1,7 +1,57 @@
-import Link from 'next/link';import {notFound} from 'next/navigation';import Shell from '../../gallery-components/shell';import {Intro} from '../../gallery-components/views';import {exhibitionLineup} from '../../gallery-components/exhibitionLineup';import {getGallery} from '../../../lib/gallery/server';
+import Link from 'next/link';
+import {notFound} from 'next/navigation';
+import Shell from '../../gallery-components/shell';
+import {Intro} from '../../gallery-components/views';
+import {exhibitionLineup} from '../../gallery-components/exhibitionLineup';
+import {getGallery} from '../../../lib/gallery/server';
+import type {GalleryEvent} from '../../../lib/gallery/types';
+import styles from './ExhibitionArchive.module.css';
+
 export const dynamic='force-dynamic';
 const exhibitionVideos:Record<string,string>={
  'an-ode-to-the-masters-2026':'https://youtu.be/27yBmWl3bnc?si=zziDX9Gm8YyOIiDo',
  'safar-e-khayal-2026':'https://youtu.be/4ZRPPLSi5Qw?si=GGBeNF2DbbvJq1ay'
 };
-export default async function Page({params}:{params:Promise<{id:string}>}){const {id}=await params;const data=await getGallery();if(data.unavailable)throw Error('Gallery unavailable');const e=exhibitionLineup(data.events).find(e=>e.id===id);if(!e)notFound();return <Shell><Intro label={e.category} title={e.title}/><section className="sg-light"><div className="sg-prose"><p className="sg-kicker">{new Date(e.starts_at).toLocaleDateString('en-GB',{dateStyle:'full',timeZone:'Asia/Karachi'})} · PKT</p><h2>{e.venue}</h2><p style={{whiteSpace:'pre-line'}}>{e.description}</p>{exhibitionVideos[e.id]&&<div style={{margin:"24px 0"}}><a className="sg-button" href={exhibitionVideos[e.id]} target="_blank" rel="noopener noreferrer">WATCH EXHIBITION VIDEO ON YOUTUBE ↗</a></div>}{!exhibitionVideos[e.id]&&<Link className="sg-button" href="/contact">INQUIRE ABOUT THIS EVENT ↗</Link>}</div></section></Shell>;}
+type ArchivePhoto={src:string;alt:string};
+const archiveLayouts:Record<string,{cover:ArchivePhoto;artist:string;date:string;photos:ArchivePhoto[]}>={
+ 'safar-e-khayal-2026':{
+  cover:{src:'/gallery/studio-seraai-event-safar-e-khayal.webp',alt:'Original Safar-e-Khayal exhibition cover'},
+  artist:'Irfan Ahmed — Solo Exhibition',
+  date:'05 — 09 September 2026',
+  photos:[]
+ }
+};
+function ExhibitionArchiveDetail({event,archive}:{event:GalleryEvent;archive:(typeof archiveLayouts)[string]}){
+ return <section className={styles.archive}><div className={styles.inner}>
+  <Link href="/events" className={styles.back}>← All Exhibitions</Link>
+  <header className={styles.header}>
+   <p className={styles.kicker}>{event.category} · {archive.date}</p>
+   <h1>{event.title}</h1>
+   <p className={styles.artist}>{archive.artist}</p>
+   <p className={styles.venue}>{event.venue}</p>
+  </header>
+  <figure className={styles.hero}><img src={archive.cover.src} alt={archive.cover.alt} fetchPriority="high"/></figure>
+  <section className={styles.section} aria-labelledby="exhibition-story">
+   <p className={styles.kicker}>01 / The Exhibition</p>
+   <h2 id="exhibition-story">About the exhibition.</h2>
+   <p className={styles.description}>{event.description}</p>
+  </section>
+  {archive.photos.length>0&&<section className={styles.section} aria-labelledby="exhibition-moments">
+   <p className={styles.kicker}>02 / Exhibition Moments</p>
+   <h2 id="exhibition-moments">Through the Lens.</h2>
+   <div className={styles.grid}>{archive.photos.map(photo=><a className={styles.photo} key={photo.src} href={photo.src} target="_blank" rel="noopener noreferrer"><img src={photo.src} alt={photo.alt} loading="lazy" decoding="async"/></a>)}</div>
+  </section>}
+  {exhibitionVideos[event.id]&&<section className={styles.section} aria-labelledby="exhibition-film">
+   <p className={styles.kicker}>{archive.photos.length>0?'03':'02'} / Exhibition Film</p>
+   <h2 id="exhibition-film">Relive the exhibition.</h2>
+   <a className={styles.film} href={exhibitionVideos[event.id]} target="_blank" rel="noopener noreferrer"><span>▶ &nbsp; Watch Exhibition Video on YouTube</span><strong aria-hidden="true">↗</strong></a>
+  </section>}
+ </div></section>;
+}
+export default async function Page({params}:{params:Promise<{id:string}>}){
+ const {id}=await params;const data=await getGallery();if(data.unavailable)throw Error('Gallery unavailable');
+ const e=exhibitionLineup(data.events).find(e=>e.id===id);if(!e)notFound();
+ const archive=archiveLayouts[e.id];
+ if(archive)return <Shell><ExhibitionArchiveDetail event={e} archive={archive}/></Shell>;
+ return <Shell><Intro label={e.category} title={e.title}/><section className="sg-light"><div className="sg-prose"><p className="sg-kicker">{new Date(e.starts_at).toLocaleDateString('en-GB',{dateStyle:'full',timeZone:'Asia/Karachi'})} · PKT</p><h2>{e.venue}</h2><p style={{whiteSpace:'pre-line'}}>{e.description}</p>{exhibitionVideos[e.id]&&<div style={{margin:"24px 0"}}><a className="sg-button" href={exhibitionVideos[e.id]} target="_blank" rel="noopener noreferrer">WATCH EXHIBITION VIDEO ON YOUTUBE ↗</a></div>}{!exhibitionVideos[e.id]&&<Link className="sg-button" href="/contact">INQUIRE ABOUT THIS EVENT ↗</Link>}</div></section></Shell>;
+}
