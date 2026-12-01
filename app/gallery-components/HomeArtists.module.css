@@ -63,3 +63,32 @@
 .section .right .description{color:#3f3933;line-height:1.65;overflow-wrap:normal}
 .section .right .cta{white-space:normal;text-align:left}
 @media(min-width:1001px){.section .right .eyebrow{font-size:clamp(40px,3.65vw,66px)}}
+
+/* Keep the original architectural backdrop, but confine the stonework to
+   the left display lane so neither the copy nor CTA crosses a stone edge.
+   The rightmost stone ends at ~42.4% of the source image width. At 74%
+   background width it ends at ~31.4% of the section, before the copy. */
+.section{
+ background-image:linear-gradient(90deg,transparent 60%,#f1e3d6 74%),url('/gallery/artists-stone-background.webp');
+ background-size:100% 100%,74% 100%;
+ background-position:center,left center;
+ background-repeat:no-repeat;
+ background-color:#f1e3d6;
+}
+.section .right{position:relative;min-width:0}
+.section .right .description{max-width:460px;text-wrap:pretty;line-height:1.65}
+@media(min-width:1001px){
+ .canvas{grid-template-columns:minmax(0,32fr) minmax(0,32fr) minmax(0,36fr)}
+ .section .right .eyebrow{font-size:clamp(38px,3.4vw,64px);line-height:1.1}
+ .section .right .description{font-size:clamp(16px,1.1vw,20px)}
+}
+@media(min-width:681px) and (max-width:1000px){
+ .section{background-image:linear-gradient(90deg,transparent 47%,#f1e3d6 64%),url('/gallery/artists-stone-background.webp');background-size:100% 100%,64% 100%}
+}
+@media(max-width:680px){
+ .section{--display-backdrop-height:clamp(275px,calc(72vw + 65px),420px);
+ background-image:linear-gradient(180deg,transparent 65%,#f1e3d6 100%),url('/gallery/artists-stone-background.webp');
+ background-size:100% var(--display-backdrop-height),100% var(--display-backdrop-height);
+ background-position:left top,left top}
+ .section .right .description{margin-inline:auto}
+}
