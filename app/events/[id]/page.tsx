@@ -14,7 +14,6 @@ const exhibitionVideos:Record<string,string>={
  'an-ode-to-the-masters-2026':'https://youtu.be/27yBmWl3bnc?si=zziDX9Gm8YyOIiDo',
  'safar-e-khayal-2026':'https://youtu.be/4ZRPPLSi5Qw?si=GGBeNF2DbbvJq1ay'
 };
-const instagramPosts:Record<string,string[]>={"safar-e-khayal-2026":["https://www.instagram.com/p/Dc-nQroDay2/","https://www.instagram.com/p/Dc-nx_mjfl6/","https://www.instagram.com/p/Dc-n5gyjclX/","https://www.instagram.com/p/Dc-n_qcjUAv/","https://www.instagram.com/p/Dc-oJw8DQ0J/","https://www.instagram.com/p/Dc-oUHnDSaE/","https://www.instagram.com/p/Dc-otHYjRwg/","https://www.instagram.com/p/Dc-o9KEDeLJ/","https://www.instagram.com/p/Dc-qil7DQtq/"],"an-ode-to-the-masters-2026":["https://www.instagram.com/p/DbweQRRDBwL/","https://www.instagram.com/p/DbwfTCbDJ_G/","https://www.instagram.com/p/DbwfasVjOCL/","https://www.instagram.com/p/DcTLSxtOaZb/","https://www.instagram.com/p/DcTM0blOB9t/","https://www.instagram.com/p/DcTNyS-uYxy/","https://www.instagram.com/p/DcTOXXFurSu/","https://www.instagram.com/p/DcTNYIqOkLI/","https://www.instagram.com/p/DbsXn8BjTwh/"],"sm-naqvi-november-2026":["https://www.instagram.com/p/DgFmDwTNaKS/","https://www.instagram.com/p/DgFm_n4DfXh/","https://www.instagram.com/p/DgIK6kPt0iS/","https://www.instagram.com/p/DgNC46pDSVE/","https://www.instagram.com/p/DgNDo36tmS8/","https://www.instagram.com/p/DgNPr7xjQkc/","https://www.instagram.com/p/DgXgnxot6GS/","https://www.instagram.com/p/DgXhuypDUdy/"]};
 type ArchivePhoto={src:string;alt:string};
 const archiveLayouts:Record<string,{cover:ArchivePhoto;artist:string;date:string;photos:ArchivePhoto[]}>={
  'sm-naqvi-november-2026':{
@@ -38,7 +37,7 @@ const archiveLayouts:Record<string,{cover:ArchivePhoto;artist:string;date:string
 };
 function ExhibitionArchiveDetail({event,archive,published}:{event:GalleryEvent;archive:(typeof archiveLayouts)[string];published:ExhibitionContent|null}){
  const photos=published?published.photos.map((p,i)=>({src:p.url,alt:event.title+' — exhibition photograph '+(i+1)})):archive.photos;
- const instagram=published?.instagram??instagramPosts[event.id]??[];
+ const instagram=published?.instagram??[];
  const video=published?.youtube??exhibitionVideos[event.id]??'';
  const cover=published?.coverUrl||archive.cover.src;
  return <section className={styles.archive}><div className={styles.inner}>
