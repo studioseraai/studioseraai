@@ -9,7 +9,7 @@ const shows=[
 export default function ExhibitionArchive(){
  return <section className={s.section} id="exhibitions" aria-labelledby="exhibitions-archive-title">
   <div className={s.heading}>
-   <h2 id="exhibitions-archive-title" className={s.kicker}>EXHIBITIONS</h2>
+   <h2 id="exhibitions-archive-title" className={s.kicker}>Exhibitions</h2>
   </div>
   <div className={s.cards}>
    {shows.map(show=><Link key={show.id} className={s.card} href={show.href} aria-label={'View exhibition: '+show.title} title={'View '+show.title}>
