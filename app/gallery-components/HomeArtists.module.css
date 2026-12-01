@@ -1,4 +1,4 @@
-.section{position:relative;isolation:isolate;overflow:hidden;background:#f7f2ec;color:#24201d;border-top:1px solid #e9e1d7}
+.section{position:relative;isolation:isolate;overflow:hidden;background:#f1e4da url('/gallery/artists-stone-background.webp') center center/cover no-repeat;color:#24201d;border-top:1px solid #e9e1d7}
 .canvas{display:grid;grid-template-columns:minmax(0,30fr) minmax(0,35fr) minmax(0,35fr);align-items:center;gap:clamp(16px,2.8vw,48px);max-width:1720px;margin:0 auto;padding:clamp(28px,3vw,55px) 5.5%;min-height:clamp(280px,25vw,440px)}
 .canvas[data-portraits="false"]{grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
 .left{position:relative;align-self:stretch;min-height:clamp(220px,21vw,370px);display:grid;place-items:center}

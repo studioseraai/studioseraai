@@ -1,4 +1,4 @@
-.section{position:relative;isolation:isolate;overflow:hidden;padding:clamp(24px,2.7vw,46px) 5.5% clamp(30px,4vw,68px);background:#f7f2ec;color:#24201d;border-top:1px solid #e7ded5}
+.section{position:relative;isolation:isolate;overflow:hidden;padding:clamp(24px,2.7vw,46px) 5.5% clamp(30px,4vw,68px);background:linear-gradient(160deg,#e8d8c9,#f5e9df 52%,#e3cdbb);color:#24201d;border-top:1px solid #e7ded5}
 .heading{max-width:1600px;margin:0 auto 20px;display:flex;align-items:center;gap:24px}
 .kicker,.all{margin:0;font:600 clamp(11px,.85vw,14px)/1.5 var(--font-interface),Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}
 .kicker{color:#302820;white-space:nowrap}
