@@ -24,13 +24,12 @@ export default function PrivateViewing() {
     <section ref={sectionRef} className={s.section} data-motion={motionReady?(entered?'visible':'pending'):'off'} aria-labelledby="private-viewing-heading">
       <div className={s.inner}>
         <div className={s.copy}>
-          <div className={s.eyebrow}><span>STUDIO SERAAI</span><span className={s.eyebrowRule} aria-hidden="true" /></div>
           <h2 id="private-viewing-heading">Private Viewing &amp; <em>Art Visualization</em></h2>
           <div className={s.rule} aria-hidden="true" />
           <p className={s.description}>
             Studio Seraai can visit your home or welcome you to the studio to help you preview how selected artworks will look in your space.
           </p>
-          <Link className={s.cta} href="/contact?viewing=1">
+          <Link className={s.cta} href="/contact?viewing=1#contact-form">
             <span>Request a Private Viewing</span><ArrowRight aria-hidden="true" size={23}/>
           </Link>
         </div>
