@@ -38,3 +38,15 @@
  .cards{gap:20px}
  .card{aspect-ratio:1.55/1;min-height:230px}
 }
+
+/* Three independent image-only exhibition links, separated by visible gallery gutters. */
+.section .heading{width:100%;max-width:1720px;align-items:center;margin:0 auto clamp(24px,2.5vw,44px)}
+.section .heading .kicker{font:400 clamp(34px,3.4vw,62px)/1.12 var(--font-display),Georgia,serif;letter-spacing:-.025em;color:#302820}
+.section .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:1720px;gap:clamp(18px,1.65vw,32px);align-items:stretch}
+.section .cards>.card{position:relative;display:block;min-width:0;width:100%;min-height:0;height:auto;aspect-ratio:1.5/1;overflow:hidden;border-radius:6px;box-shadow:0 5px 18px #36251a19;cursor:pointer;isolation:isolate}
+.section .cards>.card>.cover{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:100%;object-fit:cover}
+.section .cards>.card:hover>.cover{transform:scale(1.035)}
+.section .cards>.card:focus-visible{outline:3px solid #88501e;outline-offset:4px}
+@media(max-width:1000px) and (min-width:681px){.section .cards{gap:14px}.section .cards>.card{aspect-ratio:1.2/1}.section .heading .kicker{font-size:36px}}
+@media(max-width:680px){.section .heading .kicker{font-size:clamp(25px,6.5vw,37px)}.section .heading{gap:10px;flex-wrap:wrap}.section .cards{grid-template-columns:1fr;gap:20px}.section .cards>.card{aspect-ratio:1.55/1}.section .all{font-size:10px;letter-spacing:.07em}}
+@media(prefers-reduced-motion:reduce){.section .cards>.card:hover>.cover{transform:none}}

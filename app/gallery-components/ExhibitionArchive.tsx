@@ -9,13 +9,13 @@ const shows=[
 export default function ExhibitionArchive(){
  return <section className={s.section} id="exhibitions" aria-labelledby="exhibitions-archive-title">
   <div className={s.heading}>
-   <h2 id="exhibitions-archive-title" className={s.kicker}>Previous Exhibitions</h2>
+   <h2 id="exhibitions-archive-title" className={s.kicker}>EXHIBITIONS</h2>
    <span className={s.rule} aria-hidden="true"/>
-   <Link href="/events?period=past#exhibitions-list" className={s.all}>View All Exhibitions <span aria-hidden="true">→</span></Link>
+   <Link href="/events" className={s.all}>View All Exhibitions <span aria-hidden="true">→</span></Link>
   </div>
   <div className={s.cards}>
-   {shows.map(show=><Link key={show.id} className={s.card} href={show.href} aria-label={'View exhibition: '+show.title}>
-    <img className={s.cover} src={show.image} alt="" style={{objectPosition:show.position}} loading="lazy" decoding="async"/>
+   {shows.map(show=><Link key={show.id} className={s.card} href={show.href} aria-label={'View exhibition: '+show.title} title={'View '+show.title}>
+    <img className={s.cover} src={show.image} alt={show.title+" exhibition cover"} style={{objectPosition:show.position}} loading="lazy" decoding="async"/>
    </Link>)}
   </div>
  </section>
