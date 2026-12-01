@@ -70,7 +70,7 @@ export default function Page(){
     <p>We invite and encourage all serious artists to join hands with us and exhibit their works. We endeavour to support artists so our interactions breed respect, economic benefit and professional progression.</p>
     <p>For us, art connects people, tells stories and makes a space alive. We look forward to exhibiting original works by established and emerging artists across styles and mediums, and helping work created with passion and intent find the love and care it deserves.</p>
     <p>We intend to break the economic shackles in which many Pakistani artists find themselves.</p>
-    <Link className={s.cta} href="/contact?subject=Collaboration">SUBMIT YOUR PORTFOLIO <ArrowUpRight aria-hidden="true" size={17}/></Link>
+    <Link className={s.cta} href="/contact?subject=Artist%20portfolio#contact-form">SUBMIT YOUR PORTFOLIO <ArrowUpRight aria-hidden="true" size={17}/></Link>
    </div>
    <div className={s.criteria}>
     <p className={s.kicker}>WHAT WE ARE LOOKING FOR</p>

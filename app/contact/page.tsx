@@ -4,7 +4,7 @@ import ContactV4Form from './ContactV4Form';
 import s from './ContactV4.module.css';
 
 export const metadata={title:'Contact & Private Viewings — Studio Seraai'};
-export default async function Page({searchParams}:{searchParams:Promise<{artwork?:string;viewing?:string}>}){
+export default async function Page({searchParams}:{searchParams:Promise<{artwork?:string;viewing?:string;subject?:string}>}){
   const q=await searchParams;
   return <Shell>
     <section className={s.hero} aria-labelledby="contact-title">
@@ -40,7 +40,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{artwork
           </div>
         </div>
         <div className={s.divider} aria-hidden="true"/>
-        <div className={s.formWrap}><ContactV4Form selectedArtwork={q.artwork} viewing={q.viewing==='1'}/></div>
+        <div className={s.formWrap} id="contact-form"><ContactV4Form selectedArtwork={q.artwork} viewing={q.viewing==='1'} initialSubject={q.subject}/></div>
       </div>
     </section>
     <section className={s.visit} aria-labelledby="visit-heading">
