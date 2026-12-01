@@ -218,3 +218,13 @@
 }
 @media(max-width:380px){.stage{grid-template-columns:34px minmax(0,1fr) 34px;padding:0 5px;gap:4px}.arrow{width:32px;height:32px}.section .frameChoice{font-size:9px}.section .frameChoice i{width:13px;height:13px}}
 @media(prefers-reduced-motion:reduce){.section .centerImage{animation:none}.section .preview,.section .fixedFrame{transition:none}}
+
+/* Compact collection canvas; keep the plaster background and section wave full bleed. */
+@media(min-width:1101px){
+ .section .stage{width:82%;max-width:1320px}
+ .section .footer{width:82%;max-width:1320px}
+}
+@media(min-width:701px) and (max-width:1100px){
+ .section .stage{width:90%;max-width:100%}
+ .section .footer{width:90%}
+}
