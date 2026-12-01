@@ -145,3 +145,18 @@
  .frameChoice i{width:10px;height:10px}
  .progress{width:64px}
 }
+
+/* A generous gallery stage, without the previous forced 800px minimum. */
+@media(min-width:1001px){
+ .section{min-height:clamp(650px,48vw,750px);padding:30px 0 52px;display:flex;flex-direction:column;justify-content:center}
+ .intro{margin-bottom:16px}
+ .intro h2{font-size:clamp(48px,3.8vw,68px);line-height:1.02}
+ .kicker{margin-bottom:8px}
+ .description{margin-top:10px}
+ .stage{width:94%;max-width:1740px;padding:0;grid-template-columns:52px minmax(0,1fr) minmax(360px,30vw) minmax(0,1fr) 52px;gap:clamp(10px,1vw,18px)}
+ .footer{gap:9px;margin-top:8px}
+ .caption{margin-top:10px}
+ .cta{padding-block:10px}
+}
+@media(min-width:701px) and (max-width:1000px){.section{min-height:0;padding:38px 0 52px}.stage{width:96%;padding:0 8px}}
+@media(max-width:700px){.section{min-height:0;padding-bottom:52px}}

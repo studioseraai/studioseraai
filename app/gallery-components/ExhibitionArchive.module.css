@@ -14,3 +14,13 @@
 @media(max-width:1000px){.card{aspect-ratio:1.55;min-height:230px}}
 @media(max-width:680px){.section{padding:28px 6% 36px}.heading{gap:8px;flex-wrap:wrap;margin-bottom:18px;justify-content:space-between}.heading .rule{display:none}.kicker,.all{letter-spacing:.07em;font-size:11px}.all{gap:5px}.cards{grid-template-columns:1fr;gap:14px}.card{aspect-ratio:1.85;min-height:220px}}
 @media(prefers-reduced-motion:reduce){.cover{transition:none}}
+
+/* Equal cover cards and a concise archive band; all links stay unchanged. */
+@media(min-width:1001px){
+ .section{min-height:clamp(350px,26vw,420px);padding:32px 5% 48px;display:flex;flex-direction:column;justify-content:center}
+ .heading,.cards{width:100%;max-width:1600px}
+ .heading{margin-bottom:22px}
+ .card{min-height:225px;aspect-ratio:2.15/1}
+}
+@media(min-width:681px) and (max-width:1000px){.section{padding:30px 5% 42px}.card{min-height:0;aspect-ratio:1.6}}
+@media(max-width:680px){.section{padding-bottom:42px}}

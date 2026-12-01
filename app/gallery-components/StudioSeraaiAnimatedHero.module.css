@@ -214,3 +214,10 @@
 @media (max-width:360px) {
   .cube { width:112px; }
 }
+
+/* Match the final navigation height without cropping the gallery composition. */
+@media(min-width:1001px){.hero{height:calc(100svh - 80px);min-height:clamp(520px,65svh,690px)}}
+@media(min-width:651px) and (max-width:1000px){.hero{height:calc(100svh - 76px);min-height:580px}}
+@media(max-width:650px){.hero{height:calc(100svh - 76px);min-height:640px}}
+@media(max-width:520px){.hero{height:calc(100svh - 68px);min-height:640px}}
+@media(max-width:650px) and (max-height:740px){.hero{min-height:660px}}

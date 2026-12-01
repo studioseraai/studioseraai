@@ -71,3 +71,6 @@
  text-shadow:-2px -1px 0 #25f4ee,2px 1px 0 #fe2c55;
 }
 @media(prefers-reduced-motion:reduce){.social a,.social a:is(:hover,:focus-visible){transition:none;transform:none}}
+
+/* Compact site footer, with the same 88% alignment as the homepage features. */
+@media(min-width:1001px){.glass{padding:25px 6% 18px;min-height:200px}.top{max-width:1600px;margin:0 auto;gap:30px}.rule{max-width:1600px;margin:18px auto 10px}.lower{max-width:1600px;margin:0 auto}}
