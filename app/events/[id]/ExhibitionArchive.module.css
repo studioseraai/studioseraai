@@ -55,3 +55,6 @@
 .archive .collectionButton:focus-visible{outline:2px solid #a47147;outline-offset:4px}
 @media(max-width:520px){.archive .collectionButton{font-size:12px;letter-spacing:.035em;padding:13px 17px;margin-top:20px}}
 @media(prefers-reduced-motion:reduce){.archive .collectionButton{transition:none}}
+
+/* Position responsive Next Image fill elements inside the existing photo frames. */
+.hero,.photo{position:relative}

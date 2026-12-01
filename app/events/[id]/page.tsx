@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import {notFound} from 'next/navigation';
 import Shell from '../../gallery-components/shell';
 import {Intro} from '../../gallery-components/views';
@@ -7,9 +8,9 @@ import {getGallery} from '../../../lib/gallery/server';
 import type {GalleryEvent} from '../../../lib/gallery/types';
 import styles from './ExhibitionArchive.module.css';
 import InstagramGallery from './InstagramGallery';
-import {getExhibitionContent,type ExhibitionContent} from '../../../lib/gallery/exhibition-content';
+import {getExhibitionContent,getExhibitionEvents,canOptimizeExhibitionImage,type ExhibitionContent} from '../../../lib/gallery/exhibition-content';
 
-export const dynamic='force-dynamic';
+export const revalidate=60;
 const exhibitionVideos:Record<string,string>={
  'an-ode-to-the-masters-2026':'https://youtu.be/27yBmWl3bnc?si=zziDX9Gm8YyOIiDo',
  'safar-e-khayal-2026':'https://youtu.be/4ZRPPLSi5Qw?si=GGBeNF2DbbvJq1ay'
@@ -50,17 +51,17 @@ function ExhibitionArchiveDetail({event,archive,published,collectionArtist}:{eve
    <p className={styles.artist}>{archive.artist}</p>
    <p className={styles.venue}>{event.venue}</p>
   </div>
-  <figure className={styles.hero}><img src={cover} alt={archive.cover.alt} fetchPriority="high"/></figure>
+  <figure className={styles.hero}><Image src={cover} alt={archive.cover.alt} fill sizes="(max-width:900px) 92vw, min(90vw,1680px)" unoptimized={!canOptimizeExhibitionImage(cover)} loading="eager" fetchPriority="high"/></figure>
   <section className={styles.section} aria-labelledby="exhibition-story">
    <p className={styles.kicker}>01 / The Exhibition</p>
    <h2 id="exhibition-story">About the exhibition.</h2>
    <p className={styles.description}>{event.description}</p>
-   {archive.collectionArtist&&collectionArtist&&<Link className={styles.collectionButton} href={'/collections?artist='+encodeURIComponent(collectionArtist)}>SHOW {archive.collectionArtist.toUpperCase()}’S COLLECTION <span aria-hidden="true">→</span></Link>}
+   {archive.collectionArtist&&collectionArtist&&<Link className={styles.collectionButton} href={'/collections?artist='+encodeURIComponent(collectionArtist)} prefetch={false}>SHOW {archive.collectionArtist.toUpperCase()}’S COLLECTION <span aria-hidden="true">→</span></Link>}
   </section>
   {photos.length>0&&<section className={styles.section} aria-labelledby="exhibition-moments">
    <p className={styles.kicker}>02 / Exhibition Moments</p>
    <h2 id="exhibition-moments">Through the Lens.</h2>
-   <div className={styles.grid}>{photos.map(photo=><a className={styles.photo} key={photo.src} href={photo.src} target="_blank" rel="noopener noreferrer"><img src={photo.src} alt={photo.alt} loading="lazy" decoding="async"/></a>)}</div>
+   <div className={styles.grid}>{photos.map(photo=><a className={styles.photo} key={photo.src} href={photo.src} target="_blank" rel="noopener noreferrer"><Image src={photo.src} alt={photo.alt} fill sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, min(46vw,840px)" unoptimized={!canOptimizeExhibitionImage(photo.src)} loading="lazy" decoding="async"/></a>)}</div>
   </section>}
   {instagram.length>0&&<section className={styles.section} style={{maxWidth:'1080px'}} aria-labelledby="exhibition-instagram">
    <p className={styles.kicker}>{photos.length>0?'03 / On Instagram':'02 / Exhibition Moments'}</p>
@@ -75,14 +76,13 @@ function ExhibitionArchiveDetail({event,archive,published,collectionArtist}:{eve
  </div></section>;
 }
 export default async function Page({params}:{params:Promise<{id:string}>}){
- const {id}=await params;const [data,published]=await Promise.all([getGallery(),getExhibitionContent(id)]);if(data.unavailable)throw Error('Gallery unavailable');
- const e=exhibitionLineup(data.events).find(e=>e.id===id);if(!e)notFound();
+ const {id}=await params;const [liveEvents,published]=await Promise.all([getExhibitionEvents(),getExhibitionContent(id)]);
+ const fallback=liveEvents===null?await getGallery():null;
+ const e=exhibitionLineup(liveEvents??fallback?.events??[]).find(e=>e.id===id);if(!e){if(fallback?.unavailable)throw Error('Gallery unavailable');notFound();}
  const archive=archiveLayouts[e.id];
  if(archive){
-  // Resolve the exact inventory spelling for the existing artist filter.
-  const normalize=(value:string)=>value.toLowerCase().replace(/[^a-z0-9]/g,'');
-  const requested=archive.collectionArtist;
-  const collectionArtist=requested?(data.artworks.find(work=>normalize(work.artist||'')===normalize(requested))?.artist||requested):undefined;
+  // The collection route resolves the exact inventory spelling on arrival.
+  const collectionArtist=archive.collectionArtist;
   return <Shell><ExhibitionArchiveDetail event={e} archive={archive} published={published} collectionArtist={collectionArtist}/></Shell>;
  }
  return <Shell><Intro label={e.category} title={e.title}/><section className="sg-light"><div className="sg-prose"><p className="sg-kicker">{new Date(e.starts_at).toLocaleDateString('en-GB',{dateStyle:'full',timeZone:'Asia/Karachi'})} · PKT</p><h2>{e.venue}</h2><p style={{whiteSpace:'pre-line'}}>{e.description}</p>{exhibitionVideos[e.id]&&<div style={{margin:"24px 0"}}><a className="sg-button" href={exhibitionVideos[e.id]} target="_blank" rel="noopener noreferrer">WATCH EXHIBITION VIDEO ON YOUTUBE ↗</a></div>}{!exhibitionVideos[e.id]&&<Link className="sg-button" href="/contact">INQUIRE ABOUT THIS EVENT ↗</Link>}</div></section></Shell>;

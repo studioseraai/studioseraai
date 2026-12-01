@@ -1,15 +1,16 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import Shell from '../gallery-components/shell';
 import {exhibitionLineup} from '../gallery-components/exhibitionLineup';
 import {getGallery} from '../../lib/gallery/server';
-import {getExhibitionContent} from '../../lib/gallery/exhibition-content';
+import {getExhibitionContent,getExhibitionEvents,canOptimizeExhibitionImage} from '../../lib/gallery/exhibition-content';
 import styles from './ExhibitionsEditorial.module.css';
 
 export const metadata={
  title:'Exhibitions — Studio Seraai',
  description:'Discover past and upcoming exhibitions from Studio Seraai, Karachi.'
 };
-export const dynamic='force-dynamic';
+export const revalidate=60;
 
 const covers:Record<string,{src:string;alt:string;date:string}>={
  'sm-naqvi-november-2026':{
@@ -30,10 +31,10 @@ const covers:Record<string,{src:string;alt:string;date:string}>={
 };
 
 export default async function Page({searchParams}:{searchParams:Promise<{period?:string}>}){
- const [data,liveCovers]=await Promise.all([getGallery(),Promise.all(Object.keys(covers).map(async id=>[id,(await getExhibitionContent(id))?.coverUrl] as const))]);
+ const [liveEvents,liveCovers]=await Promise.all([getExhibitionEvents(),Promise.all(Object.keys(covers).map(async id=>[id,(await getExhibitionContent(id,'cover'))?.coverUrl] as const))]);
  const coverOverrides=new Map(liveCovers);
- const events=exhibitionLineup(data.events);
- const now=data.now||Date.now();
+ const events=exhibitionLineup(liveEvents??(await getGallery()).events);
+ const now=Date.now();
  const past=events.filter(e=>Date.parse(e.starts_at)<now).sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at));
  const future=events.filter(e=>Date.parse(e.starts_at)>=now).sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at));
  const {period}=await searchParams;
@@ -52,17 +53,18 @@ export default async function Page({searchParams}:{searchParams:Promise<{period?
      const cover=covers[event.id];
      const date=cover?.date||new Date(event.starts_at).toLocaleDateString('en-GB',{timeZone:'Asia/Karachi',day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
      const href='/events/'+encodeURIComponent(event.id);
+     const src=cover?(coverOverrides.get(event.id)||cover.src):'';
      return <article key={event.id} className={styles.row} data-upcoming={upcoming}>
-      <Link href={href} className={styles.coverLink} aria-label={'View '+event.title}>
-       {cover?<img src={coverOverrides.get(event.id)||cover.src} alt={cover.alt} className={styles.cover} loading={i<2?'eager':'lazy'}/>:<div className={styles.futureCover} aria-hidden="true"><span>STUDIO SERAAI</span><strong>{upcoming?'THE NEXT CHAPTER':'EXHIBITION ARCHIVE'}</strong></div>}
+      <Link href={href} prefetch={false} className={styles.coverLink} aria-label={'View '+event.title}>
+       {cover?<Image src={src} alt={cover.alt} width={1200} height={800} sizes="(max-width:620px) 94vw, (max-width:960px) 34vw, min(32vw,510px)" unoptimized={!canOptimizeExhibitionImage(src)} className={styles.cover} loading={i===0?'eager':'lazy'} fetchPriority={i===0?'high':'auto'}/>:<div className={styles.futureCover} aria-hidden="true"><span>STUDIO SERAAI</span><strong>{upcoming?'THE NEXT CHAPTER':'EXHIBITION ARCHIVE'}</strong></div>}
       </Link>
       <div className={styles.details}>
        <p className={styles.type}>{upcoming?'UPCOMING EXHIBITION':'PAST EXHIBITION'}</p>
-       <h2><Link href={href}>{event.title}</Link></h2>
+       <h2><Link href={href} prefetch={false}>{event.title}</Link></h2>
        <p className={styles.date}>{date}</p>
        {upcoming&&<span className={styles.soon}>COMING SOON</span>}
       </div>
-      <Link href={href} className={styles.action}>View Details <span aria-hidden="true">→</span></Link>
+      <Link href={href} prefetch={false} className={styles.action}>View Details <span aria-hidden="true">→</span></Link>
      </article>;
     })}
     {!ordered.length&&<div className={styles.empty}><p>Exhibition announcements are being prepared.</p><Link href="/contact">Contact the gallery →</Link></div>}
