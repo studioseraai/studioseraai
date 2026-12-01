@@ -13,7 +13,7 @@ const exhibitionVideos:Record<string,string>={
  'an-ode-to-the-masters-2026':'https://youtu.be/27yBmWl3bnc?si=zziDX9Gm8YyOIiDo',
  'safar-e-khayal-2026':'https://youtu.be/4ZRPPLSi5Qw?si=GGBeNF2DbbvJq1ay'
 };
-const instagramPosts:Record<string,string[]>={'safar-e-khayal-2026':["https://www.instagram.com/p/Dc-nQroDay2/","https://www.instagram.com/p/Dc-nx_mjfl6/","https://www.instagram.com/p/Dc-n5gyjclX/","https://www.instagram.com/p/Dc-n_qcjUAv/","https://www.instagram.com/p/Dc-oJw8DQ0J/","https://www.instagram.com/p/Dc-oUHnDSaE/","https://www.instagram.com/p/Dc-otHYjRwg/","https://www.instagram.com/p/Dc-o9KEDeLJ/"]};
+const instagramPosts:Record<string,string[]>={'safar-e-khayal-2026':["https://www.instagram.com/p/Dc-nQroDay2/","https://www.instagram.com/p/Dc-nx_mjfl6/","https://www.instagram.com/p/Dc-n5gyjclX/","https://www.instagram.com/p/Dc-n_qcjUAv/","https://www.instagram.com/p/Dc-oJw8DQ0J/","https://www.instagram.com/p/Dc-oUHnDSaE/","https://www.instagram.com/p/Dc-otHYjRwg/","https://www.instagram.com/p/Dc-o9KEDeLJ/","https://www.instagram.com/p/Dc-qil7DQtq/"]};
 type ArchivePhoto={src:string;alt:string};
 const archiveLayouts:Record<string,{cover:ArchivePhoto;artist:string;date:string;photos:ArchivePhoto[]}>={
  'safar-e-khayal-2026':{
