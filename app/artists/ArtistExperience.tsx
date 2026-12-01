@@ -15,8 +15,7 @@ export default function ArtistExperience({artists}:{artists:ArtistEntry[]}){
  },[artists,query]);
  return <div className={s.page}>
   <section className={s.directory} id="artist-directory" aria-labelledby="directory-heading">
-   <div className={s.directoryHeading}><span aria-hidden="true"/><h1 id="directory-heading">Featured <em>Artists</em></h1><span aria-hidden="true"/></div>
-   <p className={s.directoryIntro}>Discover the artists behind our collection, from emerging voices to established masters.</p>
+   <div className={s.directoryHeading}><h1 id="directory-heading">Featured <em>Artists</em></h1></div>
    <div className={s.searchArea}>
     <label className={s.searchBox}>
      <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
@@ -35,7 +34,7 @@ export default function ArtistExperience({artists}:{artists:ArtistEntry[]}){
         key={artist.name}
         role="listitem"
         aria-label={'Explore artworks by '+artist.name}>
-        {artist.photoId&&<Image className={s.artistPortrait} src={'/api/gallery/image/'+encodeURIComponent(artist.photoId)} alt="" fill sizes="(max-width: 700px) 45vw, (max-width: 1500px) 22vw, 320px" loading={index<4?'eager':'lazy'}/>}
+        {artist.photoId&&<Image className={s.artistPortrait} src={'/api/gallery/image/'+encodeURIComponent(artist.photoId)} alt="" fill sizes="(max-width: 700px) 45vw, (max-width: 1100px) 22vw, 15vw" loading={index<6?'eager':'lazy'}/>}
         {artist.photoId&&<span className={s.portraitShade} aria-hidden="true"/>}
         <span className={s.paper} aria-hidden="true"/>
         <span className={s.artistName}>{artist.name}</span>

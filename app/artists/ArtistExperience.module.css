@@ -106,3 +106,14 @@
  .directory .artistGrid>.card .artistName{font-size:clamp(15px,3.8vw,22px)}
  .directory .searchCount{font-size:11px}
 }
+
+/* Master heading and expanded artist directory: six portraits across on desktop. */
+.directory .directoryHeading{margin:0 auto clamp(22px,2.5vw,40px);display:block;text-align:center}
+.directory .directoryHeading h1:global(#directory-heading){font-family:var(--font-display,Georgia),Georgia,serif!important;font-size:clamp(43px,4.2vw,74px)!important;font-weight:400!important;font-style:normal!important;line-height:1.04!important;letter-spacing:-.045em!important;color:#33251e!important;text-align:center;text-transform:none!important;margin:0!important;padding:0}
+.directory .directoryHeading h1:global(#directory-heading)>em{font-family:inherit!important;font-size:inherit!important;font-weight:400!important;font-style:italic!important;line-height:inherit!important;letter-spacing:inherit!important;color:#a36b40!important}
+.directory .artistGrid{grid-template-columns:repeat(6,minmax(0,1fr));width:100%;max-width:none;gap:clamp(14px,1.35vw,26px)}
+.directory .artistGrid>.card .artistName{font-size:clamp(17px,1.35vw,25px);overflow-wrap:anywhere}
+.directory .artistGrid>.card:has(.artistPortrait){padding-bottom:clamp(22px,2vw,35px)}
+@media(min-width:1101px){.directory{padding-inline:4%}}
+@media(min-width:701px) and (max-width:1100px){.directory{padding-inline:4%}.directory .artistGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.directory .artistGrid>.card .artistName{font-size:clamp(16px,2vw,23px)}}
+@media(max-width:700px){.directory .directoryHeading{margin-bottom:24px}.directory .directoryHeading h1:global(#directory-heading){font-size:clamp(36px,9.1vw,50px)!important}.directory .artistGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.directory .artistGrid>.card .artistName{font-size:clamp(15px,3.8vw,22px)}.directory .artistGrid>.card:has(.artistPortrait){padding-bottom:20px}}
