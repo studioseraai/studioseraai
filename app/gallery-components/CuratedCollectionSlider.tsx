@@ -53,7 +53,7 @@ export default function CuratedCollectionSlider({artworks,selectedArtworkIds}:{a
  const h=Number.parseFloat(String(active?.height??''));
  const recordedRatio=Number.isFinite(w)&&Number.isFinite(h)&&w>0&&h>0?w/h:1;
  const ratio=(active?imageRatios[active.id]:undefined)||recordedRatio;
- const stageStyle={'--art-ratio':ratio,'--center-width':Math.min(500,440*ratio)+'px','--tablet-width':Math.min(360,350*ratio)+'px','--mobile-width':Math.min(420,320*ratio)+'px'} as CSSProperties;
+ const stageStyle={'--art-ratio':ratio,'--center-width':Math.min(450,345*ratio)+'px','--tablet-width':Math.min(340,290*ratio)+'px','--mobile-width':Math.min(400,280*ratio)+'px'} as CSSProperties;
  const rememberImageRatio=(id:number,img:HTMLImageElement)=>{
   const next=img.naturalWidth/img.naturalHeight;
   if(Number.isFinite(next)&&next>0)setImageRatios(previous=>previous[id]===next?previous:{...previous,[id]:next});
