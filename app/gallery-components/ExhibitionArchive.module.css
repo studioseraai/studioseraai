@@ -15,12 +15,26 @@
 @media(max-width:680px){.section{padding:28px 6% 36px}.heading{gap:8px;flex-wrap:wrap;margin-bottom:18px;justify-content:space-between}.heading .rule{display:none}.kicker,.all{letter-spacing:.07em;font-size:11px}.all{gap:5px}.cards{grid-template-columns:1fr;gap:14px}.card{aspect-ratio:1.85;min-height:220px}}
 @media(prefers-reduced-motion:reduce){.cover{transition:none}}
 
-/* Equal cover cards and a concise archive band; all links stay unchanged. */
+/* Exhibition photography deserves a full editorial feature, not a narrow banner. */
+.heading,.cards{position:relative;z-index:1}
+.section .kicker{font:600 clamp(15px,1.3vw,22px)/1.4 var(--font-interface),Arial,sans-serif;letter-spacing:.14em}
 @media(min-width:1001px){
- .section{min-height:clamp(350px,26vw,420px);padding:32px 5% 48px;display:flex;flex-direction:column;justify-content:center}
- .heading,.cards{width:100%;max-width:1600px}
- .heading{margin-bottom:22px}
- .card{min-height:225px;aspect-ratio:2.15/1}
+ .section{min-height:clamp(480px,35vw,620px);padding:clamp(46px,4vw,72px) 4% clamp(60px,5vw,85px);display:flex;flex-direction:column;justify-content:center}
+ .heading,.cards{width:100%;max-width:1720px}
+ .heading{margin-bottom:clamp(28px,2.6vw,44px)}
+ .cards{gap:clamp(16px,1.6vw,28px)}
+ .card{min-height:clamp(280px,23vw,385px);aspect-ratio:1.55/1}
+ .all{font-size:clamp(12px,1vw,15px)}
 }
-@media(min-width:681px) and (max-width:1000px){.section{padding:30px 5% 42px}.card{min-height:0;aspect-ratio:1.6}}
-@media(max-width:680px){.section{padding-bottom:42px}}
+@media(min-width:681px) and (max-width:1000px){
+ .section{padding:42px 4% 58px}
+ .heading{margin-bottom:25px}
+ .card{min-height:210px;aspect-ratio:1.25/1}
+}
+@media(max-width:680px){
+ .section{padding:40px 5% 54px}
+ .heading{margin-bottom:24px}
+ .section .kicker{font-size:13px;letter-spacing:.09em}
+ .cards{gap:20px}
+ .card{aspect-ratio:1.55/1;min-height:230px}
+}
