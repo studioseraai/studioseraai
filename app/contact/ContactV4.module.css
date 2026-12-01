@@ -85,3 +85,55 @@
 .attachments input::file-selector-button{margin-right:10px;border:0;background:#88501e;color:#fffaf4;padding:9px 12px;cursor:pointer;border-radius:2px}
 .attachments input:focus-visible{outline:2px solid #a77545;outline-offset:2px}
 .attachmentNote{margin:3px 0 7px;font:400 12px/1.55 var(--font-interface),Arial,sans-serif;color:#664b39}
+
+/* Public contact forms must not inherit the OS dark native-control theme.
+   Applies equally to general inquiries, private viewings and artist submissions. */
+.formWrap{
+ color-scheme:light;
+ --contact-field:#fffaf4;
+ --contact-ink:#30261e;
+ --contact-border:#a98d76;
+ --contact-accent:#88501e;
+ --contact-focus:#79502e;
+ --contact-muted:#695444;
+}
+.formWrap .form{color:var(--contact-ink);color-scheme:light}
+.formWrap .form>label:not(.consent):not(.honeypot),.formWrap .attachments label{
+ color:#493527;font-size:12px;letter-spacing:.10em;line-height:1.5
+}
+.formWrap .form>input:not([type=checkbox]),.formWrap .form>select,.formWrap .form>textarea,.formWrap .attachments input{
+ color-scheme:light;
+ background:var(--contact-field);
+ color:var(--contact-ink);
+ border:1px solid var(--contact-border);
+ border-radius:4px;
+ font-size:15px;
+ min-height:48px;
+}
+.formWrap .form select{appearance:auto;cursor:pointer}
+.formWrap .form select option,.formWrap .form select optgroup{
+ color-scheme:light;
+ background-color:#fffaf4;
+ color:#30261e;
+}
+.formWrap .form select option:checked{background-color:#ead7c4;color:#30261e}
+.formWrap .form input::placeholder,.formWrap .form textarea::placeholder{color:var(--contact-muted);opacity:1}
+.formWrap .form input:focus-visible,.formWrap .form select:focus-visible,.formWrap .form textarea:focus-visible{
+ border-color:var(--contact-focus);outline:2px solid var(--contact-focus);outline-offset:2px
+}
+.formWrap .form input:-webkit-autofill,.formWrap .form input:-webkit-autofill:hover,.formWrap .form input:-webkit-autofill:focus{
+ -webkit-text-fill-color:#30261e;
+ box-shadow:0 0 0 1000px #fffaf4 inset;
+ caret-color:#30261e
+}
+.formWrap .attachments{background:#f6ebdf;border:1px solid var(--contact-border);border-radius:5px;color:var(--contact-ink)}
+.formWrap .attachments legend{color:#493527}
+.formWrap .attachments input[type=file]{padding:7px;font-size:14px}
+.formWrap .attachments input::file-selector-button{background:var(--contact-accent);color:#fffaf4;border-radius:3px}
+.formWrap .attachments input::file-selector-button:hover{background:#633a1c}
+.formWrap .attachmentNote,.formWrap .note,.formWrap .consent{color:#594433}
+.formWrap .error{color:#842b25;background:#fbeae4;border:1px solid #bd7b6f;border-radius:4px;padding:10px 12px;margin:0 0 14px}
+.formWrap .send{background:var(--contact-accent);color:#fffaf4;border-radius:4px}
+.formWrap .send:hover:not(:disabled){background:#633a1c}
+.formWrap .send:disabled{background:#775d47;color:#fffaf4;opacity:1}
+@media(max-width:760px){.formWrap .form>input:not([type=checkbox]),.formWrap .form>select,.formWrap .form>textarea,.formWrap .attachments input{font-size:16px}}
