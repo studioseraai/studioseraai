@@ -15,10 +15,11 @@ const exhibitionVideos:Record<string,string>={
  'safar-e-khayal-2026':'https://youtu.be/4ZRPPLSi5Qw?si=GGBeNF2DbbvJq1ay'
 };
 type ArchivePhoto={src:string;alt:string};
-const archiveLayouts:Record<string,{cover:ArchivePhoto;artist:string;date:string;photos:ArchivePhoto[]}>={
+const archiveLayouts:Record<string,{cover:ArchivePhoto;artist:string;collectionArtist?:string;date:string;photos:ArchivePhoto[]}>={
  'sm-naqvi-november-2026':{
   cover:{src:'/gallery/symphony-of-hues-exhibition.png',alt:'Ribbon-cutting ceremony at The Symphony of Hues exhibition'},
   artist:'S. M. Naqvi — Solo Exhibition',
+  collectionArtist:'S. M. Naqvi',
   date:'25 November 2026',
   photos:[]
  },
@@ -31,11 +32,12 @@ const archiveLayouts:Record<string,{cover:ArchivePhoto;artist:string;date:string
  'safar-e-khayal-2026':{
   cover:{src:'/gallery/studio-seraai-event-safar-e-khayal.webp',alt:'Original Safar-e-Khayal exhibition cover'},
   artist:'Irfan Ahmed — Solo Exhibition',
+  collectionArtist:'Irfan Ahmed',
   date:'05 — 09 September 2026',
   photos:[]
  }
 };
-function ExhibitionArchiveDetail({event,archive,published}:{event:GalleryEvent;archive:(typeof archiveLayouts)[string];published:ExhibitionContent|null}){
+function ExhibitionArchiveDetail({event,archive,published,collectionArtist}:{event:GalleryEvent;archive:(typeof archiveLayouts)[string];published:ExhibitionContent|null;collectionArtist?:string}){
  const photos=published?published.photos.map((p,i)=>({src:p.url,alt:event.title+' — exhibition photograph '+(i+1)})):archive.photos;
  const instagram=published?.instagram??[];
  const video=published?.youtube??exhibitionVideos[event.id]??'';
@@ -53,6 +55,7 @@ function ExhibitionArchiveDetail({event,archive,published}:{event:GalleryEvent;a
    <p className={styles.kicker}>01 / The Exhibition</p>
    <h2 id="exhibition-story">About the exhibition.</h2>
    <p className={styles.description}>{event.description}</p>
+   {archive.collectionArtist&&collectionArtist&&<Link className={styles.collectionButton} href={'/collections?artist='+encodeURIComponent(collectionArtist)}>SHOW {archive.collectionArtist.toUpperCase()}’S COLLECTION <span aria-hidden="true">→</span></Link>}
   </section>
   {photos.length>0&&<section className={styles.section} aria-labelledby="exhibition-moments">
    <p className={styles.kicker}>02 / Exhibition Moments</p>
@@ -75,6 +78,12 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
  const {id}=await params;const [data,published]=await Promise.all([getGallery(),getExhibitionContent(id)]);if(data.unavailable)throw Error('Gallery unavailable');
  const e=exhibitionLineup(data.events).find(e=>e.id===id);if(!e)notFound();
  const archive=archiveLayouts[e.id];
- if(archive)return <Shell><ExhibitionArchiveDetail event={e} archive={archive} published={published}/></Shell>;
+ if(archive){
+  // Resolve the exact inventory spelling for the existing artist filter.
+  const normalize=(value:string)=>value.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const requested=archive.collectionArtist;
+  const collectionArtist=requested?(data.artworks.find(work=>normalize(work.artist||'')===normalize(requested))?.artist||requested):undefined;
+  return <Shell><ExhibitionArchiveDetail event={e} archive={archive} published={published} collectionArtist={collectionArtist}/></Shell>;
+ }
  return <Shell><Intro label={e.category} title={e.title}/><section className="sg-light"><div className="sg-prose"><p className="sg-kicker">{new Date(e.starts_at).toLocaleDateString('en-GB',{dateStyle:'full',timeZone:'Asia/Karachi'})} · PKT</p><h2>{e.venue}</h2><p style={{whiteSpace:'pre-line'}}>{e.description}</p>{exhibitionVideos[e.id]&&<div style={{margin:"24px 0"}}><a className="sg-button" href={exhibitionVideos[e.id]} target="_blank" rel="noopener noreferrer">WATCH EXHIBITION VIDEO ON YOUTUBE ↗</a></div>}{!exhibitionVideos[e.id]&&<Link className="sg-button" href="/contact">INQUIRE ABOUT THIS EVENT ↗</Link>}</div></section></Shell>;
 }

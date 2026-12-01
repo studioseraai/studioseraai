@@ -47,3 +47,11 @@
  .film{padding:14px 16px;gap:12px}.film span{font-size:11px;letter-spacing:.03em}
 }
 @media(prefers-reduced-motion:reduce){.photo img{transition:none}}
+
+/* Artist collection CTA on solo exhibition details only. */
+.archive .collectionButton{display:inline-flex;align-items:center;justify-content:space-between;gap:clamp(18px,2vw,36px);min-height:50px;max-width:100%;box-sizing:border-box;margin-top:26px;padding:15px 24px;background:#563820;color:#fffaf3;border:1px solid #563820;border-radius:4px;text-decoration:none;font:600 13px/1.4 var(--font-interface),Arial,sans-serif;letter-spacing:.06em;transition:background .18s}
+.archive .collectionButton span{flex:none;font:400 20px/1 Georgia,serif}
+.archive .collectionButton:hover{background:#352419}
+.archive .collectionButton:focus-visible{outline:2px solid #a47147;outline-offset:4px}
+@media(max-width:520px){.archive .collectionButton{font-size:12px;letter-spacing:.035em;padding:13px 17px;margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.archive .collectionButton{transition:none}}
