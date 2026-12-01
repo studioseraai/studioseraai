@@ -12,9 +12,10 @@ export default function ArtistExperience({artists}:{artists:ArtistEntry[]}){
   const term=query.trim().toLocaleLowerCase();
   return term?artists.filter(artist=>artist.name.toLocaleLowerCase().includes(term)):artists;
  },[artists,query]);
- return <main className={s.page}>
+ return <div className={s.page}>
   <section className={s.directory} id="artist-directory" aria-labelledby="directory-heading">
-   <div className={s.directoryHeading}><span aria-hidden="true"/><h2 id="directory-heading">Featured Artists</h2><span aria-hidden="true"/></div>
+   <div className={s.directoryHeading}><span aria-hidden="true"/><h1 id="directory-heading">Featured <em>Artists</em></h1><span aria-hidden="true"/></div>
+   <p className={s.directoryIntro}>Discover the artists behind our collection, from emerging voices to established masters.</p>
    <div className={s.searchArea}>
     <label className={s.searchBox}>
      <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
@@ -52,5 +53,5 @@ export default function ArtistExperience({artists}:{artists:ArtistEntry[]}){
       <button type="button" onClick={()=>setQuery('')}>CLEAR SEARCH</button>
     </div>}
   </section>
- </main>;
+ </div>;
 }

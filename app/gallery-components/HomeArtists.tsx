@@ -26,7 +26,7 @@ export default function HomeArtists({artworks,artistProfiles=[]}:{artworks:Artwo
         <div className={s.right}>
           <div className={s.rule} aria-hidden="true"/>
           <h2 className={s.eyebrow} id="home-artist-heading">Featured <em>Artists</em></h2>
-          <p className={s.description}>Meet the creative minds behind the collection—artists whose imagination, craftsmanship, and distinctive perspectives turn ideas into works that will adorn the walls of your home.</p>
+          <p className={s.description}>Discover the creative minds behind our collection, from emerging voices to established masters, each bringing a distinctive perspective to the world of art.</p>
           <Link className={s.cta} href="/artists">Explore Our Artists <span aria-hidden="true">→</span></Link>
         </div>
         {portraits.length>0&&<div className={s.portraits} data-count={portraits.length} aria-label="Featured artist portraits">
