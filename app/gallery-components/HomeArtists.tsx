@@ -21,7 +21,7 @@ export default function HomeArtists({artworks,artistProfiles=[]}:{artworks:Artwo
         <div className={s.left} aria-hidden="true">
           <Image className={s.displayComposite} src="/gallery/studio-seraai-featured-artist-display.png"
             alt="" width={1187} height={1326} loading="lazy" decoding="async"
-            sizes="(max-width: 680px) 65vw, 30vw"/>
+            sizes="(max-width: 680px) 75vw, (max-width: 1100px) 40vw, 30vw"/>
         </div>
         <div className={s.right}>
           <div className={s.rule} aria-hidden="true"/>
@@ -30,8 +30,8 @@ export default function HomeArtists({artworks,artistProfiles=[]}:{artworks:Artwo
           <Link className={s.cta} href="/artists">Explore Our Artists <span aria-hidden="true">→</span></Link>
         </div>
         {portraits.length>0&&<div className={s.portraits} data-count={portraits.length} aria-label="Featured artist portraits">
-          {portraits.map(p=><Link key={p.name} className={s.portrait} href={'/collections?artist='+encodeURIComponent(names.get(normalize(p.name))||p.name)} aria-label={'Explore artworks by '+p.name}>
-            <img src={'/api/gallery/image/'+encodeURIComponent(p.photoId)} alt={p.name} loading="lazy" decoding="async"/>
+          {portraits.map(p=><Link key={p.name} className={s.portrait} prefetch={false} href={'/collections?artist='+encodeURIComponent(names.get(normalize(p.name))||p.name)} aria-label={'Explore artworks by '+p.name}>
+            <Image src={'/api/gallery/image/'+encodeURIComponent(p.photoId)} alt={p.name} fill sizes="(max-width: 680px) 29vw, (max-width: 1100px) min(29vw, 190px), min(12vw, 235px)" loading="lazy"/>
           </Link>)}
         </div>}
       </div>

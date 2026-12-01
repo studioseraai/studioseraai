@@ -92,3 +92,31 @@
  background-position:left top,left top}
  .section .right .description{margin-inline:auto}
 }
+
+/* Responsive feature: confine all decorative geometry to the visual grid cell.
+   An absolutely fitted image cannot overflow its allocated row, even on narrow phones. */
+@media(max-width:1100px){
+ .section:global(#featured-artists){background:#f1e3d6;background-image:radial-gradient(ellipse at 30% 0%,#f8eee4,transparent 70%)}
+ .section .canvas,.section .canvas[data-portraits="false"]{box-sizing:border-box;width:100%;max-width:960px;min-height:0;padding:36px 5% 52px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-auto-rows:auto;gap:30px;align-items:center}
+ .section .left{position:relative;display:block;min-height:0;height:clamp(250px,35vw,350px);align-self:center;overflow:hidden;isolation:isolate}
+ .section .left .displayComposite{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:100%;max-width:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 5px 8px #38251b12)}
+ .section .right{position:relative;min-width:0;align-self:center;padding:0}
+ .section .right .eyebrow{font-family:var(--font-display,Georgia),Georgia,serif!important;font-size:clamp(36px,4.8vw,54px)!important;font-weight:400;line-height:1.08;margin:0 0 16px}
+ .section .right .description{max-width:480px;font-size:16px;line-height:1.6;margin:0 0 22px}
+ .section .right .cta{min-height:48px;padding:12px 19px;font-size:14px}
+ .section .portraits{grid-column:1/-1;width:min(100%,600px);margin:0 auto;padding:16px 0 8px;gap:0}
+ .section .portrait{max-width:190px;aspect-ratio:.75;margin-left:-3%}
+ .section .portrait:first-child{margin-left:0}
+ .section .portrait:nth-child(2){transform:translateY(-5%)}
+}
+@media(max-width:680px){
+ .section .canvas,.section .canvas[data-portraits="false"]{grid-template-columns:minmax(0,1fr);padding:24px 5% 42px;gap:18px;text-align:center}
+ .section .left{width:min(100%,340px);height:clamp(190px,62vw,300px);margin:0 auto}
+ .section .right{padding:6px 0 0}
+ .section .right .rule{margin:0 auto 13px;width:40px}
+ .section .right .eyebrow{font-size:clamp(32px,8.8vw,46px)!important;margin:0 0 14px;text-wrap:balance}
+ .section .right .description{margin:0 auto 20px;max-width:36ch;font-size:15px;line-height:1.6}
+ .section .right .cta{margin:0 auto;min-height:48px;font-size:14px;max-width:100%;box-sizing:border-box}
+ .section .portraits{width:min(100%,400px);padding:14px 0 6px;margin:0 auto}
+ .section .portrait{max-width:133px;aspect-ratio:.78}
+}
