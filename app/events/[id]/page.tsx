@@ -6,12 +6,14 @@ import {exhibitionLineup} from '../../gallery-components/exhibitionLineup';
 import {getGallery} from '../../../lib/gallery/server';
 import type {GalleryEvent} from '../../../lib/gallery/types';
 import styles from './ExhibitionArchive.module.css';
+import InstagramGallery from './InstagramGallery';
 
 export const dynamic='force-dynamic';
 const exhibitionVideos:Record<string,string>={
  'an-ode-to-the-masters-2026':'https://youtu.be/27yBmWl3bnc?si=zziDX9Gm8YyOIiDo',
  'safar-e-khayal-2026':'https://youtu.be/4ZRPPLSi5Qw?si=GGBeNF2DbbvJq1ay'
 };
+const instagramPosts:Record<string,string[]>={'safar-e-khayal-2026':["https://www.instagram.com/p/Dc-nQroDay2/","https://www.instagram.com/p/Dc-nx_mjfl6/","https://www.instagram.com/p/Dc-n5gyjclX/","https://www.instagram.com/p/Dc-n_qcjUAv/","https://www.instagram.com/p/Dc-oJw8DQ0J/","https://www.instagram.com/p/Dc-oUHnDSaE/","https://www.instagram.com/p/Dc-otHYjRwg/","https://www.instagram.com/p/Dc-o9KEDeLJ/"]};
 type ArchivePhoto={src:string;alt:string};
 const archiveLayouts:Record<string,{cover:ArchivePhoto;artist:string;date:string;photos:ArchivePhoto[]}>={
  'safar-e-khayal-2026':{
@@ -41,8 +43,13 @@ function ExhibitionArchiveDetail({event,archive}:{event:GalleryEvent;archive:(ty
    <h2 id="exhibition-moments">Through the Lens.</h2>
    <div className={styles.grid}>{archive.photos.map(photo=><a className={styles.photo} key={photo.src} href={photo.src} target="_blank" rel="noopener noreferrer"><img src={photo.src} alt={photo.alt} loading="lazy" decoding="async"/></a>)}</div>
   </section>}
+  {instagramPosts[event.id]?.length>0&&<section className={styles.section} style={{maxWidth:'1080px'}} aria-labelledby="exhibition-instagram">
+   <p className={styles.kicker}>02 / Exhibition Moments</p>
+   <h2 id="exhibition-instagram">Through the Lens.</h2>
+   <InstagramGallery posts={instagramPosts[event.id]}/>
+  </section>}
   {exhibitionVideos[event.id]&&<section className={styles.section} aria-labelledby="exhibition-film">
-   <p className={styles.kicker}>{archive.photos.length>0?'03':'02'} / Exhibition Film</p>
+   <p className={styles.kicker}>{(archive.photos.length>0||instagramPosts[event.id]?.length>0)?'03':'02'} / Exhibition Film</p>
    <h2 id="exhibition-film">Relive the exhibition.</h2>
    <a className={styles.film} href={exhibitionVideos[event.id]} target="_blank" rel="noopener noreferrer"><span>▶ &nbsp; Watch Exhibition Video on YouTube</span><strong aria-hidden="true">↗</strong></a>
   </section>}
