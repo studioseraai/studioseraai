@@ -91,13 +91,18 @@ export default function StudioSeraaiAnimatedHero({artworks = [], heroArtworkId, 
   }, [motionAllowed, paused, slides.length]);
 
   return <section className={styles.hero} aria-label="Studio Seraai — a contemporary art gallery">
-    <div className={styles.room} aria-hidden="true">
-      <Image className={`${styles.roomImage} ${styles.roomEmpty}`} src="/gallery/hero/v5-empty-wall.webp" width={1774} height={887} alt="" priority sizes="100vw" />
+    <div className={`${styles.room} ${styles.roomEmpty}`} aria-hidden="true">
+      <div className={styles.wallPlane}>
+        <Image className={styles.roomImage} src="/gallery/hero/v5-empty-wall.webp" width={1774} height={887} alt="" priority sizes="(max-width: 1100px) 1100px, 100vw" />
+      </div>
+      <div className={styles.floorPlane}>
+        <Image className={styles.roomImage} src="/gallery/hero/v5-empty-wall.webp" width={1774} height={887} alt="" sizes="(max-width: 1100px) 1100px, 100vw" />
+      </div>
     </div>
 
     <div className={styles.decor} aria-hidden="true">
-      <Image className={styles.sideTable} src="/gallery/hero/v5-side-table.webp" width={1536} height={1024} alt="" sizes="14vw" />
-      <Image className={styles.mainTable} src="/gallery/hero/v5-main-table.webp" width={1448} height={1086} alt="" sizes="(max-width: 650px) 72vw, (max-width: 1100px) 49vw, 46vw" />
+      <div className={styles.sideTable}><Image className={styles.furnitureImage} src="/gallery/hero/v5-side-table.webp" width={1536} height={1024} alt="" sizes="(max-width: 1100px) 25vw, 19vw" /></div>
+      <div className={styles.mainTable}><Image className={styles.furnitureImage} src="/gallery/hero/v5-main-table.webp" width={1448} height={1086} alt="" sizes="(max-width: 650px) 72vw, (max-width: 1100px) 49vw, 46vw" /></div>
       <Image className={styles.cube} src="/gallery/hero/v5-cube.webp" width={1312} height={1199} alt="" sizes="(max-width: 650px) 14vw, (max-width: 1100px) 19vw, 20vw" />
     </div>
 
