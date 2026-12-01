@@ -13,9 +13,15 @@ const exhibitionVideos:Record<string,string>={
  'an-ode-to-the-masters-2026':'https://youtu.be/27yBmWl3bnc?si=zziDX9Gm8YyOIiDo',
  'safar-e-khayal-2026':'https://youtu.be/4ZRPPLSi5Qw?si=GGBeNF2DbbvJq1ay'
 };
-const instagramPosts:Record<string,string[]>={'safar-e-khayal-2026':["https://www.instagram.com/p/Dc-nQroDay2/","https://www.instagram.com/p/Dc-nx_mjfl6/","https://www.instagram.com/p/Dc-n5gyjclX/","https://www.instagram.com/p/Dc-n_qcjUAv/","https://www.instagram.com/p/Dc-oJw8DQ0J/","https://www.instagram.com/p/Dc-oUHnDSaE/","https://www.instagram.com/p/Dc-otHYjRwg/","https://www.instagram.com/p/Dc-o9KEDeLJ/","https://www.instagram.com/p/Dc-qil7DQtq/"]};
+const instagramPosts:Record<string,string[]>={"safar-e-khayal-2026":["https://www.instagram.com/p/Dc-nQroDay2/","https://www.instagram.com/p/Dc-nx_mjfl6/","https://www.instagram.com/p/Dc-n5gyjclX/","https://www.instagram.com/p/Dc-n_qcjUAv/","https://www.instagram.com/p/Dc-oJw8DQ0J/","https://www.instagram.com/p/Dc-oUHnDSaE/","https://www.instagram.com/p/Dc-otHYjRwg/","https://www.instagram.com/p/Dc-o9KEDeLJ/","https://www.instagram.com/p/Dc-qil7DQtq/"],"an-ode-to-the-masters-2026":["https://www.instagram.com/p/DbweQRRDBwL/","https://www.instagram.com/p/DbwfTCbDJ_G/","https://www.instagram.com/p/DbwfasVjOCL/","https://www.instagram.com/p/DcTLSxtOaZb/","https://www.instagram.com/p/DcTM0blOB9t/","https://www.instagram.com/p/DcTNyS-uYxy/","https://www.instagram.com/p/DcTOXXFurSu/","https://www.instagram.com/p/DcTNYIqOkLI/","https://www.instagram.com/p/DbsXn8BjTwh/"]};
 type ArchivePhoto={src:string;alt:string};
 const archiveLayouts:Record<string,{cover:ArchivePhoto;artist:string;date:string;photos:ArchivePhoto[]}>={
+ 'an-ode-to-the-masters-2026':{
+  cover:{src:'/gallery/an-ode-to-the-masters.webp',alt:'Original An Ode to the Masters exhibition cover'},
+  artist:'Inaugural Group Exhibition',
+  date:'August 2026',
+  photos:[]
+ },
  'safar-e-khayal-2026':{
   cover:{src:'/gallery/studio-seraai-event-safar-e-khayal.webp',alt:'Original Safar-e-Khayal exhibition cover'},
   artist:'Irfan Ahmed — Solo Exhibition',
