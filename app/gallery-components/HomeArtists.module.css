@@ -1,49 +1,24 @@
-.section{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(570px,42.7vw,830px);background:#f1e4da url('/gallery/artists-stone-background.webp') center center/cover no-repeat;color:#3a2516}
-.canvas{position:relative;display:grid;grid-template-columns:48% 52%;align-items:center;max-width:1920px;min-height:inherit;margin:0 auto}
-.left{position:relative;min-height:clamp(540px,42.7vw,830px)}
-.displayBlocks{position:absolute;z-index:1;left:7%;bottom:0;display:block;width:108%;max-height:100%;height:auto;object-fit:contain;object-position:center bottom;animation:objectFade .8s ease both}
-.featuredVase{position:absolute;z-index:2;left:22%;bottom:calc(25% - 16px);display:block;width:55%;max-width:430px;height:auto;object-fit:contain;filter:drop-shadow(0 10px 10px #4c35242c);animation:objectFade .9s ease .12s both}
-.right{position:relative;z-index:2;min-width:0;padding:30px clamp(35px,6vw,115px) 70px 3%}
-.rule{width:78px;height:3px;background:#a16b28;margin:0 0 22px}
-.eyebrow{font:400 clamp(25px,2.5vw,45px)/1.1 var(--font-display),Georgia,serif;margin:0 0 28px}
-.eyebrow em{font-weight:400;font-style:italic!important;color:#a16b28!important}
-.name{font:400 clamp(50px,5.4vw,104px)/1 var(--font-display),Georgia,serif;letter-spacing:-.04em;margin:0 0 25px;overflow-wrap:break-word;animation:copyIn .45s ease both}
-.description{max-width:610px;font:400 clamp(17px,1.45vw,27px)/1.52 var(--font-interface),Arial,sans-serif;margin:0 0 42px;color:#3b2c23}
-.actionRow{display:flex;align-items:center;gap:25px;flex-wrap:wrap}
-.cta{display:inline-flex;align-items:center;justify-content:space-between;gap:25px;padding:18px 25px;min-height:68px;background:linear-gradient(120deg,#a96c26,#633710);color:#fffaf0;text-decoration:none;font:500 clamp(17px,1.45vw,26px)/1.2 var(--font-interface),Arial,sans-serif;transition:filter .2s,transform .2s}
-.cta:hover{filter:brightness(1.13);transform:translateY(-2px)}
-.cta span{font-size:1.45em}
-
-@keyframes reveal{from{opacity:0;transform:translateX(-25px)}to{opacity:1;transform:translateX(0)}}
-@keyframes copyIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:900px){.section{background-position:42% center}.canvas{grid-template-columns:47% 53%}.right{padding:30px 25px 60px 0}.left{min-height:550px}.displayBlocks{left:0;width:108%}.featuredVase{left:20%;bottom:calc(17% - 12px);width:58%}.name{font-size:clamp(43px,6vw,65px)}.description{font-size:17px}}
-@media(max-width:650px){.section{background-size:auto 60%;background-position:20% top;background-repeat:no-repeat}.canvas{grid-template-columns:1fr}.left{min-height:410px}.displayBlocks{left:50%;bottom:0;width:min(100%,460px);max-height:100%;transform:translateX(-50%)}.featuredVase{left:50%;bottom:calc(22% - 10px);width:min(58%,250px);max-width:260px;transform:translateX(-50%)}.right{padding:15px 7% 75px;background:linear-gradient(#f5e9dfed,#f0e1d5f5)}.name{font-size:clamp(47px,11vw,70px)}.eyebrow{font-size:28px}.description{font-size:17px;margin-bottom:26px}.cta{font-size:17px;min-height:57px}.navigation button{width:41px;height:41px}}
-@keyframes objectFade{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.displayBlocks,.featuredVase,.name{animation:none}.cta{transition:none}}
-
-/* One combined artist still-life asset replaces the former separate block and vase layers. */
-.displayComposite {
-  position:absolute;
-  z-index:2;
-  left:50%;
-  bottom:0;
-  display:block;
-  width:auto;
-  height:min(100%,790px);
-  max-width:96%;
-  object-fit:contain;
-  object-position:center bottom;
-  transform:translateX(-50%);
-  filter:drop-shadow(0 14px 18px #4c35243c);
-  animation:objectFade .9s ease both;
-}
-@media(max-width:900px) {
-  .displayComposite { height:min(100%,620px);max-width:98%; }
-}
-@media(max-width:650px) {
-  .left { min-height:clamp(390px,108vw,470px); }
-  .displayComposite { height:100%;max-width:96%; }
-}
-@media(prefers-reduced-motion:reduce) {
-  .displayComposite { animation:none; }
-}
+.section{position:relative;isolation:isolate;overflow:hidden;background:#f7f2ec;color:#24201d;border-top:1px solid #e9e1d7}
+.canvas{display:grid;grid-template-columns:minmax(0,30fr) minmax(0,35fr) minmax(0,35fr);align-items:center;gap:clamp(16px,2.8vw,48px);max-width:1720px;margin:0 auto;padding:clamp(28px,3vw,55px) 5.5%;min-height:clamp(280px,25vw,440px)}
+.canvas[data-portraits="false"]{grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
+.left{position:relative;align-self:stretch;min-height:clamp(220px,21vw,370px);display:grid;place-items:center}
+.displayComposite{display:block;width:100%;height:100%;max-height:380px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 12px #38251b18)}
+.right{min-width:0;padding:12px 0}
+.rule{width:48px;height:2px;background:#67472f;margin:0 0 18px}
+.eyebrow{font:400 clamp(30px,3.1vw,58px)/1.05 var(--font-display),Georgia,serif;letter-spacing:-.035em;margin:0 0 16px}
+.eyebrow em{font-weight:400;font-style:italic;color:#67472f}
+.description{max-width:520px;font:400 clamp(14px,1.05vw,19px)/1.6 var(--font-interface),Arial,sans-serif;margin:0 0 24px;color:#3f3933}
+.cta{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:44px;padding:12px 20px;background:#563820;color:#fff;text-decoration:none;border:1px solid #563820;border-radius:4px;font:500 14px/1.2 var(--font-interface),Arial,sans-serif;transition:background .2s,transform .2s}
+.cta:hover{background:#352419;transform:translateY(-2px)}
+.cta span{font-size:19px}
+.portraits{display:flex;align-items:center;justify-content:center;gap:0;padding:12px 0;min-width:0}
+.portrait{display:block;position:relative;flex:1 1 0;max-width:185px;aspect-ratio:0.73;overflow:hidden;background:#e9e0d6;clip-path:polygon(20% 0,100% 0,80% 100%,0 100%);margin-left:-5%;transition:transform .25s}
+.portrait:first-child{margin-left:0}
+.portrait:nth-child(2){transform:translateY(-9%)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 32%;filter:grayscale(1) sepia(.12);display:block;transition:filter .25s}
+.portrait:hover img,.portrait:focus-visible img{filter:none}
+.portrait:focus-visible{outline:3px solid #563820;outline-offset:3px}
+.cta:focus-visible{outline:2px solid #24201d;outline-offset:4px}
+@media(max-width:1000px){.canvas{grid-template-columns:minmax(0,28fr) minmax(0,40fr) minmax(0,32fr);gap:18px;padding:30px 5%}.eyebrow{font-size:clamp(29px,3.8vw,42px)}.left{min-height:200px}.description{font-size:14px}}
+@media(max-width:680px){.canvas,.canvas[data-portraits="false"]{grid-template-columns:minmax(0,1fr);gap:10px;padding:28px 7% 36px;text-align:center}.left{min-height:0;height:clamp(190px,57vw,300px)}.displayComposite{max-height:100%}.right{padding:8px 0}.rule{margin:0 auto 15px}.eyebrow{font-size:clamp(34px,9vw,46px)}.description{margin:0 auto 22px;font-size:15px}.portraits{width:min(100%,380px);margin:12px auto 0}.portrait{max-width:135px}}
+@media(prefers-reduced-motion:reduce){.cta,.portrait,.portrait img{transition:none}}
