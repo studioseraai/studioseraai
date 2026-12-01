@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Shell from '../gallery-components/shell';
 import {exhibitionLineup} from '../gallery-components/exhibitionLineup';
 import {getGallery} from '../../lib/gallery/server';
+import {getExhibitionContent} from '../../lib/gallery/exhibition-content';
 import styles from './ExhibitionsEditorial.module.css';
 
 export const metadata={
@@ -29,7 +30,8 @@ const covers:Record<string,{src:string;alt:string;date:string}>={
 };
 
 export default async function Page({searchParams}:{searchParams:Promise<{period?:string}>}){
- const data=await getGallery();
+ const [data,liveCovers]=await Promise.all([getGallery(),Promise.all(Object.keys(covers).map(async id=>[id,(await getExhibitionContent(id))?.coverUrl] as const))]);
+ const coverOverrides=new Map(liveCovers);
  const events=exhibitionLineup(data.events);
  const now=data.now||Date.now();
  const past=events.filter(e=>Date.parse(e.starts_at)<now).sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at));
@@ -52,7 +54,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{period?
      const href='/events/'+encodeURIComponent(event.id);
      return <article key={event.id} className={styles.row} data-upcoming={upcoming}>
       <Link href={href} className={styles.coverLink} aria-label={'View '+event.title}>
-       {cover?<img src={cover.src} alt={cover.alt} className={styles.cover} loading={i<2?'eager':'lazy'}/>:<div className={styles.futureCover} aria-hidden="true"><span>STUDIO SERAAI</span><strong>{upcoming?'THE NEXT CHAPTER':'EXHIBITION ARCHIVE'}</strong></div>}
+       {cover?<img src={coverOverrides.get(event.id)||cover.src} alt={cover.alt} className={styles.cover} loading={i<2?'eager':'lazy'}/>:<div className={styles.futureCover} aria-hidden="true"><span>STUDIO SERAAI</span><strong>{upcoming?'THE NEXT CHAPTER':'EXHIBITION ARCHIVE'}</strong></div>}
       </Link>
       <div className={styles.details}>
        <p className={styles.type}>{upcoming?'UPCOMING EXHIBITION':'PAST EXHIBITION'}</p>
