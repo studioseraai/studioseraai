@@ -3,6 +3,7 @@ import { useState, useEffect, useEffectEvent, useCallback, useRef } from 'react'
 import type { LucideIcon } from 'lucide-react';
 import { workspacePage, workspaceUrl, errorMessage, readInventory, moneyLabel, recordIssues, formatGalleryDate, csvCell, type GalleryRecord, type GalleryPhoto, type RecordModal } from '../lib/workspace-ui';
 import dynamic from 'next/dynamic';
+import {validateInventoryPhoto,prepareInventoryPhoto} from '../lib/inventory-photo-upload';
 import Link from 'next/link';
 const ArtVisualizer = dynamic(() => import('./art-visualizer'));
 const InventoryImport = dynamic(() => import('./inventory-import'));
@@ -110,28 +111,36 @@ export default function Studio({ initialPage = 'Overview' }: {
     {photoImportOpen&&<ExcelPhotoImport records={records} photos={photos} busy={busy} onBusy={setBusy} onClose={()=>setPhotoImportOpen(false)} onComplete={async message=>{const refreshed=await load();setNotice(refreshed?message:message+' Inventory refresh failed; retry to see uploaded photos.');}}/>}
     {archiveOpen&&<ArchiveArtworks records={records} busy={busy} onBusy={setBusy} onClose={()=>setArchiveOpen(false)} onComplete={async message=>{const refreshed=await load();setNotice(refreshed?message:message+' Inventory refresh failed; retry to see the current list.');}}/>}
     {importOpen&&<InventoryImport existing={records} busy={busy} onBusy={setBusy} onClose={()=>setImportOpen(false)} onComplete={async message=>{const refreshed=await load();setNotice(refreshed?message:message+' Inventory refresh failed; retry before importing more.');}}/>}
-    {selected && <div className="overlay" onClick={() => !busy && setSelected(null)}><section className="detail" role="dialog" tabIndex={-1} aria-modal="true" aria-label="Artwork details" onClick={e => e.stopPropagation()}><button className="close" disabled={busy} onClick={() => setSelected(null)} aria-label="Close details"><X /></button><div className="detailart"><Art a={selected} photos={photos} large/></div><div className="detailcontent">{error && <div className="error" role="alert">{error}</div>}<div className="eyebrow">{inv(selected)} · {selected.sample ? 'FICTIONAL SAMPLE' : 'ARTWORK RECORD'}</div><h1>{selected.title}</h1><p>{selected.artist || 'Artist not recorded'}</p><span className={'badge ' + (selected.status || 'unknown').toLowerCase()}>{selected.status||'Not recorded'}</span><dl>{[['Old inventory number', selected.legacyInventoryId], ['New web number', selected.legacyWebNumber], ['Web ID', selected.webId], ['Web code', selected.webCode], ['Surface', selected.surface], ['Theme', selected.theme], ['Subject / Design', selected.subject], ['Original size', selected.originalSize || selected.wordpressSize], ['Medium', selected.medium], ['Dimensions', `${selected.width || '—'} × ${selected.height || '—'} cm`], ['Year', selected.year], ['Style', selected.style], ['Ownership', selected.ownership], ['Condition', selected.condition], ['Current location', selected.location], ['Asking price', money(selected.price)]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v || 'Not recorded'}</dd></div>)}</dl><p>{selected.notes}</p><div className="detailactions"><button className="secondary" disabled={busy || !photos.some(p => p.artwork_id === selected.id)} onClick={() => { setVisualizerArtwork(selected.id); go('Art Visualizer'); }}><ScanLine size={16}/>Visualize</button><button className="primary" disabled={busy} onClick={() => { openModal({ type: 'artwork', record: selected }); setSelected(null); }}>Edit artwork</button><button className="secondary" disabled={busy} onClick={() => openModal({ type: 'movement', artworkId: selected.id, movement: 'Transfer artwork' })}>Move artwork</button></div><h3>Photographs ({photos.filter(p => p.artwork_id === selected.id).length})</h3><div className="photostrip">{photos.filter(p => p.artwork_id === selected.id).map(p => <a href={'/api/media?id=' + p.id} target="_blank" rel="noreferrer" key={p.id}><Photograph key={p.id} className="photostrip-image" src={'/api/media?id='+p.id} alt={p.category||'Artwork photograph'}/><small>{p.category}</small></a>)}</div><label className="upload"><ImagePlus size={18}/>{busy ? 'Uploading original…' : 'Upload photographs · JPG, PNG, WebP · max 4 MB each'}<input aria-label="Upload artwork photographs" type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={busy} onChange={async (e) => { setBusy(true); try {
-        for (const f of Array.from(e.target.files || [])) {
-            if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type) || f.size > 4 * 1024 * 1024)
-                throw Error('Choose JPG, PNG or WebP files up to 4 MB.');
-            const fd = new FormData();
-            fd.set('file', f);
-            fd.set('artworkId', String(selected.id));
-            fd.set('category', 'Front');
-            const r = await fetch('/api/media', { method: 'POST', body: fd });
-            if (!r.ok) {
-                const result = await r.json().catch(() => ({})) as {
-                    error?: string;
-                };
-                throw Error(result.error || 'Upload failed. Use supported images up to 4 MB.');
+    {selected && <div className="overlay" onClick={() => !busy && setSelected(null)}><section className="detail" role="dialog" tabIndex={-1} aria-modal="true" aria-label="Artwork details" onClick={e => e.stopPropagation()}><button className="close" disabled={busy} onClick={() => setSelected(null)} aria-label="Close details"><X /></button><div className="detailart"><Art a={selected} photos={photos} large/></div><div className="detailcontent">{error && <div className="error" role="alert">{error}</div>}<div className="eyebrow">{inv(selected)} · {selected.sample ? 'FICTIONAL SAMPLE' : 'ARTWORK RECORD'}</div><h1>{selected.title}</h1><p>{selected.artist || 'Artist not recorded'}</p><span className={'badge ' + (selected.status || 'unknown').toLowerCase()}>{selected.status||'Not recorded'}</span><dl>{[['Old inventory number', selected.legacyInventoryId], ['New web number', selected.legacyWebNumber], ['Web ID', selected.webId], ['Web code', selected.webCode], ['Surface', selected.surface], ['Theme', selected.theme], ['Subject / Design', selected.subject], ['Original size', selected.originalSize || selected.wordpressSize], ['Medium', selected.medium], ['Dimensions', `${selected.width || '—'} × ${selected.height || '—'} cm`], ['Year', selected.year], ['Style', selected.style], ['Ownership', selected.ownership], ['Condition', selected.condition], ['Current location', selected.location], ['Asking price', money(selected.price)]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v || 'Not recorded'}</dd></div>)}</dl><p>{selected.notes}</p><div className="detailactions"><button className="secondary" disabled={busy || !photos.some(p => p.artwork_id === selected.id)} onClick={() => { setVisualizerArtwork(selected.id); go('Art Visualizer'); }}><ScanLine size={16}/>Visualize</button><button className="primary" disabled={busy} onClick={() => { openModal({ type: 'artwork', record: selected }); setSelected(null); }}>Edit artwork</button><button className="secondary" disabled={busy} onClick={() => openModal({ type: 'movement', artworkId: selected.id, movement: 'Transfer artwork' })}>Move artwork</button></div><h3>Photographs ({photos.filter(p => p.artwork_id === selected.id).length})</h3><div className="photostrip">{photos.filter(p => p.artwork_id === selected.id).map(p => <a href={'/api/media?id=' + p.id} target="_blank" rel="noreferrer" key={p.id}><Photograph key={p.id} className="photostrip-image" src={'/api/media?id='+p.id} alt={p.category||'Artwork photograph'}/><small>{p.category}</small></a>)}</div><label className="upload"><ImagePlus size={18}/>{busy ? 'Preparing / uploading photographs…' : 'Upload photographs · JPG, PNG, WebP · max 10 MB each (large files optimized)'}<input aria-label="Upload artwork photographs" type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={busy} onChange={async (e) => {
+    const input=e.currentTarget;
+    const files=Array.from(input.files||[]);
+    input.value='';
+    if(!files.length||submissionLock.current)return;
+    submissionLock.current=true;
+    setBusy(true);setError('');
+    let uploaded=0,optimized=0;
+    try {
+        files.forEach(validateInventoryPhoto);
+        for(const file of files){
+            const prepared=await prepareInventoryPhoto(file);
+            const fd=new FormData();
+            fd.set('file',prepared.file);
+            fd.set('artworkId',String(selected.id));
+            fd.set('category','Front');
+            const response=await fetch('/api/media',{method:'POST',body:fd});
+            if(!response.ok){
+                const result=await response.json().catch(()=>({})) as {error?:string};
+                throw Error(result.error||'Upload failed. Please retry with a JPG, PNG or WebP up to 10 MB.');
             }
+            uploaded++;
+            if(prepared.optimized)optimized++;
         }
-        await load();
-    }
-    catch (e) {
-        setError(errorMessage(e));
-    }
-    finally {
+        const refreshed=await load();
+        setNotice(uploaded+' photograph'+(uploaded===1?'':'s')+' uploaded.'+(optimized?' '+optimized+' optimized for upload.':'')+(refreshed?'':' Refresh inventory to see the uploaded photographs.'));
+    }catch(err){
+        if(uploaded)await load();
+        setError((uploaded?uploaded+' photograph(s) saved. ':'')+errorMessage(err));
+    }finally{
         submissionLock.current=false;setBusy(false);
     } }}/></label></div></section></div>}
         {modal && <div className="overlay" onClick={() => !busy && setModal(null)}><section className="formmodal" role="dialog" tabIndex={-1} aria-modal="true" aria-label="Record form" onClick={e => e.stopPropagation()}><button className="close" disabled={busy} onClick={() => setModal(null)} aria-label="Close form"><X /></button><div className="eyebrow">SERAAI OS / REGISTER</div><h2>{modal.type === 'movement' ? modal.movement : modal.record ? 'Edit artwork' : modal.type === 'artist' ? 'Add artist' : 'Add artwork'}</h2><p className="muted">{modal.type === 'movement' ? 'A permanent handover record. Location updates when saved.' : 'Start with what you know. Complete the details later.'}</p>{error && <div className="error" role="alert">{error}</div>}<form onSubmit={async (e) => { e.preventDefault(); const f = new FormData(e.currentTarget); const d: Record<string, FormDataEntryValue | number> = Object.fromEntries(f); if (modal.type === 'movement') {
