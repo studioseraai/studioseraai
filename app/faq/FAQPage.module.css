@@ -55,3 +55,13 @@
 .item summary:focus-visible{outline:2px solid #a36b40;outline-offset:3px}
 @media(max-width:900px){.content{grid-template-columns:1fr;padding-inline:6%;gap:30px;max-width:none}.column{gap:30px}.hero{padding-inline:5%}}
 @media(max-width:700px){.hero{padding:36px 5% 24px}.hero .titleRow h1:global(#faq-title){font-size:clamp(36px,9.1vw,50px)!important}.content{padding:8px 5% 44px}.groupHeading{grid-template-columns:22px auto minmax(0,1fr);gap:9px}.item summary{grid-template-columns:22px minmax(0,1fr) 24px;gap:9px;padding:14px 0}.answer{margin:0 24px 17px 31px}.content .groupHeading h2{font-size:clamp(24px,5.5vw,30px)!important}}
+
+
+@media(max-width:450px){
+ .content .groupHeading{grid-template-columns:22px minmax(0,1fr);gap:9px}
+ .content .groupHeading i{display:none}
+ .content .groupHeading h2{overflow-wrap:anywhere}
+ .item summary{min-height:48px}
+ .contact{padding:44px 20px 52px}
+ .contact>a{min-height:44px;align-items:center}
+}

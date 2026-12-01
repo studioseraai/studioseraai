@@ -49,3 +49,7 @@
 /* First published Studio Seraai Journal feature */
 .featureImage{display:block;text-decoration:none;outline-offset:5px}.featureImage img{transition:transform .45s ease}.featureImage:hover img{transform:scale(1.025)}.featureText h2 a{text-decoration:none;color:inherit}.featureText h2 a:hover{color:#916039}.featureText .featurePreview{display:inline-block;margin-top:3px;color:#8d5b34;text-decoration:none;border-bottom:1px solid #b38a63;padding-bottom:6px}.featureText .featurePreview:hover{color:#4b3222}
 @media(prefers-reduced-motion:reduce){.featureImage img{transition:none}}
+
+
+@media(max-width:1100px){.page .searchArea{margin:12px 0 22px}.page .search{max-width:100%;min-height:44px}.page .filters button{min-height:44px}}
+@media(max-width:700px){.page .search{max-width:none}.page .search input{font-size:16px!important}}

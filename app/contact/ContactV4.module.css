@@ -137,3 +137,14 @@
 .formWrap .send:hover:not(:disabled){background:#633a1c}
 .formWrap .send:disabled{background:#775d47;color:#fffaf4;opacity:1}
 @media(max-width:760px){.formWrap .form>input:not([type=checkbox]),.formWrap .form>select,.formWrap .form>textarea,.formWrap .attachments input{font-size:16px}}
+
+
+/* Sticky navigation is in normal flow; avoid redundant top clearance. */
+@media(max-width:1100px){
+ .hero{padding-top:clamp(44px,6vw,70px);padding-bottom:clamp(48px,7vw,78px);min-height:0}
+ .grid,.left,.formWrap{min-width:0}
+ .detail>div,.detail a{max-width:100%;overflow-wrap:anywhere}
+ .formWrap .form,.formWrap .attachments{min-width:0;max-width:100%}
+ .formWrap .attachments input{max-width:100%}
+}
+@media(max-width:760px){.hero{padding:40px 6% 54px}.grid{gap:26px}.formWrap .attachments{padding:12px}.formWrap .attachments legend{font-size:14px;max-width:100%;white-space:normal}.formWrap .attachments input[type=file]{font-size:16px}.formWrap .send{min-height:48px}.directions{min-height:44px}}

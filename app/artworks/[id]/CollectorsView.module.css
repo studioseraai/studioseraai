@@ -90,3 +90,23 @@
 .exclusiveExperience .visualize span{font:18px/1 Georgia,serif}
 
 .noPhotoSurface{cursor:default}.missingPhoto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;padding:24px;box-sizing:border-box;background:linear-gradient(145deg,#eee1cd,#d8c3a8);color:#74583e;text-align:center}.missingPhoto span{font:600 9px/1 var(--font-interface),Arial,sans-serif;letter-spacing:.2em}.missingPhoto strong{font:400 clamp(19px,2.2vw,31px)/1.15 var(--font-display),Georgia,serif}
+
+
+/* Fit all five frame finishes and room controls on small touch displays. */
+@media(max-width:1100px){
+ .info .finishes{flex-wrap:wrap;justify-content:flex-start}
+ .info .finishOption{flex:0 1 auto;min-width:44px}
+ .info .attributes dd{min-width:0;overflow-wrap:anywhere}
+ .modal{max-height:calc(100dvh - 36px)}
+ .modalTools label{min-width:0;max-width:100%;flex-wrap:wrap}
+}
+@media(max-width:450px){
+ .info .finishes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ .info .finishOption{min-width:0;min-height:44px;gap:5px}
+ .info .finishSwatch{width:100%;max-width:49px;height:46px;padding:3px}
+ .info .finishSwatch i{border-width:5px}
+ .modalBackdrop{padding:10px}
+ .modal{max-height:calc(100dvh - 20px);width:100%;padding:14px}
+ .modalHeader h2{font-size:clamp(25px,7vw,32px)}
+ .modalHeader button{flex-shrink:0}
+}

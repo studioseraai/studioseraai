@@ -315,3 +315,12 @@
 .sg.wa select{color-scheme:light!important}
 .sg.wa select option,.sg.wa select optgroup{background-color:#fbf5ee!important;color:#39291f!important}
 .sg.wa select option:checked{background-color:#e6d3bd!important;color:#39291f!important}
+
+
+/* Touch search dialog: prevent input overflow and iOS focus zoom. */
+@media(max-width:1100px){
+ .sg.wa .sg-dialog .sg-search{min-width:0}
+ .sg.wa .sg-dialog .sg-search input{min-width:0;font-size:16px!important;color-scheme:light}
+ .sg.wa .sg-dialog .sg-search button{flex-shrink:0;min-width:44px;min-height:44px}
+ .sg.wa .sg-dialog nav a{min-height:44px}
+}

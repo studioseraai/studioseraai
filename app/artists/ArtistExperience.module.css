@@ -117,3 +117,6 @@
 @media(min-width:1101px){.directory{padding-inline:4%}}
 @media(min-width:701px) and (max-width:1100px){.directory{padding-inline:4%}.directory .artistGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.directory .artistGrid>.card .artistName{font-size:clamp(16px,2vw,23px)}}
 @media(max-width:700px){.directory .directoryHeading{margin-bottom:24px}.directory .directoryHeading h1:global(#directory-heading){font-size:clamp(36px,9.1vw,50px)!important}.directory .artistGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.directory .artistGrid>.card .artistName{font-size:clamp(15px,3.8vw,22px)}.directory .artistGrid>.card:has(.artistPortrait){padding-bottom:20px}}
+
+
+@media(max-width:700px){.directory .searchBox input{font-size:16px!important;min-width:0}.directory .searchBox{min-width:0;flex:1}.directory .searchCount{flex-shrink:0}}

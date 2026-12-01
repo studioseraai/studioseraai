@@ -58,3 +58,6 @@
 
 /* Position responsive Next Image fill elements inside the existing photo frames. */
 .hero,.photo{position:relative}
+
+
+@media(max-width:700px){.archive .collectionButton{white-space:normal;overflow-wrap:anywhere}.archive .collectionButton span{flex-shrink:0}.archive .film{min-height:48px}.archive :global(.instagram-media),.archive :global(iframe.instagram-media){max-width:100%!important;min-width:0!important;width:100%!important}}
