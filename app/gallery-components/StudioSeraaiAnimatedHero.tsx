@@ -1,11 +1,13 @@
 'use client';
 
-import Image from 'next/image';
+import Image, {getImageProps} from 'next/image';
 import {useEffect, useMemo, useState, type CSSProperties} from 'react';
 import Link from 'next/link';
 import type {Artwork} from '../../lib/gallery/types';
 import type {WordPressHero} from '../../lib/gallery/wordpress';
 import styles from './StudioSeraaiAnimatedHero.module.css';
+
+const HERO_ART_SIZES = '(max-width: 650px) 1px, (max-width: 1100px) 39vw, min(42vw, 54vh, 680px)';
 
 type HeroSlide = {
   id: string;
@@ -75,6 +77,9 @@ export default function StudioSeraaiAnimatedHero({artworks = [], heroArtworkId, 
   const [motionAllowed, setMotionAllowed] = useState(false);
   const current = slides[active % slides.length] || suppliedArtwork;
   const artworkRatio = imageRatios[current.id] || current.width / current.height;
+  const [artReady, setArtReady] = useState(false);
+  const [nextReadyId, setNextReadyId] = useState<string | null>(null);
+  const nextSlide = slides[(active + 1) % slides.length];
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -84,13 +89,32 @@ export default function StudioSeraaiAnimatedHero({artworks = [], heroArtworkId, 
     return () => preference.removeEventListener('change', updatePreference);
   }, []);
 
+  // Warm the exact responsive image variant before the next slide is shown.
   useEffect(() => {
-    if (!motionAllowed || paused || slides.length < 2) return;
-    const timer = window.setInterval(() => {
+    if (!artReady || !motionAllowed || slides.length < 2 || !nextSlide || !window.matchMedia('(min-width: 651px)').matches) return;
+    let cancelled = false;
+    const {props} = getImageProps({src:nextSlide.src,alt:'',width:nextSlide.width,height:nextSlide.height,sizes:HERO_ART_SIZES});
+    const preload = new window.Image();
+    preload.fetchPriority = 'low';
+    preload.onload = () => {
+      if (!cancelled) {
+        setImageRatios(previous => ({...previous, [nextSlide.id]:preload.naturalWidth / preload.naturalHeight}));
+        setNextReadyId(nextSlide.id);
+      }
+    };
+    preload.sizes = props.sizes || HERO_ART_SIZES;
+    preload.srcset = props.srcSet || '';
+    preload.src = props.src;
+    return () => {cancelled = true; preload.onload = null;};
+  }, [artReady, motionAllowed, slides.length, nextSlide]);
+
+  useEffect(() => {
+    if (!motionAllowed || paused || slides.length < 2 || !artReady || nextReadyId !== nextSlide?.id) return;
+    const timer = window.setTimeout(() => {
       setActive(index => (index + 1) % slides.length);
-    }, 5500);
-    return () => window.clearInterval(timer);
-  }, [motionAllowed, paused, slides.length]);
+    }, 4000);
+    return () => window.clearTimeout(timer);
+  }, [motionAllowed, paused, slides.length, artReady, nextReadyId, nextSlide]);
 
   return <section className={styles.hero} aria-label="Studio Seraai — a contemporary art gallery">
     <div className={`${styles.room} ${styles.roomEmpty}`} aria-hidden="true">
@@ -103,9 +127,9 @@ export default function StudioSeraaiAnimatedHero({artworks = [], heroArtworkId, 
     </div>
 
     <div className={styles.decor} aria-hidden="true">
-      <div className={styles.sideTable}><Image className={styles.furnitureImage} src="/gallery/hero/v5-side-table.webp" width={1536} height={1024} alt="" sizes="(max-width: 1100px) 25vw, 19vw" /></div>
-      <div className={styles.mainTable}><Image className={styles.furnitureImage} src="/gallery/hero/v5-main-table.webp" width={1448} height={1086} alt="" sizes="(max-width: 650px) 72vw, (max-width: 1100px) 49vw, 46vw" /></div>
-      <Image className={styles.cube} src="/gallery/hero/v5-cube.webp" width={1312} height={1199} alt="" sizes="(max-width: 650px) 14vw, (max-width: 1100px) 19vw, 20vw" />
+      <div className={styles.sideTable}><Image className={styles.furnitureImage} src="/gallery/hero/v5-side-table.webp" width={1536} height={1024} alt="" sizes="(max-width: 650px) 1px, (max-width: 1100px) 22vw, 18vw" /></div>
+      <div className={styles.mainTable}><Image className={styles.furnitureImage} src="/gallery/hero/v5-main-table.webp" width={1448} height={1086} alt="" sizes="(max-width: 650px) min(88vw, 390px), (max-width: 1100px) 47vw, min(51vw, 61vh)" loading="eager" fetchPriority="high" /></div>
+      <Image className={styles.cube} src="/gallery/hero/v5-cube.webp" width={1312} height={1199} alt="" sizes="(max-width: 650px) 158px, (max-width: 1100px) 20vw, min(20vw, 31vh)" loading="eager" />
     </div>
 
     <div
@@ -118,7 +142,8 @@ export default function StudioSeraaiAnimatedHero({artworks = [], heroArtworkId, 
       onBlur={() => setPaused(false)}
     >
       <div className={styles.artFrame} key={current.id} style={{'--art-ratio': artworkRatio} as CSSProperties}>
-        <Image src={current.src} alt="Featured artwork" width={current.width} height={current.height} sizes="(max-width: 650px) 86vw, (max-width: 1100px) 52vw, 42vw" className={styles.artImage} priority={active === 0} unoptimized onLoad={event => {
+        <Image src={current.src} alt="Featured artwork" width={current.width} height={current.height} sizes={HERO_ART_SIZES} className={styles.artImage} loading={active === 0 ? "eager" : "lazy"} fetchPriority={active === 0 ? "high" : "auto"} onLoad={event => {
+          setArtReady(true);
           const {naturalWidth, naturalHeight} = event.currentTarget;
           const ratio = naturalWidth / naturalHeight;
           if (Number.isFinite(ratio) && ratio > 0) setImageRatios(previous => previous[current.id] === ratio ? previous : {...previous, [current.id]: ratio});
