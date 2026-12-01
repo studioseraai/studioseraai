@@ -24,12 +24,12 @@ const archiveLayouts:Record<string,{cover:ArchivePhoto;artist:string;date:string
 function ExhibitionArchiveDetail({event,archive}:{event:GalleryEvent;archive:(typeof archiveLayouts)[string]}){
  return <section className={styles.archive}><div className={styles.inner}>
   <Link href="/events" className={styles.back}>← All Exhibitions</Link>
-  <header className={styles.header}>
+  <div className={styles.header} style={{display:"block",position:"static",height:"auto",background:"transparent",padding:0,border:0}}>
    <p className={styles.kicker}>{event.category} · {archive.date}</p>
    <h1>{event.title}</h1>
    <p className={styles.artist}>{archive.artist}</p>
    <p className={styles.venue}>{event.venue}</p>
-  </header>
+  </div>
   <figure className={styles.hero}><img src={archive.cover.src} alt={archive.cover.alt} fetchPriority="high"/></figure>
   <section className={styles.section} aria-labelledby="exhibition-story">
    <p className={styles.kicker}>01 / The Exhibition</p>
