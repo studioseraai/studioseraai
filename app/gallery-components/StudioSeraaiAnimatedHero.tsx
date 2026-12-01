@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import {useEffect, useMemo, useState} from 'react';
+import {useEffect, useMemo, useState, type CSSProperties} from 'react';
 import Link from 'next/link';
 import type {Artwork} from '../../lib/gallery/types';
 import type {WordPressHero} from '../../lib/gallery/wordpress';
@@ -70,9 +70,11 @@ export default function StudioSeraaiAnimatedHero({artworks = [], heroArtworkId, 
   }, [artworks, heroArtworkId, heroArtworkIds]);
 
   const [active, setActive] = useState(0);
+  const [imageRatios, setImageRatios] = useState<Record<string, number>>({});
   const [paused, setPaused] = useState(false);
   const [motionAllowed, setMotionAllowed] = useState(false);
   const current = slides[active % slides.length] || suppliedArtwork;
+  const artworkRatio = imageRatios[current.id] || current.width / current.height;
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -115,8 +117,12 @@ export default function StudioSeraaiAnimatedHero({artworks = [], heroArtworkId, 
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className={styles.artFrame} key={current.id}>
-        <Image src={current.src} alt="Featured artwork" width={current.width} height={current.height} sizes="(max-width: 650px) 86vw, (max-width: 1100px) 52vw, 42vw" className={styles.artImage} priority={active === 0} unoptimized />
+      <div className={styles.artFrame} key={current.id} style={{'--art-ratio': artworkRatio} as CSSProperties}>
+        <Image src={current.src} alt="Featured artwork" width={current.width} height={current.height} sizes="(max-width: 650px) 86vw, (max-width: 1100px) 52vw, 42vw" className={styles.artImage} priority={active === 0} unoptimized onLoad={event => {
+          const {naturalWidth, naturalHeight} = event.currentTarget;
+          const ratio = naturalWidth / naturalHeight;
+          if (Number.isFinite(ratio) && ratio > 0) setImageRatios(previous => previous[current.id] === ratio ? previous : {...previous, [current.id]: ratio});
+        }} />
       </div>
     </div>
 

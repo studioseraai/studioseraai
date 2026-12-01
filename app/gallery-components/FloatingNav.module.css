@@ -23,3 +23,20 @@
 
 /* Final section proportions: 80px desktop navigation, full-width surface. */
 @media(min-width:1001px){.shell{height:80px}.header{padding-inline:4%;gap:clamp(16px,2vw,35px)}.brandLogo{width:64px;height:64px}}
+
+/* Final visual polish: larger brand, distributed navigation and readable labels. */
+@media(min-width:1001px){
+ .header{grid-template-columns:112px minmax(0,1fr) auto;gap:clamp(16px,1.8vw,32px)}
+ .brand{max-width:none;padding-right:15px;min-height:60px}
+ .brandLogo{width:74px;height:74px}
+ .items{justify-content:space-evenly;gap:clamp(10px,1.3vw,24px)}
+ .header .navLink{font:600 clamp(13px,.95vw,16px)/1.3 var(--font-interface),Arial,sans-serif;letter-spacing:.055em}
+}
+@media(min-width:1001px) and (max-width:1250px){
+ .header{grid-template-columns:94px minmax(0,1fr) auto;gap:14px}
+ .brandLogo{width:70px;height:70px}
+ .items{gap:10px}
+ .header .navLink{font-size:12.5px;letter-spacing:.025em}
+}
+@media(max-width:1000px){.brandLogo{width:70px;height:70px}}
+@media(max-width:520px){.brandLogo{width:64px;height:64px}}

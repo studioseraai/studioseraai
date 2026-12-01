@@ -242,3 +242,20 @@
 @media(max-width:650px){.hero{--wall-share:78%;--table-clearance:42px}.room .roomImage{width:1100px}.mainTable{bottom:var(--table-clearance)}}
 @media(prefers-reduced-motion:reduce) and (min-width:651px){.mainTable{transform:none}}
 @media(prefers-reduced-motion:reduce) and (max-width:650px){.mainTable{transform:translateX(-50%)}}
+
+/* Frame follows the original artwork's measured aspect ratio; no forced 4:3 mat. */
+.artStage{align-items:center}
+.artFrame{--frame-edge:clamp(5px,.48vw,10px);--art-max-height:min(42svh,420px);display:block;flex:none;width:min(100%,calc(var(--art-ratio,2) * var(--art-max-height) + 2 * var(--frame-edge)));max-width:100%;aspect-ratio:auto;height:auto;padding:var(--frame-edge);box-sizing:border-box}
+.artFrame .artImage{display:block;width:100%;height:auto;max-height:var(--art-max-height);object-fit:contain;background:transparent}
+/* Keep the approved floor, table anchors, cube and wave untouched. */
+@media(min-width:1101px){
+ .copy{width:26%;max-width:540px}
+ .hero .title{font-size:clamp(51px,4.73vw,86px);line-height:1.01}
+ .hero .title em{font-style:italic;color:#8b5b33}
+ .description{font-size:clamp(15px,1vw,18px);line-height:1.65;margin:24px 0 26px}
+ .cta{min-width:192px;min-height:50px;justify-content:space-between;padding:13px 24px;font-size:14px}
+}
+@media(min-width:651px) and (max-width:1100px){
+ .artFrame{--art-max-height:min(34svh,300px)}
+ .cta{min-width:174px;justify-content:space-between}
+}
