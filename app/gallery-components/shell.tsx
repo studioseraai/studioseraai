@@ -2,16 +2,16 @@
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import {useEffect,useRef,useState} from 'react';
-import {Menu,Search,X,ArrowUpRight,AtSign} from 'lucide-react';
+import {Menu,Search,X,ArrowUpRight,AtSign,Image as ImageIcon,UsersRound,Layers3,BookOpen,CircleHelp,Info,Mail} from 'lucide-react';
 import nav from './FloatingNav.module.css';
 import footer from './GlassFooter.module.css';
 import WhatsAppConcierge from './WhatsAppConcierge';
 const links=[['Artworks','/collections'],['Artists','/artists'],['Exhibitions','/events'],['Journal','/journal'],['FAQs','/faq'],['Our Story','/about'],['Contact','/contact']];
-const primaryLinks=[{title:'ARTWORKS',href:'/collections'},{title:'ARTISTS',href:'/artists'},{title:'EXHIBITIONS',href:'/events'},{title:'JOURNAL',href:'/journal'},{title:'FAQS',href:'/faq'},{title:'ABOUT',href:'/about'},{title:'CONTACT US',href:'/contact'}];
+const primaryLinks=[{title:'ARTWORKS',href:'/collections',Icon:ImageIcon},{title:'ARTISTS',href:'/artists',Icon:UsersRound},{title:'EXHIBITIONS',href:'/events',Icon:Layers3},{title:'JOURNAL',href:'/journal',Icon:BookOpen},{title:'FAQS',href:'/faq',Icon:CircleHelp},{title:'ABOUT',href:'/about',Icon:Info},{title:'CONTACT US',href:'/contact',Icon:Mail}];
 export default function Shell({children}:{children:React.ReactNode}){const pathname=usePathname();const dialog=useRef<HTMLDialogElement>(null);const [mode,setMode]=useState('menu');const [scrolled,setScrolled]=useState(false);useEffect(()=>{const sync=()=>setScrolled(window.scrollY>24);sync();window.addEventListener('scroll',sync,{passive:true});return()=>window.removeEventListener('scroll',sync);},[]);return <div className="sg wa"><a className="sg-skip" href="#gallery-main">Skip to content</a><div className={nav.shell}><div className={nav.wave} aria-hidden="true"/><header className={nav.header} data-scrolled={scrolled}>
 <Link className={nav.brand} href="/" aria-label="Studio Seraai homepage"><img className={nav.brandLogo} src="/brand/studio-seraai-logo.png" alt="" aria-hidden="true"/></Link>
 <nav className={nav.items} aria-label="Main navigation">
- {primaryLinks.map(({title,href})=>{const active=pathname===href||pathname.startsWith(href+'/')||(href==='/collections'&&pathname.startsWith('/artworks/'));return <Link className={nav.navLink} key={href} href={href} aria-current={pathname===href?'page':undefined} data-active={active}><span>{title}</span></Link>})}
+ {primaryLinks.map(({title,href,Icon})=>{const active=pathname===href||pathname.startsWith(href+'/')||(href==='/collections'&&pathname.startsWith('/artworks/'));return <Link className={nav.navLink} key={href} href={href} aria-current={pathname===href?'page':undefined} data-active={active}><Icon className={nav.linkIcon} aria-hidden="true"/><span>{title}</span></Link>})}
 </nav>
 <div className={nav.actions}>
  <button type="button" className={nav.iconButton} aria-label="Search artworks" onClick={()=>{setMode('search');dialog.current?.showModal();}}><Search aria-hidden="true"/></button>

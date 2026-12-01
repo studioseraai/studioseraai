@@ -40,3 +40,9 @@
 }
 @media(max-width:1000px){.brandLogo{width:70px;height:70px}}
 @media(max-width:520px){.brandLogo{width:64px;height:64px}}
+
+/* Miniature semantic line icons; keep labels, active indicators and logo intact. */
+.header .navLink{gap:7px}
+.linkIcon{width:15px;height:15px;flex:none;stroke-width:1.65;color:currentColor}
+@media(min-width:1251px){.linkIcon{width:16px;height:16px}}
+@media(min-width:1001px) and (max-width:1250px){.header .navLink{gap:5px;font-size:12px;letter-spacing:.015em}.linkIcon{width:13px;height:13px}.items{gap:7px}.header{gap:10px;padding-inline:3%}}
