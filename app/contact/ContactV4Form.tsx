@@ -1,15 +1,23 @@
 'use client';
 import {useState} from 'react';
 import Link from 'next/link';
-import {Paperclip} from 'lucide-react';
+import {Paperclip, CheckCircle2} from 'lucide-react';
 import styles from './ContactV4.module.css';
 
+const confirmations:Record<string,{label:string;message:string;note?:string}>={
+  'General inquiry':{label:'Inquiry received',message:'The gallery will respond to your inquiry at the earliest opportunity.'},
+  'Private viewing':{label:'Viewing request received',message:'The gallery will contact you at the earliest opportunity to arrange your private viewing.',note:'Your appointment is confirmed only when the gallery contacts you.'},
+  'Artwork inquiry':{label:'Artwork inquiry received',message:'The gallery will respond with further information about your selected artwork at the earliest opportunity.'},
+  'Collaboration':{label:'Collaboration inquiry received',message:'The gallery will review your collaboration proposal and get back to you at the earliest opportunity.'},
+  'Artist portfolio':{label:'Portfolio submission received',message:'The gallery will review your artist portfolio and contact you if there is a suitable opportunity.'},
+  'Other':{label:'Message received',message:'The gallery will respond to your message at the earliest opportunity.'}
+};
 type Props={selectedArtwork?:string;viewing?:boolean;initialSubject?:string};
 export default function ContactV4Form({selectedArtwork,viewing=false,initialSubject}:Props){
-  const [subject,setSubject]=useState(initialSubject==='Artist portfolio'?'Artist portfolio':initialSubject==='Collaboration'?'Collaboration':viewing?'Private viewing':'General inquiry');
+  const [subject,setSubject]=useState(initialSubject==='Artist portfolio'?'Artist portfolio':initialSubject==='Collaboration'?'Collaboration':viewing?'Private viewing':selectedArtwork?'Artwork inquiry':'General inquiry');
   const [busy,setBusy]=useState(false);
   const [feedback,setFeedback]=useState('');
-  const [sent,setSent]=useState(false);
+  const [sent,setSent]=useState<string|null>(null);
   async function submit(e:React.FormEvent<HTMLFormElement>){
     e.preventDefault();
     if(busy)return;
@@ -58,24 +66,32 @@ export default function ContactV4Form({selectedArtwork,viewing=false,initialSubj
       if(!response.ok)throw new Error(json.error||'Unable to send inquiry');
       if(artistSubmission&&json.emailSent!==true)throw Error('The documents could not be delivered by email. Please try again or email studioseraai@gmail.com directly.');
       form.reset();
-      setSent(true);
-      setFeedback(artistSubmission?'Your artist submission has been emailed to Studio Seraai. The gallery will review it and contact you if appropriate.':'Your message has been received. Private viewings are confirmed personally by the gallery.');
+      setSent(subject);
+      setFeedback('');
     }catch(error){
       setFeedback(error instanceof Error?error.message:'Unable to send your message. Please try again.');
     }finally{setBusy(false);}
   }
-  if(sent)return <div className={styles.success} role="status">
-    <h2>Thank you for reaching out.</h2>
-    <p>{feedback}</p>
-    <button type="button" className={styles.send} onClick={()=>{setSent(false);setFeedback('');}}>Send another message →</button>
-  </div>;
+  if(sent){
+    const confirmation=confirmations[sent]||confirmations['General inquiry'];
+    return <div className={styles.success}>
+      <div role="status">
+        <CheckCircle2 className={styles.successIcon} aria-hidden="true"/>
+        <span className={styles.successLabel}>{confirmation.label}</span>
+        <h2>Thank you for contacting <em>Studio Seraai.</em></h2>
+        <p>{confirmation.message}</p>
+        {confirmation.note&&<p className={styles.successNote}>{confirmation.note}</p>}
+      </div>
+      <button type="button" className={styles.send} onClick={()=>{setSent(null);setFeedback('');}}>Send another message <span aria-hidden="true">→</span></button>
+    </div>;
+  }
   return <form className={styles.form} onSubmit={submit}>
     <label htmlFor="contact-name">YOUR NAME *</label>
     <input id="contact-name" name="name" type="text" autoComplete="name" minLength={2} maxLength={120} required/>
     <label htmlFor="contact-email">EMAIL ADDRESS *</label>
     <input id="contact-email" name="email" type="email" autoComplete="email" maxLength={254} required/>
     <label htmlFor="contact-subject">SUBJECT *</label>
-    <select id="contact-subject" name="subject" value={subject} onChange={e=>setSubject(e.target.value)} required>
+    <select id="contact-subject" name="subject" value={subject} onChange={e=>setSubject(e.target.value)} disabled={busy} required>
       <option value="General inquiry">General inquiry</option>
       <option value="Private viewing">Private viewing</option>
       <option value="Artwork inquiry">Artwork inquiry</option>
