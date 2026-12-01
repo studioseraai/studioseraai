@@ -9,15 +9,8 @@
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.3vw,24px);max-width:1600px;margin:0 auto}
 .card{position:relative;display:block;min-width:0;min-height:225px;aspect-ratio:2.15/1;overflow:hidden;border-radius:5px;color:#fff;text-decoration:none;background:#382b22;isolation:isolate;box-shadow:0 3px 14px #36251a15}
 .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,17,13,.84),rgba(23,17,13,.62) 42%,rgba(23,17,13,.10) 100%);z-index:1;pointer-events:none}
-.overlay{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(18px,2vw,33px);gap:10px}
-.date,.subtitle{font:600 clamp(10px,.75vw,12px)/1.45 var(--font-interface),Arial,sans-serif;letter-spacing:.1em}
-.card h3{font:400 clamp(26px,2.45vw,44px)/1.02 var(--font-display),Georgia,serif;letter-spacing:-.025em;margin:0;max-width:90%;text-wrap:balance}
-.card h3 em{font-weight:400;font-style:italic}
-.view{display:inline-flex;align-items:center;gap:9px;font:500 12px/1.4 var(--font-interface),Arial,sans-serif;border-bottom:1px solid #ffffff85;padding-bottom:3px;margin-top:3px}
-.view span{font-size:15px}
 .card:hover .cover{transform:scale(1.035)}
 .card:focus-visible,.all:focus-visible{outline:2px solid #563820;outline-offset:4px}
-@media(max-width:1000px){.card{aspect-ratio:1.55;min-height:230px}.overlay{padding:19px}.card h3{font-size:clamp(25px,3.2vw,37px)}}
-@media(max-width:680px){.section{padding:28px 6% 36px}.heading{gap:8px;flex-wrap:wrap;margin-bottom:18px;justify-content:space-between}.heading .rule{display:none}.kicker,.all{letter-spacing:.07em;font-size:11px}.all{gap:5px}.cards{grid-template-columns:1fr;gap:14px}.card{aspect-ratio:1.85;min-height:220px}.overlay{padding:24px}.card h3{font-size:clamp(30px,8vw,40px)}}
+@media(max-width:1000px){.card{aspect-ratio:1.55;min-height:230px}}
+@media(max-width:680px){.section{padding:28px 6% 36px}.heading{gap:8px;flex-wrap:wrap;margin-bottom:18px;justify-content:space-between}.heading .rule{display:none}.kicker,.all{letter-spacing:.07em;font-size:11px}.all{gap:5px}.cards{grid-template-columns:1fr;gap:14px}.card{aspect-ratio:1.85;min-height:220px}}
 @media(prefers-reduced-motion:reduce){.cover{transition:none}}
