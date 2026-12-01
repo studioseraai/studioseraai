@@ -1,69 +1,30 @@
-/* Homepage-only continuity. Existing individual section designs remain intact. */
-.flow{--seraai-ivory:#f0e2d4;--seraai-sand:#e4d0bd;--seraai-bronze:#b69a7e;overflow:hidden}
-.flow :global(#collections){margin-top:-1px!important;position:relative;z-index:2}
-.flow :global(#collections)::after{content:"";position:absolute;z-index:3;pointer-events:none;inset:auto 0 0;height:84px;background:linear-gradient(to bottom,transparent,#e6d6c7a1 62%,#e7d6c7);opacity:.54}
-.flow :global(#collections) + :global(.sg-service){position:relative;z-index:8}
-.flow :global(#collections) ~ :global(section[aria-label="Meet our artists"]){margin-top:-1px}
-.flow :global(section[aria-label="Meet our artists"])::before{content:"";position:absolute;left:0;right:0;top:0;height:90px;z-index:1;pointer-events:none;background:linear-gradient(180deg,#e7d6c7bd,transparent)}
-.flow :global(section[aria-label="Meet our artists"]) + :global(section[aria-labelledby="home-story-title"]){margin-top:-1px}
-.flow :global(section[aria-labelledby="home-story-title"])::after{content:"";position:absolute;left:0;right:0;bottom:0;height:80px;z-index:0;pointer-events:none;background:linear-gradient(0deg,#ead9c5a8,transparent)}
-.flow :global(.wa-exhibitions){margin-top:-1px;border-radius:0;background:linear-gradient(180deg,#e7d7c6 0%,#ead9c4 17%,#e9d7c0 100%);position:relative;z-index:4}
-.flow :global(.wa-exhibitions)::before{content:"";display:block;position:absolute;top:-33px;left:0;right:0;height:34px;pointer-events:none;background:#e7d7c6;clip-path:ellipse(76% 85% at 38% 100%)}
-.flow :global(.wa-viewing){margin-top:-2px;z-index:5}
-@media(max-width:800px){.flow :global(#collections)::after{height:48px}.flow :global(section[aria-label="Meet our artists"])::before{height:55px}.flow :global(section[aria-labelledby="home-story-title"])::after{height:45px}.flow :global(.wa-exhibitions)::before{top:-20px;height:21px}}
-@media(prefers-reduced-motion:reduce){.flow *{scroll-behavior:auto}}
-
-/* Light architectural continuity: no changes to page geometry or content blocks */
-.flow :global(#collections){margin-top:-28px!important}
-.flow :global(section[aria-label="Meet our artists"]){margin-top:-22px!important;z-index:3}
-.flow :global(section[aria-label="Meet our artists"])::before{height:110px;background:linear-gradient(180deg,#e4d0bde6,transparent 90%)}
-.flow :global(section[aria-labelledby="home-story-title"]){margin-top:-22px!important;z-index:4}
-.flow :global(section[aria-labelledby="home-story-title"])::after{height:95px;background:linear-gradient(0deg,#e9d7c0,transparent)}
-.flow :global(.wa-exhibitions){margin-top:-22px!important;z-index:5;padding-top:95px}
-.flow :global(.wa-viewing){margin-top:-24px!important;z-index:6}
+/* Homepage-only architectural curves. Keep content and interactive controls above the seams. */
+.flow{--seraai-ivory:#f0e2d4;--seraai-sand:#e4d0bd;--seraai-bronze:#b69a7e;--wave-height:clamp(22px,2.7vw,46px);overflow:hidden;background:#f0e1d4}
 .flow :global(.wa-scroll),.flow :global(.wa-concept){display:none!important}
-@media(max-width:800px){.flow :global(#collections){margin-top:-10px!important}.flow :global(section[aria-label="Meet our artists"]),.flow :global(section[aria-labelledby="home-story-title"]),.flow :global(.wa-exhibitions){margin-top:-10px!important}.flow :global(.wa-exhibitions){padding-top:75px}}
-
-/* Final homepage section labels: centered and bold, isolated to the events section. */
-.flow :global(.wa-exhibitions) :global(.wa-exhibition-heading) :global(.sg-kicker){position:absolute;top:45px;left:0;right:0;text-align:center;font:700 15px Arial,sans-serif;letter-spacing:.22em;color:#3a2a22;pointer-events:none}
-.flow :global(.wa-exhibitions) :global(.wa-exhibition-heading){padding-top:40px}
-@media(max-width:800px){.flow :global(.wa-exhibitions) :global(.wa-exhibition-heading) :global(.sg-kicker){top:29px;font-size:13px}}
-
-/* Seamless Collections → Artists handoff. Match both surfaces without a hard band. */
-.flow :global(#collections)::after{
-  height:160px;
-  bottom:0;
-  inset:auto 0 0;
-  opacity:1;
-  z-index:1;
-  background:linear-gradient(to bottom,rgba(244,233,223,0) 0%,rgba(244,233,223,.48) 49%,#f4e9df 100%);
+.flow :global(#collections){margin-top:0!important;position:relative;z-index:1;clip-path:none!important;border-top:0!important;background-color:#f1dfce}
+.flow :global(#collections) + :global(.sg-service){position:relative;z-index:8}
+.flow :global(#featured-artists){position:relative;background-color:#f7f2ec;border-top:0!important}
+.flow :global(#exhibitions){position:relative;background-color:#f7f2ec;margin-top:0;border-top:0!important}
+.flow :global(section[aria-labelledby="private-viewing-heading"]){position:relative;background-color:#eee2d9;margin-top:0;border-top:0!important}
+.flow :global(section[aria-label="Studio Seraai — a contemporary art gallery"])::after,
+.flow :global(#collections)::after,
+.flow :global(#featured-artists)::after,
+.flow :global(#exhibitions)::after,
+.flow :global(section[aria-labelledby="private-viewing-heading"])::after{
+ content:"";display:block;position:absolute;inset:auto 0 -1px;height:var(--wave-height);pointer-events:none;opacity:1;z-index:3;background-repeat:no-repeat;background-position:bottom center;background-size:100% 100%;
 }
-.flow :global(section[aria-label="Meet our artists"]){
-  margin-top:-1px!important;
-  z-index:3;
-}
-.flow :global(section[aria-label="Meet our artists"])::before{
-  display:none;
-}
-@media(max-width:800px){
-  .flow :global(#collections)::after{height:95px}
-  .flow :global(section[aria-label="Meet our artists"]){margin-top:-1px!important}
-}
-
-/* User-approved clean cut: straight divider between Collections and Artists. */
-.flow :global(#collections)::after{display:none!important}
-.flow :global(section[aria-label="Meet our artists"]){margin-top:0!important;border-top:1px solid #d6c0aa;z-index:3}
-@media(max-width:800px){.flow :global(section[aria-label="Meet our artists"]){margin-top:0!important}}
-
-/* V3 color micro-fix: blend image crop edges into the neighbouring section.
-   No layout, sizing, image scale or section content changes. */
-.flow{background:#f0e1d4}
-.flow :global(#collections){background-color:#f1dfce}
-.flow :global(#featured-artists){background-color:#f7f2ec;border-top-color:#e9e1d7}
-.flow :global(#exhibitions){background-color:#f7f2ec;margin-top:0}
+/* The floor transitions underneath the furniture layer (z-index 2), never over it. */
+.flow :global(section[aria-label="Studio Seraai — a contemporary art gallery"])::after{z-index:1;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2038%20C240%2065%20410%208%20720%2020%20S1180%2060%201440%2024%20L1440%2065%20H0%20Z%22%20fill%3D%22%23f1dfd0%22%2F%3E%3Cpath%20d%3D%22M0%2038%20C240%2065%20410%208%20720%2020%20S1180%2060%201440%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fffaf5%22%20stroke-width%3D%222%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E")}
+.flow :global(#collections)::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2025%20C255%202%20435%2060%20750%2044%20S1180%208%201440%2032%20L1440%2065%20H0%20Z%22%20fill%3D%22%23f7f2ec%22%2F%3E%3Cpath%20d%3D%22M0%2025%20C255%202%20435%2060%20750%2044%20S1180%208%201440%2032%22%20fill%3D%22none%22%20stroke%3D%22%23fffaf5%22%20stroke-width%3D%222%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E")}
+.flow :global(#featured-artists)::after{height:clamp(20px,2vw,32px);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2035%20C260%2062%20420%207%20710%2022%20S1150%2058%201440%2018%20L1440%2065%20H0%20Z%22%20fill%3D%22%23f7f2ec%22%2F%3E%3Cpath%20d%3D%22M0%2035%20C260%2062%20420%207%20710%2022%20S1150%2058%201440%2018%22%20fill%3D%22none%22%20stroke%3D%22%23ded2c6%22%20stroke-width%3D%222%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E")}
+.flow :global(#exhibitions)::after{height:clamp(20px,2.2vw,34px);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2018%20C290%202%20445%2055%20765%2040%20S1190%2010%201440%2030%20L1440%2065%20H0%20Z%22%20fill%3D%22%23f4e5d9%22%2F%3E%3Cpath%20d%3D%22M0%2018%20C290%202%20445%2055%20765%2040%20S1190%2010%201440%2030%22%20fill%3D%22none%22%20stroke%3D%22%23fffaf5%22%20stroke-width%3D%222%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E")}
+.flow :global(section[aria-labelledby="private-viewing-heading"])::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2038%20C240%2065%20410%208%20720%2020%20S1180%2060%201440%2024%20L1440%2065%20H0%20Z%22%20fill%3D%22%23eed9c8%22%2F%3E%3Cpath%20d%3D%22M0%2038%20C240%2065%20410%208%20720%2020%20S1180%2060%201440%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fffaf5%22%20stroke-width%3D%222%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E")}
+/* Match the incoming surface at the seam, then fade into the existing gradients. */
+.flow :global(#collections)::before,
+.flow :global(section[aria-labelledby="private-viewing-heading"])::before{content:"";position:absolute;inset:0 0 auto;height:var(--wave-height);pointer-events:none;z-index:1}
+.flow :global(#collections)::before{background:linear-gradient(#f1dfd0,transparent)}
+.flow :global(section[aria-labelledby="private-viewing-heading"])::before{background:linear-gradient(#f4e5d9,transparent)}
 .flow :global(#exhibitions)::before{display:none}
-.flow :global(#exhibitions)::after{display:none}
-.flow :global(section[aria-labelledby="private-viewing-heading"]){background-color:#eee2d9;margin-top:-1px}
-
-/* Keep the hero furniture fully visible: no collection overlap at the seam. */
-.flow :global(#collections){margin-top:0!important;z-index:1}
+.flow :global(section[aria-labelledby="private-viewing-heading"]) > :global([aria-hidden="true"]:last-child){display:none}
+@media(max-width:680px){.flow{--wave-height:20px}.flow :global(#featured-artists)::after,.flow :global(#exhibitions)::after{height:18px}}
+@media(prefers-reduced-motion:reduce){.flow *{scroll-behavior:auto}}
