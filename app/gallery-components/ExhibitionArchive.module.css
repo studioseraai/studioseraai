@@ -27,3 +27,10 @@
 
 /* Match the Private Viewing CTA's 88% desktop canvas and 1600px cap. */
 @media(min-width:1001px){.section{padding-inline:6%}.heading,.cards,.bottom{max-width:1600px}.section .cards .caption h3{font-size:clamp(22px,1.9vw,32px)!important}.section .cards .card[data-featured="true"] .caption h3{font-size:clamp(27px,2.5vw,43px)!important}}
+
+/* Uniform exhibition date captions with flexible rules at narrow widths. */
+.section .caption .year{display:flex;align-items:center;justify-content:center;gap:clamp(5px,.75vw,12px);width:100%;font-family:var(--font-interface,Arial),Arial,sans-serif!important;font-size:clamp(10px,.75vw,13px)!important;line-height:1.4;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#80532f;white-space:nowrap}
+.section .caption .year::before,.section .caption .year::after{width:clamp(8px,2.5vw,40px);flex:0 1 40px;min-width:0;height:1px;background:#ba956e}
+.section .card[data-featured="true"] .caption .year{font-size:clamp(11px,.9vw,15px)!important}
+@media(min-width:681px) and (max-width:1000px){.section .caption .year{letter-spacing:.06em;gap:5px}.section .caption .year::before,.section .caption .year::after{flex-basis:12px}}
+@media(max-width:680px){.section .caption .year,.section .card[data-featured="true"] .caption .year{font-size:12px!important;letter-spacing:.1em}}

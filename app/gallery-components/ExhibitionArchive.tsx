@@ -3,9 +3,9 @@ import Image from 'next/image';
 import s from './ExhibitionArchive.module.css';
 
 const shows=[
- {id:'safar',title:'Safar-e-Khayal',href:'/events/safar-e-khayal-2026',image:'/gallery/studio-seraai-event-safar-e-khayal.webp',position:'center 37%',featured:false},
- {id:'ode',title:'An Ode to the Masters',href:'/events/an-ode-to-the-masters-2026',image:'/gallery/an-ode-to-the-masters.webp',position:'center 48%',featured:true},
- {id:'naqvi',title:'Symphony of Hues',href:'/events/sm-naqvi-november-2026',image:'/gallery/symphony-of-hues-exhibition.png',position:'center 48%',featured:false}
+ {id:'safar',title:'Safar-e-Khayal',date:'September 2026',month:'2026-09',href:'/events/safar-e-khayal-2026',image:'/gallery/studio-seraai-event-safar-e-khayal.webp',position:'center 37%',featured:false},
+ {id:'ode',title:'An Ode to the Masters',date:'August 2026',month:'2026-08',href:'/events/an-ode-to-the-masters-2026',image:'/gallery/an-ode-to-the-masters.webp',position:'center 48%',featured:true},
+ {id:'naqvi',title:'Symphony of Hues',date:'November 2026',month:'2026-11',href:'/events/sm-naqvi-november-2026',image:'/gallery/symphony-of-hues-exhibition.png',position:'center 48%',featured:false}
 ];
 export default function ExhibitionArchive(){
  return <section className={s.section} id="exhibitions" aria-labelledby="exhibitions-archive-title">
@@ -19,7 +19,7 @@ export default function ExhibitionArchive(){
     </div>
     <div className={s.caption}>
      <h3>{show.title}</h3>
-     {show.featured?<span className={s.year}>2026</span>:<span className={s.smallRule} aria-hidden="true"/>}
+     <time className={s.year} dateTime={show.month}>{show.date}</time>
     </div>
    </Link>)}
   </div>
