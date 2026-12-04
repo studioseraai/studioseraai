@@ -68,7 +68,7 @@ export default function StudioSeraaiAnimatedHero({artworks = [], heroArtworkId, 
         width: 1200,
         height: 590,
       }));
-    return chosenSlides.length ? chosenSlides : [suppliedArtwork, ...verifiedCandidates];
+    return Array.isArray(heroArtworkIds) ? chosenSlides : chosenSlides.length ? chosenSlides : [suppliedArtwork, ...verifiedCandidates];
   }, [artworks, heroArtworkId, heroArtworkIds]);
 
   const [active, setActive] = useState(0);
@@ -132,7 +132,7 @@ export default function StudioSeraaiAnimatedHero({artworks = [], heroArtworkId, 
       <Image className={styles.cube} src="/gallery/hero/v5-cube.webp" width={1312} height={1199} alt="" sizes="(max-width: 650px) 158px, (max-width: 1100px) 20vw, min(20vw, 31vh)" loading="eager" />
     </div>
 
-    <div
+    {slides.length>0&&<div
       className={styles.artStage}
       role="region"
       aria-label="Featured artwork"
@@ -149,7 +149,7 @@ export default function StudioSeraaiAnimatedHero({artworks = [], heroArtworkId, 
           if (Number.isFinite(ratio) && ratio > 0) setImageRatios(previous => previous[current.id] === ratio ? previous : {...previous, [current.id]: ratio});
         }} />
       </div>
-    </div>
+    </div>}
 
     <div className={styles.copy}>
       <p className={styles.eyebrow}>A GALLERY WHERE WALLS BREATHE ART.</p>
