@@ -3,7 +3,7 @@ import {authorize} from './lib/platform/vercel';
 export function proxy(request:NextRequest){
  const path=request.nextUrl.pathname;
  if(process.env.NODE_ENV==='development'&&path==='/_next/webpack-hmr')return NextResponse.next();
- const publicPage=(path==='/'&&!request.nextUrl.searchParams.has('view'))||/^\/(collections|artworks|artists|events|about|contact|privacy|faq|journal|visualizer)(\/|$)/.test(path);
+ const publicPage=/^\/q\/[A-Za-z0-9_-]{21}[AQgw]$/.test(path)||(path==='/'&&!request.nextUrl.searchParams.has('view'))||/^\/(collections|artworks|artists|events|about|contact|privacy|faq|journal|visualizer)(\/|$)/.test(path);
  const publicAsset=/^\/(gallery|fonts|brand)\//.test(path)||/^\/(favicon(?:\.[^/]+)?|robots\.txt|sitemap\.xml|manifest\.webmanifest)$/.test(path);
  const publicApi=path.startsWith('/api/gallery/');
  if(publicPage||publicAsset||publicApi)return NextResponse.next();
