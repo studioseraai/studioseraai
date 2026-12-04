@@ -1,10 +1,14 @@
 import type {Metadata} from 'next';
+import {notFound} from 'next/navigation';
+import {getArticle} from '../../../lib/gallery/cms';
+import CmsArticleView from '../CmsArticleView';
+export const dynamic='force-dynamic';
 import Link from 'next/link';
 import Shell from '../../gallery-components/shell';
 import article from './deception-article.json';
 import s from './Deception.module.css';
 
-export const metadata:Metadata={
+const originalMetadata:Metadata={
  title:'The Art of Deception: Inside the Hidden World of Art Forgeries — Studio Seraai Journal',
  description:'A Studio Seraai Journal feature on art forgery, the Musée Terrus scandal, authentication science, provenance and collecting with confidence.',
  openGraph:{title:'The Art of Deception — Studio Seraai Journal',description:'Inside the Hidden World of Art Forgeries',images:['/gallery/journal-deception-hero.webp'],type:'article'}
@@ -24,14 +28,16 @@ const questions=[
  'Can relevant claims be independently verified?',
  'What written remedies are available if the attribution later proves incorrect?'
 ];
-export default function Page(){return <Shell><article className={s.page}>
+const originalBody=[article.subtitle,article.dek,...article.intro,...article.sections.flatMap(section=>['## '+section.heading,...section.paragraphs])].join('\n\n');
+export async function generateMetadata():Promise<Metadata>{const managed=await getArticle('the-art-of-deception');if(!managed)return {title:'Article not found — Studio Seraai'};return {...originalMetadata,title:managed.title+' — Studio Seraai Journal',description:managed.summary,openGraph:{title:managed.title,description:managed.summary,type:'article',...(managed.cover?{images:[managed.cover]}:{})}};}
+export default async function Page(){const managed=await getArticle('the-art-of-deception');if(!managed)notFound();if(managed.body!==originalBody)return <CmsArticleView article={managed}/>;return <Shell><article className={s.page}>
  <div className={s.hero}>
-  <img className={s.heroImage} src="/gallery/journal-deception-hero.webp" alt="Conservator using a magnifying lens to examine the surface of a painting" fetchPriority="high"/>
+  <img className={s.heroImage} src={managed.cover||"/gallery/journal-deception-hero.webp"} alt="Conservator using a magnifying lens to examine the surface of a painting" fetchPriority="high"/>
   <div className={s.heroShade}/>
   <div className={s.heroContent}>
    <Link className={s.backLink} href="/journal">← BACK TO JOURNAL</Link>
-   <p className={s.heroKicker}>STUDIO SERAAI JOURNAL <span aria-hidden="true">/</span> ART &amp; CULTURE</p>
-   <h1>{article.title}</h1>
+   <p className={s.heroKicker}>STUDIO SERAAI JOURNAL <span aria-hidden="true">/</span> {managed.category.toUpperCase()}</p>
+   <h1>{managed.title}</h1>
    <p className={s.heroSubtitle}>{article.subtitle}</p>
    <p className={s.heroMeta}>Editorial Feature <span>•</span> Art, authentication &amp; collecting</p>
   </div>
