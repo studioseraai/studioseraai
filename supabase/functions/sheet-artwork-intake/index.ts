@@ -14,7 +14,15 @@ Deno.serve(async req=>{
  try{
    const raw=await req.text();if(bytes(raw).length>25000)return json({error:'Payload too large'},413);
    const body=JSON.parse(raw);
-   if(body?.source!==source||!body?.row||typeof body.row!=='object'||Array.isArray(body.row))return json({error:'Invalid source or row'},400);
+   if(body?.source!==source)return json({error:'Invalid source'},400);
+   if(body.action==='test'){
+     const result=await fetch(url+'/rest/v1/seraai_records?select=id&kind=eq.artwork&limit=1',{method:'HEAD',headers:{apikey:key,Authorization:'Bearer '+key,Prefer:'count=exact'}});
+     const total=result.headers.get('content-range')?.split('/').pop();
+     if(!result.ok||!total||!/^\d+$/.test(total))return json({error:'Database connection check failed'},502);
+     return json({ok:true,status:'Connected',artworkCount:Number(total),writesEnabled:Deno.env.get('SERAAI_SHEET_WRITES_ENABLED')==='true'});
+   }
+   if(Deno.env.get('SERAAI_SHEET_WRITES_ENABLED')!=='true')return json({error:'Inventory writes are disabled'},503);
+   if(!body?.row||typeof body.row!=='object'||Array.isArray(body.row))return json({error:'Invalid row'},400);
    const row:Record<string,string>={};
    for(const k of allowed){
      const value=body.row[k];if(value!=null&&typeof value!=='string'&&typeof value!=='number')return json({error:'Invalid field'},400);
