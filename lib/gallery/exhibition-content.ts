@@ -1,7 +1,7 @@
 import 'server-only';
 import type {GalleryEvent} from './types';
 export type ExhibitionContent={photos:{key:string;url:string}[];cover:string|null;coverUrl:string|null;instagram:string[];youtube:string};
-const supported=new Set(['an-ode-to-the-masters-2026','safar-e-khayal-2026','sm-naqvi-november-2026']);
+const supported=new Set(['an-ode-to-the-masters-2026','safar-e-khayal-2026','sm-naqvi-november-2026','98884d7c-d0ae-4584-ab9c-218daeec40a4']);
 const origin=()=>new URL(process.env.SERAAI_BACKEND_URL||'https://igkabecikbcjsccndjol.supabase.co');
 const validKey=(id:string,key:string)=>supported.has(id)&&key.startsWith(id+'/')&&/^[a-f0-9-]{36}\.(webp|jpg|png)$/.test(key.slice(id.length+1));
 const stableUrl=(id:string,key:string)=>'/api/gallery/exhibition-image?event='+encodeURIComponent(id)+'&file='+encodeURIComponent(key.slice(id.length+1));
@@ -19,7 +19,7 @@ async function readContent(id:string,view:'full'|'cover'='full',fresh=false):Pro
 }
 export async function getExhibitionContent(id:string,view:'full'|'cover'='full'):Promise<ExhibitionContent|null>{
  try{
-  const content=await readContent(id,view);if(!content)return null;
+  const content=await readContent(id,view,id==='98884d7c-d0ae-4584-ab9c-218daeec40a4');if(!content)return null;
   return {...content,photos:content.photos.filter(p=>validKey(id,p.key)).map(p=>({key:p.key,url:stableUrl(id,p.key)})),coverUrl:content.cover&&validKey(id,content.cover)?stableUrl(id,content.cover):null};
  }catch{return null;}
 }

@@ -27,6 +27,11 @@ const covers:Record<string,{src:string;alt:string;date:string}>={
   src:'/gallery/studio-seraai-event-safar-e-khayal.webp',
   alt:'Original Safar-e-Khayal exhibition cover',
   date:'05 — 09 SEPTEMBER 2026'
+ },
+ '98884d7c-d0ae-4584-ab9c-218daeec40a4':{
+  src:'',
+  alt:'Life Unframed exhibition cover',
+  date:'21 — 27 DECEMBER 2026'
  }
 };
 
@@ -55,10 +60,10 @@ export default async function Page({searchParams}:{searchParams:Promise<{period?
      const src=cover?(coverOverrides.get(event.id)||cover.src):'';
      return <article key={event.id} className={styles.row} data-upcoming={upcoming}>
       <Link href={href} prefetch={false} className={styles.coverLink} aria-label={'View '+event.title}>
-       {cover?<Image src={src} alt={cover.alt} width={1200} height={800} sizes="(max-width:620px) 94vw, (max-width:960px) 34vw, min(32vw,510px)" unoptimized={!canOptimizeExhibitionImage(src)} className={styles.cover} loading={i===0?'eager':'lazy'} fetchPriority={i===0?'high':'auto'}/>:<div className={styles.futureCover} aria-hidden="true"><span>STUDIO SERAAI</span><strong>{upcoming?'THE NEXT CHAPTER':'EXHIBITION ARCHIVE'}</strong></div>}
+       {src?<Image src={src} alt={cover?.alt||event.title} width={1200} height={800} sizes="(max-width:620px) 94vw, (max-width:960px) 34vw, min(32vw,510px)" unoptimized={!canOptimizeExhibitionImage(src)} className={styles.cover} loading={i===0?'eager':'lazy'} fetchPriority={i===0?'high':'auto'}/>:<div className={styles.futureCover} aria-hidden="true"><span>STUDIO SERAAI</span><strong>{upcoming?'THE NEXT CHAPTER':'EXHIBITION ARCHIVE'}</strong></div>}
       </Link>
       <div className={styles.details}>
-       <p className={styles.type}>{upcoming?'UPCOMING EXHIBITION':'PAST EXHIBITION'}</p>
+       <p className={styles.type}>{event.category.toLowerCase()==='current exhibition'?'CURRENT EXHIBITION':upcoming?'UPCOMING EXHIBITION':'PAST EXHIBITION'}</p>
        <h2><Link href={href} prefetch={false}>{event.title}</Link></h2>
        <p className={styles.date}>{date}</p>
        {upcoming&&<span className={styles.soon}>COMING SOON</span>}

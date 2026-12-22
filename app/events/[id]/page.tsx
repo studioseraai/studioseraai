@@ -36,6 +36,12 @@ const archiveLayouts:Record<string,{cover:ArchivePhoto;artist:string;collectionA
   collectionArtist:'Irfan Ahmed',
   date:'05 — 09 September 2026',
   photos:[]
+ },
+ '98884d7c-d0ae-4584-ab9c-218daeec40a4':{
+  cover:{src:'',alt:'Life Unframed exhibition cover'},
+  artist:'Group Exhibition',
+  date:'21 — 27 December 2026',
+  photos:[]
  }
 };
 function ExhibitionArchiveDetail({event,archive,published,collectionArtist}:{event:GalleryEvent;archive:(typeof archiveLayouts)[string];published:ExhibitionContent|null;collectionArtist?:string}){
@@ -51,7 +57,7 @@ function ExhibitionArchiveDetail({event,archive,published,collectionArtist}:{eve
    <p className={styles.artist}>{archive.artist}</p>
    <p className={styles.venue}>{event.venue}</p>
   </div>
-  <figure className={styles.hero}><Image src={cover} alt={archive.cover.alt} fill sizes="(max-width:900px) 92vw, min(90vw,1680px)" unoptimized={!canOptimizeExhibitionImage(cover)} loading="eager" fetchPriority="high"/></figure>
+  {cover&&<figure className={styles.hero}><Image src={cover} alt={archive.cover.alt} fill sizes="(max-width:900px) 92vw, min(90vw,1680px)" unoptimized={!canOptimizeExhibitionImage(cover)} loading="eager" fetchPriority="high"/></figure>}
   <section className={styles.section} aria-labelledby="exhibition-story">
    <p className={styles.kicker}>01 / The Exhibition</p>
    <h2 id="exhibition-story">About the exhibition.</h2>
