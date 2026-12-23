@@ -84,3 +84,4 @@
  .page .noPhoto{min-height:0;padding:9px}
  .page .noPhoto strong{font-size:clamp(14px,4vw,20px)}
 }
+.searchSuggestions{max-width:1330px;margin:0 auto 22px;display:flex;flex-wrap:wrap;gap:12px;color:#765c47;font-size:13px}.searchSuggestions a{display:inline-block;padding:8px 12px;border:1px solid #d9c5ae;border-radius:6px;background:#fffaf4;color:#563820}

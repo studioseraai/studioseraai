@@ -3,6 +3,7 @@ import {useMemo,useState} from 'react';
 import Link from 'next/link';
 import {Search,Grid2X2,Rows3,ChevronDown,ArrowRight,X} from 'lucide-react';
 import {formatArtworkDimensions,type Artwork} from '../../lib/gallery/types';
+import {artworkMatches,exactKeyword,isBroadCollectionKeyword,keywordDestination,matchKeywords,searchPages,type SearchKeyword} from '../../lib/gallery/search';
 import styles from './LivingCollage.module.css';
 
 type FilterKey='medium'|'surface'|'style'|'theme'|'artist'|'status';
@@ -54,24 +55,26 @@ function mixedOrder(arts:Artwork[],seed:number){
  }
  return mixed;
 }
-export default function LivingCollage({artworks,initialQuery='',initialArtist='',shuffleSeed=0}:{artworks:Artwork[];initialQuery?:string;initialArtist?:string;shuffleSeed?:number}){
+export default function LivingCollage({artworks,initialQuery='',initialArtist='',shuffleSeed=0,keywords=[]}:{artworks:Artwork[];initialQuery?:string;initialArtist?:string;shuffleSeed?:number;keywords?:SearchKeyword[]}){
  const [imageRatios,setImageRatios]=useState<Record<number,number>>({});
  const [query,setQuery]=useState(initialQuery),[filters,setFilters]=useState<Record<FilterKey,string>>({medium:'',surface:'',style:'',theme:'',artist:initialArtist,status:''}),[size,setSize]=useState(''),[sort,setSort]=useState('random'),[limit,setLimit]=useState(24),[view,setView]=useState<'collage'|'grid'>('collage');
  const options=(key:FilterKey)=>[...new Set(artworks.map(a=>a[key]).filter(Boolean))].sort();
  const result=useMemo(()=>{
+ const exact=exactKeyword(query,keywords);
+ const matchingKeywords=exact?[exact]:[];
  const matched=artworks.filter(a=>{
-  const tokens=query.toLowerCase().match(/[a-z0-9]+/g)||[];
-  const searchable=[a.title,a.artist,a.medium,a.style,a.theme,a.surface,a.size,a.description,a.year,a.status].join(' ').toLowerCase();
-  if(!tokens.every(token=>searchable.includes(token)))return false;
+  if(!artworkMatches(a,query,matchingKeywords))return false;
   for(const k of Object.keys(filters) as FilterKey[]){if(filters[k]&&a[k]!==filters[k])return false;}
   return !size||sizeGroup(a)===size;
  });
  if(sort==='random')return mixedOrder(matched,shuffleSeed);
  return matched.sort((a,b)=>sort==='title'?a.title.localeCompare(b.title):sort==='artist'?a.artist.localeCompare(b.artist):sort==='newest'?b.id-a.id:Number(b.featured)-Number(a.featured));
- },[artworks,query,filters,size,sort,shuffleSeed]);
+ },[artworks,query,filters,size,sort,shuffleSeed,keywords]);
  const visible=useMemo(()=>view==='collage'&&sort!=='random'?arrange(result.slice(0,limit)):result.slice(0,limit).map((art,i)=>({art,shape:orientation(art),frame:slots[i%slots.length].frame})),[result,limit,view,sort]);
  const setFilter=(key:FilterKey,v:string)=>{setFilters(prev=>({...prev,[key]:v}));setLimit(24);};
  const reset=()=>{setQuery('');setFilters({medium:'',surface:'',style:'',theme:'',artist:'',status:''});setSize('');setLimit(24);};
+ const suggested=matchKeywords(query,keywords).filter(k=>k.target_page!=='/collections').slice(0,3);
+ const exact=exactKeyword(query,keywords);
  const active=Boolean(query||size||Object.values(filters).some(Boolean));
  return <div className={styles.page}>
   <div className={styles.heading}><h1 id="artworks-heading">Artworks</h1></div>
@@ -94,6 +97,8 @@ export default function LivingCollage({artworks,initialQuery='',initialArtist=''
    <label className={styles.sort}><span className={styles.sr}>Sort artworks</span><select value={sort} aria-label="Sort artworks" onChange={e=>{setSort(e.target.value);setLimit(24)}}><option value="random">Random</option><option value="featured">Featured</option><option value="newest">Newest</option><option value="title">Title A–Z</option><option value="artist">Artist A–Z</option></select></label>
    {active&&<button className={styles.clear} onClick={reset}>Clear filters <X size={13}/></button>}
   </div>
+  {suggested.length>0&&<div className={styles.searchSuggestions}>{suggested.map(k=><Link key={k.keyword} href={keywordDestination(k)}>{k.keyword} → {searchPages[k.target_page]}</Link>)}</div>}
+  {exact&&isBroadCollectionKeyword(query,keywords)&&<p className={styles.searchSuggestions}>Browse the collection for “{query}”. Contact the gallery for specific availability or advice.</p>}
   {visible.length?<div className={view==='collage'?styles.collage:styles.grid} aria-label="Artwork collection">
    {visible.map(({art,shape,frame},i)=>{
     const storedW=Number(art.width),storedH=Number(art.height);
