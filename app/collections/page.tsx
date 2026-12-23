@@ -2,7 +2,7 @@ import Shell from '../gallery-components/shell';
 import {ConnectionNotice} from '../gallery-components/views';
 import LivingCollage from '../gallery-components/LivingCollage';
 import {getGallery} from '../../lib/gallery/server';
-export const metadata={title:'Artworks — Studio Seraai',description:'Explore a curated collection of art in the Studio Seraai living collage.'};
+export const metadata={"title":"Buy Original Pakistani Art & Paintings – Studio Seraai","description":"Explore original Pakistani paintings, contemporary art, calligraphy and fine art at Studio Seraai in Karachi.","alternates":{"canonical":"/collections"}};
 export const dynamic='force-dynamic';
 export default async function Page({searchParams}:{searchParams:Promise<{q?:string;artist?:string}>}){
  const [data,q]=await Promise.all([getGallery(),searchParams]);
