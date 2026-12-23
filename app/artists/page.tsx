@@ -1,8 +1,9 @@
+import {pageMetadata} from '../../lib/gallery/seo';
 import Shell from '../gallery-components/shell';
 import {ConnectionNotice} from '../gallery-components/views';
 import {getGallery} from '../../lib/gallery/server';
 import ArtistExperience from './ArtistExperience';
-export const metadata={title:'Artists — Studio Seraai'};
+export const metadata=pageMetadata("/artists","Pakistani Artists & Their Artworks | Studio Seraai","Discover established and emerging Pakistani artists and explore their original artworks at Studio Seraai, an art gallery in Karachi.");
 export const dynamic='force-dynamic';
 export default async function Page(){
  const data=await getGallery();

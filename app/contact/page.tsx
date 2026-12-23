@@ -1,12 +1,15 @@
+import {GALLERY_SCHEMA} from '../../lib/gallery/seo';
+import JsonLd from '../gallery-components/JsonLd';
+import {pageMetadata} from '../../lib/gallery/seo';
 import Shell from '../gallery-components/shell';
 import {MapPin,Phone,Clock3,AtSign,ExternalLink,Navigation} from 'lucide-react';
 import ContactV4Form from './ContactV4Form';
 import s from './ContactV4.module.css';
 
-export const metadata={title:'Contact & Private Viewings — Studio Seraai'};
+export const metadata=pageMetadata("/contact","Visit Studio Seraai | Art Gallery in DHA Karachi","Contact Studio Seraai in DHA Phase 6, Karachi, to enquire about artworks, arrange a private viewing or find our address and opening hours.");
 export default async function Page({searchParams}:{searchParams:Promise<{artwork?:string;viewing?:string;subject?:string}>}){
   const q=await searchParams;
-  return <Shell>
+  return <Shell><JsonLd data={GALLERY_SCHEMA}/>
     <section className={s.hero} aria-labelledby="contact-title">
       <div className={s.grid}>
         <div className={s.left}>

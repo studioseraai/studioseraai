@@ -1,3 +1,6 @@
+import {faqSchema} from '../../lib/gallery/seo';
+import JsonLd from '../gallery-components/JsonLd';
+import {pageMetadata} from '../../lib/gallery/seo';
 import Link from 'next/link';
 import {getFaqs} from '../../lib/gallery/cms';
 export const dynamic='force-dynamic';
@@ -5,9 +8,9 @@ import Shell from '../gallery-components/shell';
 import {ArrowUpRight} from 'lucide-react';
 import styles from './FAQPage.module.css';
 
-export const metadata={title:'Frequently Asked Questions — Studio Seraai',description:'Answers about collecting, private viewings, art visualization, artist submissions, purchases and caring for original artworks at Studio Seraai.'};
+export const metadata=pageMetadata("/faq","Art Collecting FAQs | Studio Seraai Karachi","Find answers about original art, purchasing artworks, private viewings, art visualization, artist submissions and artwork care at Studio Seraai.");
 
-export default async function FAQPage(){const items=await getFaqs();const grouped=new Map<string,[string,string][]>();for(const item of items){const group=grouped.get(item.group)||[];group.push([item.question,item.answer]);grouped.set(item.group,group);}const groups=[...grouped].map(([title,items])=>({title,items}));return <Shell>
+export default async function FAQPage(){const items=await getFaqs();const grouped=new Map<string,[string,string][]>();for(const item of items){const group=grouped.get(item.group)||[];group.push([item.question,item.answer]);grouped.set(item.group,group);}const groups=[...grouped].map(([title,items])=>({title,items}));return <Shell>{items.length>0&&<JsonLd data={faqSchema(items)}/> }
  <section className={styles.hero} aria-labelledby="faq-title">
   <div className={styles.titleRow}><h1 id="faq-title">Questions, <em>answered.</em></h1></div>
  </section>

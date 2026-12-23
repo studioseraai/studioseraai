@@ -1,3 +1,5 @@
+import {eventMetadata,eventSchema} from '../../../lib/gallery/seo';
+import JsonLd from '../../gallery-components/JsonLd';
 import Link from 'next/link';
 import Image from 'next/image';
 import {notFound} from 'next/navigation';
@@ -81,6 +83,12 @@ function ExhibitionArchiveDetail({event,archive,published,collectionArtist}:{eve
   </section>}
  </div></section>;
 }
+export async function generateMetadata({params}:{params:Promise<{id:string}>}){
+ const {id}=await params;
+ const [liveEvents,published]=await Promise.all([getExhibitionEvents(),getExhibitionContent(id,'cover')]);
+ const e=exhibitionLineup(liveEvents??(await getGallery()).events).find(item=>item.id===id);
+ return e?eventMetadata(e,published?.coverUrl||archiveLayouts[id]?.cover.src):{title:'Exhibition not found — Studio Seraai',robots:{index:false,follow:false}};
+}
 export default async function Page({params}:{params:Promise<{id:string}>}){
  const {id}=await params;const [liveEvents,published]=await Promise.all([getExhibitionEvents(),getExhibitionContent(id)]);
  const fallback=liveEvents===null?await getGallery():null;
@@ -89,7 +97,7 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
  if(archive){
   // The collection route resolves the exact inventory spelling on arrival.
   const collectionArtist=archive.collectionArtist;
-  return <Shell><ExhibitionArchiveDetail event={e} archive={archive} published={published} collectionArtist={collectionArtist}/></Shell>;
+  return <Shell><JsonLd data={eventSchema(e,published?.coverUrl||archive.cover.src)}/><ExhibitionArchiveDetail event={e} archive={archive} published={published} collectionArtist={collectionArtist}/></Shell>;
  }
- return <Shell><Intro label={e.category} title={e.title}/><section className="sg-light"><div className="sg-prose"><p className="sg-kicker">{new Date(e.starts_at).toLocaleDateString('en-GB',{dateStyle:'full',timeZone:'Asia/Karachi'})} · PKT</p><h2>{e.venue}</h2><p style={{whiteSpace:'pre-line'}}>{e.description}</p>{exhibitionVideos[e.id]&&<div style={{margin:"24px 0"}}><a className="sg-button" href={exhibitionVideos[e.id]} target="_blank" rel="noopener noreferrer">WATCH EXHIBITION VIDEO ON YOUTUBE ↗</a></div>}{!exhibitionVideos[e.id]&&<Link className="sg-button" href="/contact">INQUIRE ABOUT THIS EVENT ↗</Link>}</div></section></Shell>;
+ return <Shell><JsonLd data={eventSchema(e,published?.coverUrl)}/><Intro label={e.category} title={e.title}/><section className="sg-light"><div className="sg-prose"><p className="sg-kicker">{new Date(e.starts_at).toLocaleDateString('en-GB',{dateStyle:'full',timeZone:'Asia/Karachi'})} · PKT</p><h2>{e.venue}</h2><p style={{whiteSpace:'pre-line'}}>{e.description}</p>{exhibitionVideos[e.id]&&<div style={{margin:"24px 0"}}><a className="sg-button" href={exhibitionVideos[e.id]} target="_blank" rel="noopener noreferrer">WATCH EXHIBITION VIDEO ON YOUTUBE ↗</a></div>}{!exhibitionVideos[e.id]&&<Link className="sg-button" href="/contact">INQUIRE ABOUT THIS EVENT ↗</Link>}</div></section></Shell>;
 }
