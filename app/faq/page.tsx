@@ -7,7 +7,7 @@ import styles from './FAQPage.module.css';
 
 export const metadata={"title":"Buying Original Art in Pakistan – Studio Seraai FAQ","description":"Answers about collecting original art, private viewings, purchases, artist submissions and artwork care.","alternates":{"canonical":"/faq"}};
 
-export default async function FAQPage(){const items=await getFaqs();const grouped=new Map<string,[string,string][]>();for(const item of items){const group=grouped.get(item.group)||[];group.push([item.question,item.answer]);grouped.set(item.group,group);}const groups=[...grouped].map(([title,items])=>({title,items}));return <Shell>
+export default async function FAQPage(){const items=await getFaqs();const grouped=new Map<string,[string,string][]>();for(const item of items){const group=grouped.get(item.group)||[];group.push([item.question,item.answer]);grouped.set(item.group,group);}const groups=[...grouped].map(([title,items])=>({title,items}));const schema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:items.map(item=>({'@type':'Question',name:item.question,acceptedAnswer:{'@type':'Answer',text:item.answer}}))};return <Shell><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
  <section className={styles.hero} aria-labelledby="faq-title">
   <div className={styles.titleRow}><h1 id="faq-title">Questions, <em>answered.</em></h1></div>
  </section>
