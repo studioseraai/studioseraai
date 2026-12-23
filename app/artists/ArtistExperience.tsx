@@ -1,4 +1,5 @@
 'use client';
+import {artistHref} from '../../lib/gallery/seo';
 import Link from 'next/link';
 import Image from 'next/image';
 import {useMemo, useState} from 'react';
@@ -27,7 +28,7 @@ export default function ArtistExperience({artists}:{artists:ArtistEntry[]}){
    {artists.length>0&&filteredArtists.length>0?<>
     <div className={s.artistGrid} role="list" aria-label="All artists">
        {filteredArtists.map((artist,index)=><Link
-        href={'/artists/'+encodeURIComponent(artist.name)}
+        href={artistHref(artist.name)}
         className={s.card}
         prefetch={false}
         data-finish={finishes[index%finishes.length]}

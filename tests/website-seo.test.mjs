@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {pageKeywords,pageSeo,artistNames,artistWorks,artistHref,visualArtworkSchema,exhibitionSchema,gallerySchema,collectionSchema,breadcrumb,articleSchema,safeJson,artworkText,pathFor} from '../lib/gallery/seo.ts';
+import {pageKeywords,pageSeo,artistNames,artistWorks,artistHref,artistSlug,resolveArtist,visualArtworkSchema,exhibitionSchema,gallerySchema,collectionSchema,breadcrumb,articleSchema,safeJson,artworkText,pathFor} from '../lib/gallery/seo.ts';
 import {topics,topicWorks,topicPath} from '../lib/gallery/topics.ts';
 const art={id:17,title:'Evening Light',artist:'Test Artist',medium:'Oil',surface:'Canvas',style:'Landscape',theme:'Nature',size:'20 x 24 inches',description:'A landscape',photos:[{id:'a4ea5b72-3df3-4aad-8f38-54d98b277755',category:'Front'}]};
 test('page metadata uses only the mapped keywords and deduplicates',()=>{
@@ -14,7 +14,11 @@ test('page metadata uses only the mapped keywords and deduplicates',()=>{
 test('canonical artist URLs preserve published spellings and exclude hidden directory names',()=>{
  assert.deepEqual(artistNames([art,{...art,artist:'Test Artist '},{...art,artist:'Zulfiqar Ali'}]),['Test Artist']);
  assert.equal(artistWorks([art,{...art,artist:'Test Artist '}],'Test Artist').length,2);
- assert.equal(artistHref('Test Artist'),'/artists/Test%20Artist');
+ assert.match(artistHref('Test Artist'),/^\/artists\/test-artist-[0-9a-f]{8}$/);
+ assert.equal(resolveArtist(['A. Q. Arif'],artistSlug('A. Q. Arif')),'A. Q. Arif');
+ assert.equal(resolveArtist(['A. Q. Arif'],'A.%20Q.%20Arif'),'A. Q. Arif');
+ assert.equal(resolveArtist(['A. Q. Arif'],'A.%2520Q.%2520Arif'),'A. Q. Arif');
+ assert.notEqual(artistSlug('A. Q. Arif'),artistSlug('A Q Arif'));
  assert.equal(artistHref('Zulfiqar Ali'),'/collections?artist=Zulfiqar%20Ali');
 });
 test('topic results use actual artwork metadata; no unrelated mediums',()=>{

@@ -6,7 +6,7 @@ The four core pages read the same public Supabase keyword table used by website 
 
 ## Step 03: content and internal discovery
 
-Six focused collection pages use the current published catalog: oil painting, acrylic, watercolour, abstract art, calligraphy and landscapes. Each includes a genuine metadata-matched artwork selection with individual artwork links. Empty topics are not listed in the sitemap. The existing collection still provides interactive search, artist filtering and the gallery's original design. Canonical artist pages now have crawlable individual links and a link back to the filtered catalog. No 180 thin keyword landing pages, claims about prices, or invented biographies were created.
+Six focused collection pages use the current published catalog: oil painting, acrylic, watercolour, abstract art, calligraphy and landscapes. Each includes a genuine metadata-matched artwork selection with individual artwork links. Empty topics are not listed in the sitemap. The existing collection still provides interactive search, artist filtering and the gallery's original design. Canonical artist pages use stable readable URL-safe slugs with a name fingerprint (legacy encoded names redirect) and have crawlable individual links and a link back to the filtered catalog. No 180 thin keyword landing pages, claims about prices, or invented biographies were created.
 
 ## Step 04: technical SEO
 

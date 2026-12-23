@@ -19,7 +19,25 @@ export const pageSeo={
  '/privacy':{title:'Privacy Policy | Studio Seraai',description:'Learn how Studio Seraai handles your website and WhatsApp inquiries and personal information.'}
 } as const;
 export const pageKeywords=(path:SearchPage,rows:SearchKeyword[])=>[...new Set(rows.filter(k=>k.target_page===path).map(k=>k.keyword.trim()).filter(Boolean))];
-export const pathFor=(type:'artists'|'artworks'|'events'|'journal',id:string|number)=>'/'+type+'/'+encodeURIComponent(String(id));
+// Vercel's dynamic routing can preserve percent-encoded spaces in names. Use
+// stable URL-safe artist identifiers, with a full-name fingerprint to distinguish
+// names whose punctuation or accents normalize to the same readable slug.
+export function artistSlug(name:string){
+ const exact=name.trim();
+ const readable=exact.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'artist';
+ let hash=2166136261;
+ for(const c of exact){hash=Math.imul(hash^c.codePointAt(0)!,16777619);}
+ return readable+'-'+(hash>>>0).toString(16).padStart(8,'0');
+}
+export const pathFor=(type:'artists'|'artworks'|'events'|'journal',id:string|number)=>'/'+type+'/'+(type==='artists'?artistSlug(String(id)):encodeURIComponent(String(id)));
+export function resolveArtist(names:string[],slug:string){
+ const canonical=names.find(name=>artistSlug(name)===slug);
+ if(canonical)return canonical;
+ // Keep legacy encoded-name links working, including an extra encoding layer.
+ let legacy=slug;
+ for(let i=0;i<3;i++){const matched=names.find(name=>name===legacy);if(matched)return matched;try{const decoded=decodeURIComponent(legacy);if(decoded===legacy)break;legacy=decoded;}catch{break;}}
+ return undefined;
+}
 export const artworkImage=(a:Artwork)=>a.photos?.[0]?.id?'/api/gallery/image/'+encodeURIComponent(a.photos[0].id):undefined;
 export const assetUrl=(path:string)=>new URL(path,SITE).href;
 // Match the existing directory rules, and keep names canonical without inventing identities.

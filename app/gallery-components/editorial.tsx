@@ -1,4 +1,5 @@
 'use client';
+import {artistHref} from '../../lib/gallery/seo';
 import {useState} from 'react';
 import Link from 'next/link';
 import type {Artwork} from '../../lib/gallery/types';
@@ -22,7 +23,7 @@ export function ArtistSpotlight({artworks}:{artworks:Artwork[]}) {
     <p className="sg-kicker">IN FOCUS</p><h3>{name}</h3>
     <p className="sg-artist-medium">{[...new Set(works.map(a=>a.medium).filter(Boolean))].slice(0,2).join(' · ')}</p>
     <div className="sg-rule"/><p>Look closer at {works.length===1?'a selected work':'a selection of '+works.length+' works'} by {name}. Discover the materials, dimensions, and details of each piece.</p>
-    <Link className="sg-button" href={'/artists/'+encodeURIComponent(name)}>VIEW ARTIST’S WORKS ↗</Link>
+    <Link className="sg-button" href={artistHref(name)}>VIEW ARTIST’S WORKS ↗</Link>
    </div>:<div className="sg-spotlight-story"><div className="sg-rule"/><h3>A practice. A perspective.<br/>A world of their own.</h3><p>Meet the artists through the works they create. Our artist selection will appear as works are published.</p><Link className="sg-button" href="/artists">EXPLORE THE ARTISTS ↗</Link></div>}
    {names.length>1&&<div className="sg-spotlight-controls"><button aria-label="Previous artist" onClick={()=>setIndex((index+names.length-1)%names.length)}>←</button><span aria-live="polite" aria-atomic="true">{String(index+1).padStart(2,'0')} <i>/</i> {String(names.length).padStart(2,'0')}<span className="sg-sr-only"> · {name}</span></span><button aria-label="Next artist" onClick={()=>setIndex((index+1)%names.length)}>→</button></div>}
   </div>
