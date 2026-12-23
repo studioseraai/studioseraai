@@ -5,6 +5,9 @@ import Shell from '../../gallery-components/shell';
 import {Intro} from '../../gallery-components/views';
 import {exhibitionLineup} from '../../gallery-components/exhibitionLineup';
 import {getGallery} from '../../../lib/gallery/server';
+import {seoMetadata,missingMetadata} from '../../../lib/gallery/seo-server';
+import {pathFor,excerpt,exhibitionSchema,breadcrumb} from '../../../lib/gallery/seo';
+import {JsonLd} from '../../gallery-components/SeoContent';
 import type {GalleryEvent} from '../../../lib/gallery/types';
 import styles from './ExhibitionArchive.module.css';
 import InstagramGallery from './InstagramGallery';
@@ -81,15 +84,16 @@ function ExhibitionArchiveDetail({event,archive,published,collectionArtist}:{eve
   </section>}
  </div></section>;
 }
+async function findEvent(id:string){const events=await getExhibitionEvents();const fallback=events===null?await getGallery():null;const e=exhibitionLineup(events??fallback?.events??[]).find(e=>e.id===id);if(!e&&fallback?.unavailable)throw Error('Gallery unavailable');return e;}
+export async function generateMetadata({params}:{params:Promise<{id:string}>}){const {id}=await params;const [event,published]=await Promise.all([findEvent(id),getExhibitionContent(id,'cover')]);if(!event)return missingMetadata('Exhibition not found');return seoMetadata(pathFor('events',id),event.title+' | Art Exhibition – Studio Seraai',excerpt(event.description||event.title+' at Studio Seraai, Karachi.'),{image:published?.coverUrl||archiveLayouts[id]?.cover.src||undefined});}
 export default async function Page({params}:{params:Promise<{id:string}>}){
- const {id}=await params;const [liveEvents,published]=await Promise.all([getExhibitionEvents(),getExhibitionContent(id)]);
- const fallback=liveEvents===null?await getGallery():null;
- const e=exhibitionLineup(liveEvents??fallback?.events??[]).find(e=>e.id===id);if(!e){if(fallback?.unavailable)throw Error('Gallery unavailable');notFound();}
+ const {id}=await params;const [e,published]=await Promise.all([findEvent(id),getExhibitionContent(id)]);if(!e)notFound();
  const archive=archiveLayouts[e.id];
+ const schema=<><JsonLd data={exhibitionSchema(e,published?.coverUrl||archive?.cover.src||undefined)}/><JsonLd data={breadcrumb([{name:'Exhibitions',path:'/events'},{name:e.title,path:pathFor('events',id)}])}/></>;
  if(archive){
   // The collection route resolves the exact inventory spelling on arrival.
   const collectionArtist=archive.collectionArtist;
-  return <Shell><ExhibitionArchiveDetail event={e} archive={archive} published={published} collectionArtist={collectionArtist}/></Shell>;
+  return <Shell>{schema}<ExhibitionArchiveDetail event={e} archive={archive} published={published} collectionArtist={collectionArtist}/></Shell>;
  }
- return <Shell><Intro label={e.category} title={e.title}/><section className="sg-light"><div className="sg-prose"><p className="sg-kicker">{new Date(e.starts_at).toLocaleDateString('en-GB',{dateStyle:'full',timeZone:'Asia/Karachi'})} · PKT</p><h2>{e.venue}</h2><p style={{whiteSpace:'pre-line'}}>{e.description}</p>{exhibitionVideos[e.id]&&<div style={{margin:"24px 0"}}><a className="sg-button" href={exhibitionVideos[e.id]} target="_blank" rel="noopener noreferrer">WATCH EXHIBITION VIDEO ON YOUTUBE ↗</a></div>}{!exhibitionVideos[e.id]&&<Link className="sg-button" href="/contact">INQUIRE ABOUT THIS EVENT ↗</Link>}</div></section></Shell>;
+ return <Shell>{schema}<Intro label={e.category} title={e.title}/><section className="sg-light"><div className="sg-prose"><p className="sg-kicker">{new Date(e.starts_at).toLocaleDateString('en-GB',{dateStyle:'full',timeZone:'Asia/Karachi'})} · PKT</p><h2>{e.venue}</h2><p style={{whiteSpace:'pre-line'}}>{e.description}</p>{exhibitionVideos[e.id]&&<div style={{margin:"24px 0"}}><a className="sg-button" href={exhibitionVideos[e.id]} target="_blank" rel="noopener noreferrer">WATCH EXHIBITION VIDEO ON YOUTUBE ↗</a></div>}{!exhibitionVideos[e.id]&&<Link className="sg-button" href="/contact">INQUIRE ABOUT THIS EVENT ↗</Link>}</div></section></Shell>;
 }

@@ -1,3 +1,4 @@
+import {artistHref} from '../../lib/gallery/seo';
 import Link from 'next/link';
 import {ArrowUpRight,Search} from 'lucide-react';
 import Shell from '../gallery-components/shell';
@@ -28,7 +29,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{q?:stri
   {normalized?<><p className="sg-search-query">Results for “{q}”</p>
    {keywordData.unavailable&&<p role="status">Keyword suggestions are temporarily unavailable. You can still search the public collection.</p>}
    {matches.length>0&&<div className="sg-search-section"><h2>{exact?'Recommended pages':'Related searches'}</h2><div className="sg-search-links">{matches.slice(0,8).map(k=><Link key={k.keyword} href={keywordDestination(k)}><span><strong>{k.keyword}</strong><small>{searchPages[k.target_page]}</small></span><ArrowUpRight size={18}/></Link>)}</div></div>}
-   {artists.length>0&&<div className="sg-search-section"><h2>Artists</h2><div className="sg-search-links">{artists.map(name=><Link key={name} href={'/collections?artist='+encodeURIComponent(name)}><span>{name}</span><ArrowUpRight size={18}/></Link>)}</div></div>}
+   {artists.length>0&&<div className="sg-search-section"><h2>Artists</h2><div className="sg-search-links">{artists.map(name=><Link key={name} href={artistHref(name)}><span>{name}</span><ArrowUpRight size={18}/></Link>)}</div></div>}
    {events.length>0&&<div className="sg-search-section"><h2>Exhibitions</h2><div className="sg-search-links">{events.map(e=><Link key={e.id} href={'/events/'+encodeURIComponent(e.id)}><span>{e.title}</span><ArrowUpRight size={18}/></Link>)}</div></div>}
    {artworkResults.length>0&&<div className="sg-search-section"><h2>Artworks ({artworkResults.length})</h2><div className="sg-search-artworks">{artworkResults.slice(0,12).map(a=><Link key={a.id} href={'/artworks/'+a.id}>{a.photos?.[0]?.id&&<img src={'/api/gallery/image/'+a.photos[0].id} alt="" loading="lazy"/>}<strong>{a.title}</strong><small>{a.artist} {a.medium?'· '+a.medium:''}</small></Link>)}</div><Link className="sg-button" href={'/collections?q='+encodeURIComponent(q)}>View all matching artworks</Link></div>}
    {!matches.length&&!artists.length&&!events.length&&!artworkResults.length&&<p>No matches found. Try an artist name, medium, style or exhibition title.</p>}

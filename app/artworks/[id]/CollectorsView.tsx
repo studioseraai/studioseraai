@@ -3,6 +3,7 @@ import {useRef,useState} from 'react';
 import Link from 'next/link';
 import {ArrowLeft,ArrowRight} from 'lucide-react';
 import {formatArtworkDimensions,type Artwork} from '../../../lib/gallery/types';
+import {artistHref} from '../../../lib/gallery/seo';
 import s from './CollectorsView.module.css';
 
 type Finish='wood'|'black'|'white'|'silver'|'gold';
@@ -35,7 +36,7 @@ export default function CollectorsView({art,related}:{art:Artwork;related:Artwor
    <div className={s.info}>
     <Link href="/collections" className={s.back}>← BACK TO COLLECTION</Link>
     <h1>{art.title}</h1>
-    {art.artist&&<Link className={s.artist} href={'/collections?artist='+encodeURIComponent(art.artist)}>{art.artist} <span aria-hidden="true">↗</span></Link>}
+    {art.artist&&<Link className={s.artist} href={artistHref(art.artist)}>{art.artist} <span aria-hidden="true">↗</span></Link>}
     <dl className={s.attributes}>{attributes.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
     {!art.photos?.length&&<p className={s.description}>A photograph of this artwork is being prepared. Contact the gallery to enquire about it.</p>}{art.description&&<p className={s.description}>{art.description}</p>}
     <div className={s.finishSection}><p className={s.kicker}>FRAME FINISH</p><div className={s.finishes} role="group" aria-label="Choose frame finish">

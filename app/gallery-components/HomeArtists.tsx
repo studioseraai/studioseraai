@@ -30,7 +30,7 @@ export default function HomeArtists({artworks,artistProfiles=[]}:{artworks:Artwo
           <Link className={s.cta} href="/artists">Explore Our Artists <span aria-hidden="true">→</span></Link>
         </div>
         {portraits.length>0&&<div className={s.portraits} data-count={portraits.length} aria-label="Featured artist portraits">
-          {portraits.map(p=><Link key={p.name} className={s.portrait} prefetch={false} href={'/collections?artist='+encodeURIComponent(names.get(normalize(p.name))||p.name)} aria-label={'Explore artworks by '+p.name}>
+          {portraits.map(p=><Link key={p.name} className={s.portrait} prefetch={false} href={'/artists/'+encodeURIComponent(names.get(normalize(p.name))||p.name)} aria-label={'Explore artworks by '+p.name}>
             <Image src={'/api/gallery/image/'+encodeURIComponent(p.photoId)} alt={p.name} fill sizes="(max-width: 680px) 29vw, (max-width: 1100px) min(29vw, 190px), min(12vw, 235px)" loading="lazy"/>
           </Link>)}
         </div>}

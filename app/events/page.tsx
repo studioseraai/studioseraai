@@ -4,9 +4,12 @@ import Shell from '../gallery-components/shell';
 import {exhibitionLineup} from '../gallery-components/exhibitionLineup';
 import {getGallery} from '../../lib/gallery/server';
 import {getExhibitionContent,getExhibitionEvents,canOptimizeExhibitionImage} from '../../lib/gallery/exhibition-content';
+import {keywordPageMetadata} from '../../lib/gallery/seo-server';
+import {collectionSchema,pathFor} from '../../lib/gallery/seo';
+import {Discovery,JsonLd} from '../gallery-components/SeoContent';
 import styles from './ExhibitionsEditorial.module.css';
 
-export const metadata={"title":"Art Exhibitions in Karachi – Studio Seraai","description":"Discover upcoming and past solo and group art exhibitions at Studio Seraai, DHA Karachi.","alternates":{"canonical":"/events"}};
+export const generateMetadata=()=>keywordPageMetadata('/events');
 export const revalidate=60;
 
 const covers:Record<string,{src:string;alt:string;date:string}>={
@@ -41,7 +44,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{period?
  const future=events.filter(e=>Date.parse(e.starts_at)>=now).sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at));
  const {period}=await searchParams;
  const ordered=period==='past'?past:[...past,...future];
- return <Shell>
+ return <Shell><JsonLd data={collectionSchema("Exhibitions","/events",ordered.map(e=>({name:e.title,path:pathFor("events",e.id)})))}/>
   <section className={styles.page} aria-labelledby="exhibition-page-heading">
    <div className={styles.waveLeft} aria-hidden="true"/>
    <div className={styles.waveRight} aria-hidden="true"/>

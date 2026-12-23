@@ -1,9 +1,10 @@
+import {staticPageMetadata} from '../../lib/gallery/seo-server';
 import Link from 'next/link';
 import {Boxes, Layers3, Heart, UsersRound, Check, ArrowUpRight} from 'lucide-react';
 import Shell from '../gallery-components/shell';
 import s from './OurStory.module.css';
 
-export const metadata={"title":"About Studio Seraai – Contemporary Art Gallery in Karachi","description":"Discover Studio Seraai, a Karachi art gallery connecting artists, collectors and original Pakistani art.","alternates":{"canonical":"/about"}};
+export const metadata=staticPageMetadata('/about');
 
 const principles=[
  {title:'Discover',copy:'Original art from Pakistan and beyond.',Icon:Boxes},

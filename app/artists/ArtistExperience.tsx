@@ -27,7 +27,7 @@ export default function ArtistExperience({artists}:{artists:ArtistEntry[]}){
    {artists.length>0&&filteredArtists.length>0?<>
     <div className={s.artistGrid} role="list" aria-label="All artists">
        {filteredArtists.map((artist,index)=><Link
-        href={'/collections?artist='+encodeURIComponent(artist.name)}
+        href={'/artists/'+encodeURIComponent(artist.name)}
         className={s.card}
         prefetch={false}
         data-finish={finishes[index%finishes.length]}

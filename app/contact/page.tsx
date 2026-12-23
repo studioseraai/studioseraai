@@ -1,9 +1,10 @@
+import {staticPageMetadata} from '../../lib/gallery/seo-server';
 import Shell from '../gallery-components/shell';
 import {MapPin,Phone,Clock3,AtSign,ExternalLink,Navigation} from 'lucide-react';
 import ContactV4Form from './ContactV4Form';
 import s from './ContactV4.module.css';
 
-export const metadata={"title":"Visit Studio Seraai – Art Gallery in DHA Karachi","description":"Visit Studio Seraai at Shahbaz Commercial, DHA Phase 6, Karachi, or arrange a private art viewing.","alternates":{"canonical":"/contact"}};
+export const metadata=staticPageMetadata('/contact');
 export default async function Page({searchParams}:{searchParams:Promise<{artwork?:string;viewing?:string;subject?:string}>}){
   const q=await searchParams;
   return <Shell>
