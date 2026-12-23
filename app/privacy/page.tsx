@@ -1,10 +1,8 @@
+import {pageMetadata} from '../../lib/gallery/seo';
 import Shell from '../gallery-components/shell';
 import { Intro } from '../gallery-components/views';
 
-export const metadata = {
-  title: 'Privacy — Studio Seraai',
-  description: 'How Studio Seraai handles website and WhatsApp inquiries.',
-};
+export const metadata=pageMetadata("/privacy","Privacy — Studio Seraai","How Studio Seraai handles website and WhatsApp inquiries.");
 
 export default function Page() {
   return (

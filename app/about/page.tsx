@@ -1,12 +1,10 @@
+import {pageMetadata} from '../../lib/gallery/seo';
 import Link from 'next/link';
 import {Boxes, Layers3, Heart, UsersRound, Check, ArrowUpRight} from 'lucide-react';
 import Shell from '../gallery-components/shell';
 import s from './OurStory.module.css';
 
-export const metadata={
- title:'About Us — Studio Seraai',
- description:'Discover the meaning of Seraai, our commitment to artists and collectors, and the story behind Studio Seraai in Karachi.'
-};
+export const metadata=pageMetadata("/about","About Studio Seraai | Karachi Art Gallery","Learn about Studio Seraai, an art gallery in DHA Phase 6, Karachi, devoted to original art, exhibitions and connecting artists with collectors.");
 
 const principles=[
  {title:'Discover',copy:'Original art from Pakistan and beyond.',Icon:Boxes},
@@ -31,6 +29,7 @@ export default function Page(){
     <span className={s.rule} aria-hidden="true"/>
     <p className={s.missionLabel}>OUR MISSION</p>
     <div className={s.missionCopy}>
+      <p>Studio Seraai is an art gallery in DHA Phase 6, Karachi, exhibiting original artworks and connecting collectors with established and emerging artists. <Link href="/collections">Explore the collection</Link> or <Link href="/contact?viewing=1#contact-form">arrange a private viewing</Link>.</p>
       <p>Our mission is to make fine art a shared experience rather than a closed privilege. We are redefining the relationship between the creator and the collector by stripping away the gatekeeping that separates them. Our gallery is a dynamic canvas where art is accessible, dialogue is encouraged and trust is foundational.</p>
       <p>We champion artists by giving their voices room to breathe, and we guide art lovers into becoming confident collectors, moving art out of isolated spaces and into our collective cultural life.</p>
     </div>

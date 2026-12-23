@@ -1,3 +1,4 @@
+import {pageMetadata} from '../../lib/gallery/seo';
 import Link from 'next/link';
 import Image from 'next/image';
 import Shell from '../gallery-components/shell';
@@ -6,10 +7,7 @@ import {getGallery} from '../../lib/gallery/server';
 import {getExhibitionContent,getExhibitionEvents,canOptimizeExhibitionImage} from '../../lib/gallery/exhibition-content';
 import styles from './ExhibitionsEditorial.module.css';
 
-export const metadata={
- title:'Exhibitions — Studio Seraai',
- description:'Discover past and upcoming exhibitions from Studio Seraai, Karachi.'
-};
+export const metadata=pageMetadata("/events","Art Exhibitions in Karachi | Studio Seraai","Explore Studio Seraai’s current and past solo and group art exhibitions in Karachi, including exhibition details and gallery archives.");
 export const revalidate=60;
 
 const covers:Record<string,{src:string;alt:string;date:string}>={
