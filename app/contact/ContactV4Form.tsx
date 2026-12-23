@@ -3,6 +3,7 @@ import {useState} from 'react';
 import Link from 'next/link';
 import {Paperclip, CheckCircle2} from 'lucide-react';
 import styles from './ContactV4.module.css';
+import {trackGalleryEvent} from '../../lib/gallery/analytics';
 
 const confirmations:Record<string,{label:string;message:string;note?:string}>={
   'General inquiry':{label:'Inquiry received',message:'The gallery will respond to your inquiry at the earliest opportunity.'},
@@ -65,6 +66,7 @@ export default function ContactV4Form({selectedArtwork,viewing=false,initialSubj
       const json=await response.json().catch(()=>({})) as {error?:string;emailSent?:boolean};
       if(!response.ok)throw new Error(json.error||'Unable to send inquiry');
       if(artistSubmission&&json.emailSent!==true)throw Error('The documents could not be delivered by email. Please try again or email studioseraai@gmail.com directly.');
+      trackGalleryEvent('generate_lead',subject);
       form.reset();
       setSent(subject);
       setFeedback('');

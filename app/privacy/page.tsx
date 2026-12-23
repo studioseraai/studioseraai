@@ -12,12 +12,30 @@ export default function Page() {
       <section className="sg-light">
         <div className="sg-prose">
           <p>
-            Last updated: 30 November 2026
+            Last updated: 23 December 2026
           </p>
 
           <p>
             This notice explains how Studio Seraai handles information when you
             contact the gallery through its website or WhatsApp.
+          </p>
+
+          <h2>Optional website analytics</h2>
+          <p>
+            With your permission, we use Google Analytics 4 to understand how visitors
+            discover and use our public gallery website. It measures page views,
+            artwork and exhibition interest, enquiry link clicks and successful
+            inquiry submissions. Google may use analytics cookies and device or
+            browser information to provide aggregated measurement and reporting.
+            We do not send inquiry details, names, email addresses, telephone numbers,
+            message content, or search text to analytics, and advertising personalization
+            is disabled for this website's tag.
+          </p>
+          <p>
+            Analytics is optional. You can decline or change your choice at any time
+            using Analytics preferences in the website footer. Declining analytics
+            does not affect browsing or submitting enquiries. Learn more about{' '}
+            <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from partner sites</a>.
           </p>
 
           <h2>Gallery inquiries</h2>
