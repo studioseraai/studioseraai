@@ -6,10 +6,7 @@ import {getGallery} from '../../lib/gallery/server';
 import {getExhibitionContent,getExhibitionEvents,canOptimizeExhibitionImage} from '../../lib/gallery/exhibition-content';
 import styles from './ExhibitionsEditorial.module.css';
 
-export const metadata={
- title:'Exhibitions — Studio Seraai',
- description:'Discover past and upcoming exhibitions from Studio Seraai, Karachi.'
-};
+export const metadata={"title":"Art Exhibitions in Karachi – Studio Seraai","description":"Discover upcoming and past solo and group art exhibitions at Studio Seraai, DHA Karachi.","alternates":{"canonical":"/events"}};
 export const revalidate=60;
 
 const covers:Record<string,{src:string;alt:string;date:string}>={
