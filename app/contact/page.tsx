@@ -25,7 +25,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{artwork
             </div>
             <div className={s.detail}>
               <Clock3 aria-hidden="true" className={s.detailIcon}/>
-              <div><strong>BUSINESS HOURS</strong><span>Monday – Saturday: 11 AM – 8 PM</span><span>Sunday: Closed</span></div>
+              <div><strong>BUSINESS HOURS</strong><span>Monday – Saturday: 11 AM – 8 PM</span><span>Sunday: Closed except special exhibitions</span></div>
             </div>
           </div>
           <div className={s.follow}>
@@ -46,7 +46,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{artwork
     </section>
     <section className={s.visit} aria-labelledby="visit-heading">
       <div className={s.visitHeader}>
-        <div><p className={s.visitKicker}>VISIT THE GALLERY</p><h2 id="visit-heading">Find Us in Karachi.</h2><p>Shahbaz Commercial, DHA Phase 6.</p></div>
+        <div><p className={s.visitKicker}>VISIT THE GALLERY</p><h2 id="visit-heading">Visit Our Art Gallery in DHA.</h2><p>Shahbaz Commercial, DHA Phase 6, Karachi.</p></div>
         <a className={s.directions} href="https://maps.app.goo.gl/ZFB4s8X9CwBd1M7G8" target="_blank" rel="noopener noreferrer"><Navigation size={17} aria-hidden="true"/> Open directions <ExternalLink size={14} aria-hidden="true"/></a>
       </div>
       <div className={s.mapFrame}>

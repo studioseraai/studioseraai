@@ -2,11 +2,11 @@
 
 ## Step 02: page-specific keyword mapping
 
-The four core pages read the same public Supabase keyword table used by website search. Only the exact assigned keywords are included on each page (45 homepage, 105 artworks, 15 artists, 15 exhibitions as of 23 December 2026). The metadata survives catalog failure independently and uses the existing five-minute keyword fetch cache. The keywords tag is maintained for Studio Seraai's organizational requirements, **not as a Google ranking mechanism**. Google ignores meta keywords. Titles, descriptions, canonical URLs and concise, useful visible content are the organic-search focus.
+The four core pages read the same public Supabase keyword table used by website search. Only the exact assigned keywords are included on each page (62 homepage, 118 artworks, 18 artists, 22 exhibitions as of 23 December 2026). The metadata survives catalog failure independently and uses the existing five-minute keyword fetch cache. The keywords tag is maintained for Studio Seraai's organizational requirements, **not as a Google ranking mechanism**. Google ignores meta keywords. Titles, descriptions, canonical URLs and concise, useful visible content are the organic-search focus.
 
 ## Step 03: content and internal discovery
 
-Six focused collection pages use the current published catalog: oil painting, acrylic, watercolour, abstract art, calligraphy and landscapes. Each includes a genuine metadata-matched artwork selection with individual artwork links. Empty topics are not listed in the sitemap. The existing collection still provides interactive search, artist filtering and the gallery's original design. Canonical artist pages use stable readable URL-safe slugs with a name fingerprint (legacy encoded names redirect) and have crawlable individual links and a link back to the filtered catalog. No 180 thin keyword landing pages, claims about prices, or invented biographies were created.
+Six focused collection pages use the current published catalog: oil painting, acrylic, watercolour, abstract art, calligraphy and landscapes. Each includes a genuine metadata-matched artwork selection with individual artwork links. Empty topics are not listed in the sitemap. The existing collection still provides interactive search, artist filtering and the gallery's original design. Canonical artist pages use stable readable URL-safe slugs with a name fingerprint (legacy encoded names redirect) and have crawlable individual links and a link back to the filtered catalog. No thin keyword landing pages, claims about prices, or invented biographies were created.
 
 ## Step 04: technical SEO
 
@@ -21,3 +21,7 @@ No special AI markup or llms.txt is required for Google AI answers; technical el
 ## Validation
 
 Run `pnpm test` and `pnpm run build` with VERCEL=1. Run `SEO_LIVE_TEST=1 node --experimental-strip-types --test tests/website-seo.test.mjs` to verify the live keyword dataset.
+
+## Local SEO expansion
+
+The 40 additional search phrases focus on Karachi, DHA Phase 6, commercial and contemporary galleries, art buying, Pakistani artists and local exhibitions. Search demand and difficulty are unverified; the added terms remain pending validation. The homepage, collection, about and contact pages use natural, location-specific copy and links. The gallery has regular Monday–Saturday hours and closes on Sundays except for special exhibitions.

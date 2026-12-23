@@ -29,7 +29,7 @@ export default function Page(){
     <span className={s.rule} aria-hidden="true"/>
     <p className={s.missionLabel}>OUR MISSION</p>
     <div className={s.missionCopy}>
-      <p>Our mission is to make fine art a shared experience rather than a closed privilege. We are redefining the relationship between the creator and the collector by stripping away the gatekeeping that separates them. Our gallery is a dynamic canvas where art is accessible, dialogue is encouraged and trust is foundational.</p>
+      <p>Studio Seraai is a contemporary commercial art gallery in DHA, Karachi. Our mission is to make fine art a shared experience rather than a closed privilege. We are redefining the relationship between the creator and the collector by stripping away the gatekeeping that separates them. Our gallery is a dynamic canvas where art is accessible, dialogue is encouraged and trust is foundational.</p>
       <p>We champion artists by giving their voices room to breathe, and we guide art lovers into becoming confident collectors, moving art out of isolated spaces and into our collective cultural life.</p>
     </div>
    </div>

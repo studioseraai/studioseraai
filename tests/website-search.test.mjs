@@ -47,7 +47,8 @@ test('adapter reads all pages and only selects public keyword fields',async()=>{
 });
 test('live Supabase keywords all match and resolve to configured internal pages',{skip:!process.env.SERAAI_SEARCH_PUBLIC_KEY},async()=>{
  const rows=await readSearchKeywords(process.env.SERAAI_SEARCH_URL,process.env.SERAAI_SEARCH_PUBLIC_KEY);
- assert.equal(rows.length,180);assert.equal(new Set(rows.map(k=>k.keyword)).size,180);
+ assert.ok(rows.length>=220);assert.equal(new Set(rows.map(k=>k.keyword.trim().toLowerCase())).size,rows.length);
  for(const k of rows){assert.equal(matchKeywords(k.keyword,rows)[0].keyword,k.keyword);assert.ok(keywordDestination(k).startsWith(k.target_page));}
- assert.deepEqual(rows.reduce((a,k)=>(a[k.target_page]=(a[k.target_page]||0)+1,a),{}),{'/':45,'/artists':15,'/collections':105,'/events':15});
+ const counts=rows.reduce((a,k)=>(a[k.target_page]=(a[k.target_page]||0)+1,a),{});
+ for(const [path,min] of Object.entries({'/':62,'/artists':18,'/collections':118,'/events':22}))assert.ok(counts[path]>=min);
 });

@@ -41,10 +41,14 @@ test('structured data contains verified publication facts, without fabricated pr
  assert.equal(collectionSchema('Artworks','/collections',[]).mainEntity,undefined);
  assert.ok(!safeJson({test:'</script>'}).includes('</script>'));
 });
-test('live production keyword feed has all 180 keywords assigned exactly once',{skip:!process.env.SEO_LIVE_TEST},async()=>{
+test('live production keyword feed includes the 220-keyword local SEO baseline without duplicates',{skip:!process.env.SEO_LIVE_TEST},async()=>{
  const res=await fetch('https://studioseraai.com/api/gallery/search-keywords');assert.ok(res.ok);
  const {keywords}=await res.json();
  const paths=['/','/artists','/collections','/events'];
- assert.deepEqual(paths.map(p=>pageKeywords(p,keywords).length),[45,15,105,15]);
- assert.equal(new Set(paths.flatMap(p=>pageKeywords(p,keywords))).size,180);
+ const baseline=[62,18,118,22];
+ for(const [i,path] of paths.entries())assert.ok(pageKeywords(path,keywords).length>=baseline[i]);
+ assert.equal(new Set(paths.flatMap(p=>pageKeywords(p,keywords)).map(k=>k.toLowerCase())).size,keywords.length);
+ for(const [phrase,path] of [['art gallery in karachi','/'],['contemporary art gallery in karachi','/'],['art gallery in dha','/'],['commercial and contemporary art galleries in karachi','/'],['buy original paintings in karachi','/collections'],['art exhibitions in karachi','/events']]){
+  assert.ok(keywords.some(k=>k.keyword.toLowerCase()===phrase&&k.target_page===path),phrase);
+ }
 });
