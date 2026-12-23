@@ -2,7 +2,7 @@ import Shell from '../gallery-components/shell';
 import {ConnectionNotice} from '../gallery-components/views';
 import {getGallery} from '../../lib/gallery/server';
 import ArtistExperience from './ArtistExperience';
-export const metadata={title:'Artists — Studio Seraai'};
+export const metadata={title:'Discover Pakistani Artists – Studio Seraai',description:'Explore established and emerging Pakistani artists and their original artworks at Studio Seraai, Karachi.',alternates:{canonical:'/artists'}};
 export const dynamic='force-dynamic';
 export default async function Page(){
  const data=await getGallery();
