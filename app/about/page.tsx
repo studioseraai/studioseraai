@@ -3,10 +3,7 @@ import {Boxes, Layers3, Heart, UsersRound, Check, ArrowUpRight} from 'lucide-rea
 import Shell from '../gallery-components/shell';
 import s from './OurStory.module.css';
 
-export const metadata={
- title:'About Us — Studio Seraai',
- description:'Discover the meaning of Seraai, our commitment to artists and collectors, and the story behind Studio Seraai in Karachi.'
-};
+export const metadata={"title":"About Studio Seraai – Contemporary Art Gallery in Karachi","description":"Discover Studio Seraai, a Karachi art gallery connecting artists, collectors and original Pakistani art.","alternates":{"canonical":"/about"}};
 
 const principles=[
  {title:'Discover',copy:'Original art from Pakistan and beyond.',Icon:Boxes},
