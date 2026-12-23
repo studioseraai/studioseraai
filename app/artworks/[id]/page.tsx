@@ -22,5 +22,6 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
  const art=data.artworks.find(a=>String(a.id)===id);
  if(!art)notFound();
  const related=data.artworks.filter(a=>a.id!==art.id&&a.photos?.length).sort((a,b)=>Number(b.artist===art.artist)-Number(a.artist===art.artist)).slice(0,12);
- return <Shell><CollectorsView art={art} related={related}/></Shell>;
+ const schema={'@context':'https://schema.org','@type':'VisualArtwork',name:art.title,creator:art.artist?{'@type':'Person',name:art.artist}:undefined,artMedium:art.medium||undefined,artworkSurface:art.surface||undefined,url:'https://studioseraai.com/artworks/'+encodeURIComponent(id),image:art.photos?.[0]?.id?'https://studioseraai.com/api/gallery/image/'+encodeURIComponent(art.photos[0].id):undefined};
+ return <Shell><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/><CollectorsView art={art} related={related}/></Shell>;
 }
