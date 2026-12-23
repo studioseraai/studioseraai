@@ -60,7 +60,9 @@ export default function LivingCollage({artworks,initialQuery='',initialArtist=''
  const options=(key:FilterKey)=>[...new Set(artworks.map(a=>a[key]).filter(Boolean))].sort();
  const result=useMemo(()=>{
  const matched=artworks.filter(a=>{
-  if(query&&!([a.title,a.artist,a.medium,a.style,a.theme,a.surface,a.size].join(' ').toLowerCase().includes(query.toLowerCase())))return false;
+  const tokens=query.toLowerCase().match(/[a-z0-9]+/g)||[];
+  const searchable=[a.title,a.artist,a.medium,a.style,a.theme,a.surface,a.size,a.description,a.year,a.status].join(' ').toLowerCase();
+  if(!tokens.every(token=>searchable.includes(token)))return false;
   for(const k of Object.keys(filters) as FilterKey[]){if(filters[k]&&a[k]!==filters[k])return false;}
   return !size||sizeGroup(a)===size;
  });
@@ -100,7 +102,7 @@ export default function LivingCollage({artworks,initialQuery='',initialArtist=''
     const ratio=imageRatios[art.id]||fallback;
     const measuredShape=ratio>1.15?'landscape':ratio<.87?'portrait':'square';
     return <Link href={'/artworks/'+art.id} className={styles.artItem} data-shape={measuredShape} data-frame={frame} key={art.id} style={{'--order':i} as React.CSSProperties}>
-    <div className={styles.frame} style={{aspectRatio:String(ratio)}}>{art.photos?.[0]?.id?<img src={'/api/gallery/image/'+art.photos[0].id} alt={art.title} loading={i<6?'eager':'lazy'} decoding="async" onLoad={e=>{const img=e.currentTarget;const r=img.naturalWidth/img.naturalHeight;if(Number.isFinite(r)&&r>0)setImageRatios(prev=>prev[art.id]===r?prev:{...prev,[art.id]:r});}}/>:<div className={styles.noPhoto} role="img" aria-label="Artwork photograph coming soon"><span>PHOTOGRAPH</span><strong>COMING SOON</strong></div>}</div>
+    <div className={styles.frame} style={{aspectRatio:String(ratio)}}>{art.photos?.[0]?.id?<img src={'/api/gallery/image/'+art.photos[0].id} alt={[art.title,art.artist&&'by '+art.artist,art.medium,art.surface].filter(Boolean).join(' – ')} loading={i<6?'eager':'lazy'} decoding="async" onLoad={e=>{const img=e.currentTarget;const r=img.naturalWidth/img.naturalHeight;if(Number.isFinite(r)&&r>0)setImageRatios(prev=>prev[art.id]===r?prev:{...prev,[art.id]:r});}}/>:<div className={styles.noPhoto} role="img" aria-label="Artwork photograph coming soon"><span>PHOTOGRAPH</span><strong>COMING SOON</strong></div>}</div>
     <span className={styles.artDetails}>
       <strong>{art.title}</strong>
       <small>{art.artist||'Studio Seraai collection'}</small>
