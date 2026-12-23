@@ -5,7 +5,7 @@ import Shell from '../gallery-components/shell';
 import {ArrowUpRight} from 'lucide-react';
 import styles from './FAQPage.module.css';
 
-export const metadata={title:'Frequently Asked Questions — Studio Seraai',description:'Answers about collecting, private viewings, art visualization, artist submissions, purchases and caring for original artworks at Studio Seraai.'};
+export const metadata={"title":"Buying Original Art in Pakistan – Studio Seraai FAQ","description":"Answers about collecting original art, private viewings, purchases, artist submissions and artwork care.","alternates":{"canonical":"/faq"}};
 
 export default async function FAQPage(){const items=await getFaqs();const grouped=new Map<string,[string,string][]>();for(const item of items){const group=grouped.get(item.group)||[];group.push([item.question,item.answer]);grouped.set(item.group,group);}const groups=[...grouped].map(([title,items])=>({title,items}));return <Shell>
  <section className={styles.hero} aria-labelledby="faq-title">
