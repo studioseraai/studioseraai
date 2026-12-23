@@ -9,7 +9,11 @@ export async function generateMetadata({params}:{params:Promise<{id:string}>}){
  const {id}=await params;
  const data=await getGallery();
  const art=data.artworks.find(a=>String(a.id)===id);
- return {title:(art?.title||'Artwork')+' — Studio Seraai',description:art?'Explore '+art.title+' by '+(art.artist||'Studio Seraai')+', including medium, surface, style, theme and dimensions.':'Discover exceptional art at Studio Seraai.'};
+ if(!art)return {title:'Artwork not found – Studio Seraai',robots:{index:false,follow:false}};
+ const title=[art.title,art.artist].filter(Boolean).join(' by ')+' – Studio Seraai';
+ const details=[art.medium,art.surface,art.style,art.size].filter(Boolean).join(', ');
+ const description=`Explore ${art.title}${art.artist?' by '+art.artist:''}${details?' ('+details+')':''} at Studio Seraai, Karachi.`;
+ return {title,description,alternates:{canonical:'/artworks/'+encodeURIComponent(id)},openGraph:{title,description,type:'website'}};
 }
 export default async function Page({params}:{params:Promise<{id:string}>}){
  const {id}=await params;
