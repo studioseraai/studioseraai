@@ -50,7 +50,7 @@ export function artworkMatches(a:Artwork,query:string,keywords:SearchKeyword[]){
  // Broad discovery/buying phrases link to the collection, rather than falsely
  // asserting that every artwork is affordable, rare, certified, or available.
  if(keyword.category==='Islamic calligraphy'){
-  const isCalligraphy=/calligraph|quranic|islamic/.test(hay);
+  const isCalligraphy=/cal{1,2}igraph|quranic|islamic/.test(hay);
   const specific=q.match(/\b(ayat ul kursi|bismillah|allah)\b/);
   return isCalligraphy&&(!specific||hay.includes(specific[0]));
  }

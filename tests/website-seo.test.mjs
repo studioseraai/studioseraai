@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pageKeywords,pageSeo,artistNames,artistWorks,artistHref,artistSlug,resolveArtist,visualArtworkSchema,exhibitionSchema,gallerySchema,collectionSchema,breadcrumb,articleSchema,safeJson,artworkText,pathFor} from '../lib/gallery/seo.ts';
-import {topics,topicWorks,topicPath} from '../lib/gallery/topics.ts';
+import {topics,topicMatches,topicWorks,topicPath} from '../lib/gallery/topics.ts';
 const art={id:17,title:'Evening Light',artist:'Test Artist',medium:'Oil',surface:'Canvas',style:'Landscape',theme:'Nature',size:'20 x 24 inches',description:'A landscape',photos:[{id:'a4ea5b72-3df3-4aad-8f38-54d98b277755',category:'Front'}]};
 test('page metadata uses only the mapped keywords and deduplicates',()=>{
  const rows=[{keyword:'Gallery Karachi',target_page:'/'},{keyword:'Gallery Karachi',target_page:'/'},{keyword:'Oil Paintings',target_page:'/collections'},{keyword:'Artists Karachi',target_page:'/artists'},{keyword:'Exhibition Karachi',target_page:'/events'}];
@@ -22,7 +22,7 @@ test('canonical artist URLs preserve published spellings and exclude hidden dire
  assert.equal(artistHref('Zulfiqar Ali'),'/collections?artist=Zulfiqar%20Ali');
 });
 test('topic results use actual artwork metadata; no unrelated mediums',()=>{
- assert.equal(topics.length,6);
+ assert.equal(topics.length,10);
  const oil=topics.find(t=>t.slug==='oil-paintings');
  const landscape=topics.find(t=>t.slug==='landscape-paintings');
  const calligraphy=topics.find(t=>t.slug==='calligraphy');
@@ -30,6 +30,12 @@ test('topic results use actual artwork metadata; no unrelated mediums',()=>{
  assert.deepEqual(topicWorks(oil,[art,{...art,medium:'Acrylic'}]),[art]);
  assert.deepEqual(topicWorks(landscape,[art]),[art]);
  assert.equal(topicWorks(calligraphy,[art]).length,0);
+ assert.equal(topicMatches(calligraphy,{...art,style:'Caligraphy',theme:''}),true);
+});
+test('collector-focused topic pages match recorded styles and themes without broad keyword matches',()=>{
+ const cases=[['miniature-paintings','Miniature Painting',''],['figurative-art','Realism','Female figure'],['portrait-paintings','Realism','Portrait'],['still-life-paintings','Realism','Still Life']];
+ for(const [slug,style,theme] of cases){const t=topics.find(t=>t.slug===slug);assert.ok(t);const match={...art,style,theme,title:'Untitled'};assert.equal(topicMatches(t,match),true);assert.equal(topicMatches(t,art),false);assert.deepEqual(topicWorks(t,[art,match]),[match]);}
+ assert.equal(new Set(topics.map(t=>topicPath(t))).size,topics.length);
 });
 test('structured data contains verified publication facts, without fabricated prices or ratings',()=>{
  const a=visualArtworkSchema(art);assert.equal(a['@type'],'VisualArtwork');assert.equal(a.url,'https://studioseraai.com/artworks/17');assert.equal(a.creator.name,'Test Artist');assert.ok(a.image.includes('/api/gallery/image/'));assert.equal(a.offers,undefined);

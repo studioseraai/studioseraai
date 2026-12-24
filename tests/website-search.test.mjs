@@ -29,6 +29,7 @@ test('catalog search preserves title and artist, expands relevant mediums and av
  assert.ok(artworkMatches(oil,'Oil paintings Pakistan',fixture));
  assert.ok(!artworkMatches(calligraphy,'Oil paintings Pakistan',fixture));
  assert.ok(artworkMatches(calligraphy,'Islamic calligraphy Pakistan',fixture));
+ assert.ok(artworkMatches({...calligraphy,title:'Untitled',style:'Caligraphy'},'Islamic calligraphy Pakistan',fixture));
  assert.ok(!artworkMatches(oil,'Islamic calligraphy Pakistan',fixture));
  assert.ok(artworkMatches(miniature,'Watercolour on Wasli',fixture));
  assert.ok(isBroadCollectionKeyword('Buy art in Karachi',fixture));
