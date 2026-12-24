@@ -34,3 +34,5 @@
 .section .card[data-featured="true"] .caption .year{font-size:clamp(11px,.9vw,15px)!important}
 @media(min-width:681px) and (max-width:1000px){.section .caption .year{letter-spacing:.06em;gap:5px}.section .caption .year::before,.section .caption .year::after{flex-basis:12px}}
 @media(max-width:680px){.section .caption .year,.section .card[data-featured="true"] .caption .year{font-size:12px!important;letter-spacing:.1em}}
+.status{font-family:var(--font-interface,Arial),Arial,sans-serif;font-size:11px;letter-spacing:.18em;font-weight:650;color:#80532f}
+.emptyCover{display:grid;place-content:center;height:100%;padding:1rem;text-align:center;color:#563820;font-family:var(--font-display,Georgia),Georgia,serif;font-size:clamp(20px,2.5vw,36px)}

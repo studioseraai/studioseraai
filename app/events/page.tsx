@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Shell from '../gallery-components/shell';
 import {exhibitionLineup} from '../gallery-components/exhibitionLineup';
+import {eventStatus,orderExhibitions} from '../../lib/gallery/event-status';
 import {getGallery} from '../../lib/gallery/server';
 import {getExhibitionContent,getExhibitionEvents,canOptimizeExhibitionImage} from '../../lib/gallery/exhibition-content';
 import {keywordPageMetadata} from '../../lib/gallery/seo-server';
@@ -40,10 +41,10 @@ export default async function Page({searchParams}:{searchParams:Promise<{period?
  const coverOverrides=new Map(liveCovers);
  const events=exhibitionLineup(liveEvents??(await getGallery()).events);
  const now=Date.now();
- const past=events.filter(e=>Date.parse(e.starts_at)<now).sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at));
- const future=events.filter(e=>Date.parse(e.starts_at)>=now).sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at));
+ const chronological=orderExhibitions(events,now);
+ const past=chronological.filter(e=>eventStatus(e,now)==='past');
  const {period}=await searchParams;
- const ordered=period==='past'?past:[...past,...future];
+ const ordered=period==='past'?past:chronological;
  return <Shell><JsonLd data={collectionSchema("Exhibitions","/events",ordered.map(e=>({name:e.title,path:pathFor("events",e.id)})))}/>
   <section className={styles.page} aria-labelledby="exhibition-page-heading">
    <div className={styles.waveLeft} aria-hidden="true"/>
@@ -53,7 +54,8 @@ export default async function Page({searchParams}:{searchParams:Promise<{period?
    </div>
    <div className={styles.list} id="exhibitions-list">
     {ordered.map((event,i)=>{
-     const upcoming=Date.parse(event.starts_at)>=now;
+     const status=eventStatus(event,now);
+     const upcoming=status==='upcoming';
      const cover=covers[event.id];
      const date=cover?.date||new Date(event.starts_at).toLocaleDateString('en-GB',{timeZone:'Asia/Karachi',day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
      const href='/events/'+encodeURIComponent(event.id);
@@ -63,7 +65,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{period?
        {src?<Image src={src} alt={cover?.alt||event.title} width={1200} height={800} sizes="(max-width:620px) 94vw, (max-width:960px) 34vw, min(32vw,510px)" unoptimized={!canOptimizeExhibitionImage(src)} className={styles.cover} loading={i===0?'eager':'lazy'} fetchPriority={i===0?'high':'auto'}/>:<div className={styles.futureCover} aria-hidden="true"><span>STUDIO SERAAI</span><strong>{upcoming?'THE NEXT CHAPTER':'EXHIBITION ARCHIVE'}</strong></div>}
       </Link>
       <div className={styles.details}>
-       <p className={styles.type}>{event.category.toLowerCase()==='current exhibition'?'CURRENT EXHIBITION':upcoming?'UPCOMING EXHIBITION':'PAST EXHIBITION'}</p>
+       <p className={styles.type}>{status==='current'?'CURRENT EXHIBITION':upcoming?'UPCOMING EXHIBITION':'PAST EXHIBITION'}</p>
        <h2><Link href={href} prefetch={false}>{event.title}</Link></h2>
        <p className={styles.date}>{date}</p>
        {upcoming&&<span className={styles.soon}>COMING SOON</span>}
