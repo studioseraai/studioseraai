@@ -25,6 +25,7 @@ export default function Shell({children}:{children:React.ReactNode}){const pathn
   <div className={footer.identity}>
    <Link href="/" className={footer.logo} aria-label="Studio Seraai home"><img className={footer.brandLogo} src="/brand/studio-seraai-logo.png" alt="" aria-hidden="true"/></Link>
    <p className={footer.tagline}>A Gallery Where Walls Breathe Art.</p>
+   <address className={footer.location}>1st Floor, 40-C, Lane 4, Shahbaz Commercial, DHA Phase 6, Karachi<br/><Link href="/contact">Visit the gallery</Link> · <a href="tel:+923001737224">+92 300 1737224</a></address>
   </div>
   <nav className={footer.links} aria-label="Footer navigation">{links.map(([label,url])=><Link key={url} href={url}>{label==='Our Story'?'About Us':label==='Contact'?'Contact Us':label}</Link>)}</nav>
  </div>

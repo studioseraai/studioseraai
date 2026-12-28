@@ -117,3 +117,5 @@
 /* Keep fixed contact control clear of legal links at tablet and phone widths. */
 @media(min-width:801px) and (max-width:1100px){.shell .glass{padding-bottom:85px}}
 @media(max-width:360px){.shell .social{display:grid;grid-template-columns:repeat(3,44px);gap:8px 12px;justify-content:center}.shell .links{gap:0 8px}.shell .links a{font-size:15px!important}}
+
+.shell .location{font:400 13px/1.65 var(--font-interface,Arial),Arial,sans-serif;font-style:normal;color:#67472f;margin:0;max-width:42ch}.shell .location a{color:inherit;text-decoration:underline;text-underline-offset:3px}.shell .location a:hover{color:#88501e}

@@ -87,5 +87,6 @@ export default function Page(){
    </div>
    <div className={s.founderAccent}><img src="/gallery/seraai-founder-sketch.webp" alt="Black-and-white painted portrait of Dr Nasser Janjua" loading="lazy"/></div>
   </section>
+  <section className="sg-discovery" aria-labelledby="press-title"><h2 id="press-title">Studio Seraai in the press</h2><p>Read independent coverage of our exhibitions in Karachi, and explore the gallery's own exhibition archive.</p><div className="sg-discovery-links"><a href="https://www.thenews.pk/print/1450857-sm-naqvi-s-solo-art-exhibition-symphony-of-hues-opens" target="_blank" rel="noopener noreferrer">The News International — Symphony of Hues ↗</a><a href="https://artnews.conteart.com/art_exhibitions/art-exhibition-safar-e-khayal-by-artist-irfan-ahmed/" target="_blank" rel="noopener noreferrer">ArtNews Magazine — Safar-e-Khayal ↗</a><Link href="/events">Explore our exhibition archive ↗</Link></div></section>
  </div></Shell>;
 }
