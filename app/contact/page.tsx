@@ -1,5 +1,7 @@
 import {staticPageMetadata} from '../../lib/gallery/seo-server';
 import Shell from '../gallery-components/shell';
+import Link from 'next/link';
+import {galleryFacts} from '../../lib/gallery/seo';
 import {MapPin,Phone,Clock3,AtSign,ExternalLink,Navigation} from 'lucide-react';
 import ContactV4Form from './ContactV4Form';
 import s from './ContactV4.module.css';
@@ -51,6 +53,10 @@ export default async function Page({searchParams}:{searchParams:Promise<{artwork
       </div>
       <div className={s.mapFrame}>
         <iframe title="Map showing Studio Seraai address at Shahbaz Commercial, DHA Phase 6, Karachi" src="https://www.google.com/maps?q=1st%20Floor%2C%2040-C%2C%20Lane%204%2C%20Shahbaz%20Commercial%2C%20DHA%20Phase%206%2C%20Karachi%2C%20Pakistan&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/>
+      </div>
+      <div className={s.visitGuide}>
+        <section aria-labelledby="visit-planning"><h3 id="visit-planning">Plan your gallery visit</h3><p>Visiting from Clifton, DHA or elsewhere in Karachi? We are on the first floor at 40-C, Lane 4, Shahbaz Commercial, DHA Phase 6. Contact us before travelling if you would like to see a particular painting, arrange a private viewing, or discuss artwork for your home or office.</p><div className={s.visitLinks}><Link href="/collections">Browse original artworks ↗</Link><Link href="/events">See art exhibitions ↗</Link><Link href="/contact?viewing=1#contact-form">Request a private viewing ↗</Link></div></section>
+        <section className={s.review} id="gallery-review" aria-labelledby="review-heading"><h3 id="review-heading">Visited Studio Seraai?</h3><p>We welcome honest feedback about your gallery experience. Your review helps other art lovers discover our gallery and plan their visit.</p><a className={s.directions} href={galleryFacts.review} target="_blank" rel="noopener noreferrer">Leave a Google review <ExternalLink size={14} aria-hidden="true"/></a></section>
       </div>
     </section>
   </Shell>;

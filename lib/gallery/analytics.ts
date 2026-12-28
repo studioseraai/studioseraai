@@ -10,7 +10,7 @@ const publicOrigin='https://studioseraai.com';
 const campaignSources=new Set(['google','bing','instagram','facebook','whatsapp','pinterest','youtube','tiktok','threads','x','twitter','email','newsletter','direct']);
 const campaignMedia=new Set(['organic','social','referral','email','cpc','ppc','paid_social','qr','print']);
 export type PageContext={page_location:string;page_title:string;page_referrer:string;page_type:string;content_id?:string;campaign_source?:string;campaign_medium?:string};
-export type GalleryEvent='whatsapp_click'|'phone_click'|'email_click'|'artwork_inquiry_click'|'private_viewing_click'|'directions_click'|'gallery_search'|'generate_lead';
+export type GalleryEvent='whatsapp_click'|'phone_click'|'email_click'|'artwork_inquiry_click'|'private_viewing_click'|'review_click'|'directions_click'|'gallery_search'|'generate_lead';
 const previousConsentKey='seraai-analytics-consent-v1';
 export const consentKey='seraai-analytics-consent-v2';
 export const analyticsId=(value:string|undefined)=>value&&/^G-[A-Z0-9]{8,15}$/.test(value)?value:undefined;
@@ -48,6 +48,7 @@ export function linkEvent(raw:string):GalleryEvent|undefined{
   const u=new URL(raw,publicOrigin);
   if(['https:','http:'].includes(u.protocol)){
    if(['wa.me','api.whatsapp.com','www.whatsapp.com','web.whatsapp.com','whatsapp.com'].includes(u.hostname))return 'whatsapp_click';
+   if(u.hostname==='search.google.com'&&u.pathname==='/local/writereview'&&u.searchParams.get('placeid')==='ChIJm8-qqqE9sz4RWk5QPzNPpRI')return 'review_click';
    if(u.hostname==='maps.app.goo.gl'||u.hostname==='maps.google.com'||(u.hostname==='www.google.com'&&u.pathname.startsWith('/maps')))return 'directions_click';
    if(hosts.has(u.hostname)&&u.pathname==='/search')return 'gallery_search';
    if(hosts.has(u.hostname)&&u.pathname==='/contact'){

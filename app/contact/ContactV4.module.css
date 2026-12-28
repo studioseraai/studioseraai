@@ -159,3 +159,11 @@
 .formWrap .success p.successNote{font-size:13px;color:#70533e;border-top:1px solid #e0cdbb;padding-top:12px;margin-top:-8px}
 .formWrap .success .send{min-height:48px;letter-spacing:.06em;text-transform:none}
 @media(max-width:760px){.formWrap .success{padding:24px 18px}.formWrap .success h2{font-size:clamp(30px,8vw,42px)!important}.formWrap .success p{font-size:14px}}
+
+/* Visitor information and optional, neutral review invitation. */
+.visitGuide{max-width:1500px;margin:36px auto 0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(26px,4vw,64px);align-items:start}
+.visitGuide h3{font:500 clamp(27px,2.7vw,39px)/1.15 var(--font-display),Georgia,serif;margin:0 0 12px;color:#39291f}
+.visitGuide p{font:400 15px/1.7 var(--font-interface),Arial,sans-serif;color:#513827;margin:0 0 16px;max-width:72ch}
+.visitLinks{display:flex;flex-wrap:wrap;gap:12px 18px}.visitLinks a{color:#694322;font:600 13px/1.4 var(--font-interface),Arial,sans-serif;text-decoration:underline;text-underline-offset:4px}
+.review{border-left:1px solid #cbb4a0;padding-left:clamp(18px,3vw,44px);scroll-margin-top:105px}
+@media(max-width:760px){.visitGuide{grid-template-columns:1fr;gap:28px}.review{border-left:0;border-top:1px solid #cbb4a0;padding:24px 0 0}.visitLinks{gap:10px 16px}}

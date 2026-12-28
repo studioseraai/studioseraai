@@ -98,3 +98,10 @@ test('collector enquiry link events do not include artwork, message or email det
  assert.equal(a.linkEvent('mailto:studioseraai@gmail.com?subject=private&body=private'),'email_click');
  assert.equal(a.linkEvent('mailto:private@example.com'),undefined);
 });
+
+test('Google review clicks use an event name without collecting review text',()=>{
+ assert.equal(a.linkEvent('https://search.google.com/local/writereview?placeid=ChIJm8-qqqE9sz4RWk5QPzNPpRI'),'review_click');
+ assert.equal(a.linkEvent('https://search.google.com/local/writereview?placeid=another-gallery'),undefined);
+ assert.equal(a.linkEvent('https://search.google.com.example.com/local/writereview?placeid=ChIJm8-qqqE9sz4RWk5QPzNPpRI'),undefined);
+ assert.equal(a.pageEvent(a.pageContext('https://studioseraai.com/journal/buying-original-art-in-karachi')),'view_article');
+});
