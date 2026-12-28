@@ -24,6 +24,13 @@ export default function CollectorsView({art,related}:{art:Artwork;related:Artwor
  const [zoom,setZoom]=useState<{x:number;y:number}|null>(null);
  const zoomMove=(e:React.PointerEvent<HTMLDivElement>)=>{if(e.pointerType==='touch')return;const rect=e.currentTarget.getBoundingClientRect();setZoom({x:clamp((e.clientX-rect.left)/rect.width*100),y:clamp((e.clientY-rect.top)/rect.height*100)});};
  const dimensions=formatArtworkDimensions(art);
+ const artworkPath='/artworks/'+art.id;
+ const artworkName=[art.title,art.artist&&'by '+art.artist].filter(Boolean).join(' ');
+ const inquiryText='Hello Studio Seraai, I would like to know the price and availability of '+artworkName+'.\nhttps://studioseraai.com'+artworkPath;
+ const rawPhone=(process.env.NEXT_PUBLIC_SERAAI_WHATSAPP_NUMBER||'').replace(/[^0-9]/g,'').replace(/^00/,'');
+ const phone=/^03\d{9}$/.test(rawPhone)?'92'+rawPhone.slice(1):rawPhone;
+ const whatsapp=/^[1-9]\d{9,14}$/.test(phone)?'https://wa.me/'+phone+'?text='+encodeURIComponent(inquiryText):'';
+ const email='mailto:studioseraai@gmail.com?subject='+encodeURIComponent('Artwork enquiry — '+artworkName)+'&body='+encodeURIComponent(inquiryText);
  const attributes=[['Price','Contact with the gallery'],['Medium',art.medium],['Surface',art.surface],['Theme',art.theme],['Style',art.style],['Dimensions',dimensions]].filter(([,value])=>Boolean(value));
  const move=(direction:number)=>{const list=rail.current;if(!list)return;const first=list.querySelector('a');const distance=first?(first.getBoundingClientRect().width+24):300;list.scrollBy({left:direction*distance,behavior:'smooth'});};
  return <div className={s.page}>
@@ -43,7 +50,11 @@ export default function CollectorsView({art,related}:{art:Artwork;related:Artwor
      {finishes.map(v=><button type="button" className={s.finishOption} key={v} aria-pressed={finish===v} onClick={()=>setFinish(v)}><span className={s.finishSwatch} data-finish={v}><i/></span><span>{v==='wood'?'Wood':v[0].toUpperCase()+v.slice(1)}</span></button>)}
     </div><p className={s.finishDisclaimer}>Frame finishes are illustrative previews.</p></div>
     <div className={s.actions}>
-      <Link href={'/contact?artwork='+art.id} className={s.inquire}>INQUIRE ABOUT THIS ARTWORK <span aria-hidden="true">→</span></Link>
+      {whatsapp&&<a href={whatsapp} className={s.inquire} target="_blank" rel="noopener noreferrer">ASK PRICE &amp; AVAILABILITY ON WHATSAPP <span aria-hidden="true">↗</span></a>}
+      <div style={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:8}}>
+       <Link href={'/contact?artwork='+art.id+'#contact-form'} className={whatsapp?s.visualize:s.inquire}>ENQUIRY FORM <span aria-hidden="true">→</span></Link>
+       <a href={email} className={s.visualize}>EMAIL GALLERY <span aria-hidden="true">↗</span></a>
+      </div>
       <div className={s.exclusiveExperience}>
        <p className={s.kicker}>EXCLUSIVE GALLERY EXPERIENCE</p>
        <h2>See Art in Your Space.</h2>

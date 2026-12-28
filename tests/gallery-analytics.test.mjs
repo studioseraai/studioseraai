@@ -90,3 +90,11 @@ test('Metricool requires current consent, deduplicates route views and stops fut
   window.location.href='https://studioseraai.com/';assert.equal(a.syncMetricoolPage(),false);assert.equal(hits.length,2);
  }finally{a.stopMetricool(true);delete globalThis.window;delete globalThis.document;delete globalThis.localStorage;}
 });
+
+test('collector enquiry link events do not include artwork, message or email details',()=>{
+ assert.equal(a.linkEvent('/contact?artwork=4237#contact-form'),'artwork_inquiry_click');
+ assert.equal(a.linkEvent('/contact?artwork=4237&viewing=1'),'private_viewing_click');
+ assert.equal(a.linkEvent('/contact?artwork=private'),undefined);
+ assert.equal(a.linkEvent('mailto:studioseraai@gmail.com?subject=private&body=private'),'email_click');
+ assert.equal(a.linkEvent('mailto:private@example.com'),undefined);
+});
