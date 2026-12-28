@@ -64,3 +64,29 @@ test('does not install a duplicate Google tag when another integration is presen
  globalThis.localStorage={getItem:()=> 'granted'};
  try{assert.equal(other.syncAnalyticsPage(),false);}finally{delete globalThis.window;delete globalThis.document;delete globalThis.localStorage;}
 });
+
+test('Metricool only measures clean public gallery URLs without sensitive referrers',()=>{
+ for(const url of ['https://studioseraai.com/?view=inventory','https://studioseraai.com/contact','https://studioseraai.com/search','https://studioseraai.com/search?q=private','https://studioseraai.com/artworks/4237?email=x','https://studioseraai.com/os','https://studioseraai.com/visualizer','https://studioseraai.vercel.app/','https://studioseraai.com/#private'])assert.equal(a.metricoolPage(url),null,url);
+ assert.equal(a.metricoolPage('https://studioseraai.com/artworks/4237','https://studioseraai.com/contact?email=secret'),null);
+ assert.equal(a.metricoolPage('https://studioseraai.com/artworks/4237','https://studioseraai.com/search'),null);
+ assert.equal(a.metricoolPage('https://studioseraai.com/artworks/4237','https://google.com/'),'https://studioseraai.com/artworks/4237');
+});
+test('Metricool requires current consent, deduplicates route views and stops future tracking after decline',()=>{
+ const saved=new Map([['seraai-analytics-consent-v1','granted']]),scripts=[],hits=[];
+ globalThis.localStorage={getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v)};
+ globalThis.window={location:{href:'https://studioseraai.com/'}};
+ globalThis.document={referrer:'',createElement:()=>({remove(){}}),head:{appendChild:s=>scripts.push(s)}};
+ try{
+  assert.equal(a.analyticsPreference(),null);
+  assert.equal(a.syncMetricoolPage(),false);assert.equal(scripts.length,0);
+  a.setAnalyticsPreference(true);
+  assert.equal(a.syncMetricoolPage(),true);assert.equal(scripts.length,1);
+  window.beTracker={t:options=>hits.push(options)};
+  scripts[0].onload();assert.equal(hits.length,1);
+  a.syncMetricoolPage();assert.equal(hits.length,1);
+  window.location.href='https://studioseraai.com/artworks/4237';a.syncMetricoolPage();assert.equal(hits.length,2);
+  window.location.href='https://studioseraai.com/contact?artwork=4237';assert.equal(a.syncMetricoolPage(),false);assert.equal(hits.length,2);
+  a.setAnalyticsPreference(false);a.stopMetricool(true);
+  window.location.href='https://studioseraai.com/';assert.equal(a.syncMetricoolPage(),false);assert.equal(hits.length,2);
+ }finally{a.stopMetricool(true);delete globalThis.window;delete globalThis.document;delete globalThis.localStorage;}
+});
