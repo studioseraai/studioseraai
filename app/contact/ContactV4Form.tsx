@@ -19,6 +19,8 @@ export default function ContactV4Form({selectedArtwork,viewing=false,initialSubj
   const [busy,setBusy]=useState(false);
   const [feedback,setFeedback]=useState('');
   const [sent,setSent]=useState<string|null>(null);
+  const [notificationConfirmed,setNotificationConfirmed]=useState(true);
+  const validArtwork=selectedArtwork&&/^\d+$/.test(selectedArtwork)?selectedArtwork:undefined;
   async function submit(e:React.FormEvent<HTMLFormElement>){
     e.preventDefault();
     if(busy)return;
@@ -66,6 +68,7 @@ export default function ContactV4Form({selectedArtwork,viewing=false,initialSubj
       const json=await response.json().catch(()=>({})) as {error?:string;emailSent?:boolean};
       if(!response.ok)throw new Error(json.error||'Unable to send inquiry');
       if(artistSubmission&&json.emailSent!==true)throw Error('The documents could not be delivered by email. Please try again or email studioseraai@gmail.com directly.');
+      setNotificationConfirmed(json.emailSent===true);
       trackGalleryEvent('generate_lead',subject);
       form.reset();
       setSent(subject);
@@ -83,6 +86,7 @@ export default function ContactV4Form({selectedArtwork,viewing=false,initialSubj
         <h2>Thank you for contacting <em>Studio Seraai.</em></h2>
         <p>{confirmation.message}</p>
         {confirmation.note&&<p className={styles.successNote}>{confirmation.note}</p>}
+        {!notificationConfirmed&&<p className={styles.successNote}>Your request was saved successfully. If you need a faster response, you can also <a href="https://wa.me/923001737224" target="_blank" rel="noopener noreferrer">contact our gallery on WhatsApp</a>. Please do not submit the same form again.</p>}
       </div>
       <button type="button" className={styles.send} onClick={()=>{setSent(null);setFeedback('');}}>Send another message <span aria-hidden="true">→</span></button>
     </div>;
@@ -102,8 +106,9 @@ export default function ContactV4Form({selectedArtwork,viewing=false,initialSubj
       <option value="Other">Other</option>
     </select>
     {subject==='Private viewing'&&<><label htmlFor="contact-date">PREFERRED VIEWING DATE (OPTIONAL)</label><input id="contact-date" name="preferred_date" type="date"/></>}
+    {validArtwork&&<p className={styles.note}>Selected artwork: <Link href={'/artworks/'+validArtwork}>View artwork (reference {validArtwork})</Link></p>}
     <label htmlFor="contact-message">YOUR MESSAGE *</label>
-    <textarea id="contact-message" name="message" rows={4} minLength={10} maxLength={4000} required/>
+    <textarea id="contact-message" name="message" rows={4} minLength={10} maxLength={4000} defaultValue={validArtwork&&subject==='Artwork inquiry'?'Hello, I would like to know the price and availability of this artwork.':''} required/>
     {subject==='Artist portfolio'&&<fieldset className={styles.attachments}>
       <legend><Paperclip size={16} aria-hidden="true"/> Résumé &amp; portfolio</legend>
       <label htmlFor="contact-resume">RÉSUMÉ / CV (PDF)</label>

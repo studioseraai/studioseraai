@@ -27,7 +27,8 @@ export async function POST(request:Request,{params}:{params:Promise<{path:string
     body:JSON.stringify({name:b.name,email:b.email,phone:b.phone,message:b.message,subject:subjects.includes(b.subject)?b.subject:undefined,preferred_date:b.preferred_date||'',artwork_id:b.artwork_id||'',consent:b.consent}),
     cache:'no-store',redirect:'error',signal:AbortSignal.timeout(25000)
    });
-   emailSent=result.ok;
+   const receipt=await result.json().catch(()=>null);
+   emailSent=result.ok&&typeof receipt==='object'&&receipt!==null&&'ok' in receipt&&receipt.ok===true;
    if(!emailSent)console.error('Website inquiry mail endpoint returned status',result.status);
   }catch{ /* Never discard or retry a saved inquiry on a mail transport error. */ }
   if(!emailSent)console.error('Website inquiry saved; Gmail notification unavailable');
