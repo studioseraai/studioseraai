@@ -51,3 +51,15 @@ test('modern URLs, private OS queries and API paths never enter legacy routing',
   assert.equal(resolve(path,query),null);
  }
 });
+
+test('retired WooCommerce pagination never reaches the private workspace gate',()=>{
+ assert.deepEqual(resolve('/shop/page/6/','filter_category=qaiser-iqbal,amina-rehman,abid-aslam'),{kind:'not-found'});
+ assert.deepEqual(resolve('/shop/page/14/','filter_category=dilawar-mirza,maqbool-ahmed,abrar-ahmed'),{kind:'not-found'});
+ assert.deepEqual(resolve('/index.php/shop/page/3/','filter_category=iqbal-hussain'),{kind:'not-found'});
+ assert.deepEqual(resolve('/shop/page/2/'),{kind:'not-found'});
+ assert.deepEqual(resolve('/shop/page/1/'),redirect('/collections'));
+ assert.deepEqual(resolve('/shop/page/1/','filter_category=iqbal-hussain'),{kind:'not-found'});
+ assert.deepEqual(resolve('/shop'),redirect('/collections'));
+ assert.equal(resolve('/collections','page=3&filter_category=iqbal-hussain'),null);
+ assert.equal(resolve('/os/shop/page/2/'),null);
+});

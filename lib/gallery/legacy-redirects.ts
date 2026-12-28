@@ -25,6 +25,14 @@ const redirect=(destination:string|undefined):LegacyResolution=>destination?{kin
 // authenticated workspace URLs, normal collection filters or API requests.
 export function resolveLegacyUrl(pathname:string,params:URLSearchParams):LegacyResolution{
  const path=pathname.replace(/\/+$/,'')||'/';
+ // Old WooCommerce pagination generated vast combinations of artist filters.
+ // No equivalent historical page ordering survives the migration. An obsolete
+ // filtered/paginated shop URL must not fall through to the private OS gate.
+ const shopPage=path.match(/^\/(?:index\.php\/)?shop\/page\/([0-9]+)$/);
+ if(shopPage){
+  if(shopPage[1]==='1'&&!params.has('filter_category'))return redirect('/collections');
+  return {kind:'not-found'};
+ }
  const page=pages.get(path);
  if(page)return redirect(page);
  if(path==='/product-category/the-artists')return redirect('/artists');
