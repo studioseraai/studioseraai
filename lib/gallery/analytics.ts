@@ -11,7 +11,8 @@ const campaignSources=new Set(['google','bing','instagram','facebook','whatsapp'
 const campaignMedia=new Set(['organic','social','referral','email','cpc','ppc','paid_social','qr','print']);
 export type PageContext={page_location:string;page_title:string;page_referrer:string;page_type:string;content_id?:string;campaign_source?:string;campaign_medium?:string};
 export type GalleryEvent='whatsapp_click'|'phone_click'|'directions_click'|'gallery_search'|'generate_lead';
-export const consentKey='seraai-analytics-consent-v1';
+const previousConsentKey='seraai-analytics-consent-v1';
+export const consentKey='seraai-analytics-consent-v2';
 export const analyticsId=(value:string|undefined)=>value&&/^G-[A-Z0-9]{8,15}$/.test(value)?value:undefined;
 function referenceOrigin(raw:string){
  try{const u=new URL(raw);return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password?u.origin+'/':'';}catch{return '';}
@@ -64,12 +65,12 @@ const deny={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied
 const grant={...deny,analytics_storage:'granted'};
 function current(){return typeof window==='undefined'?null:pageContext(window.location.href,document.referrer);}
 function tagWindow(){return window as unknown as TagWindow;}
-export function analyticsAvailable(){return !!measurement&&!!current();}
+export function analyticsAvailable(){return !!current();}
 export function readAnalyticsPreference():boolean|null{
- try{const v=localStorage.getItem(consentKey);return v==='granted'?true:v==='denied'?false:null;}catch{return null;}
+ try{const v=localStorage.getItem(consentKey);return v==='granted'?true:v==='denied'||localStorage.getItem(previousConsentKey)==='denied'?false:null;}catch{return null;}
 }
 let temporaryPreference:boolean|null=null;
-export function analyticsPreference(){try{const value=localStorage.getItem(consentKey);return value==='granted'?true:value==='denied'?false:temporaryPreference;}catch{return temporaryPreference;}}
+export function analyticsPreference(){try{const value=localStorage.getItem(consentKey);return value==='granted'?true:value==='denied'||localStorage.getItem(previousConsentKey)==='denied'?false:temporaryPreference;}catch{return temporaryPreference;}}
 export function setAnalyticsPreference(value:boolean){
  try{localStorage.setItem(consentKey,value?'granted':'denied');temporaryPreference=null;}catch{temporaryPreference=value;}
  if(!value)stopAnalytics(true);
@@ -134,3 +135,52 @@ export function trackGalleryEvent(event:GalleryEvent,subject?:string){
  const params={...page,content_id:page.content_id||'',page_referrer:previousPage===page.page_location?page.page_referrer:previousPage||page.page_referrer,...(event==='generate_lead'?{lead_type:leadType(subject||'')}: {})};
  try{tagWindow().gtag?.('event',event,params);}catch{/* Analytics must not interfere with inquiries or navigation. */}
 }
+
+ // Metricool records the actual page URL, unlike our sanitized GA4 events.
+ // Never invoke it for query strings, hashes, search, forms, or private routes.
+ const metricoolHash='c6435c23b3719037df12985ac0f3b946';
+ type MetricoolWindow=Window&{beTracker?:{t:(options:{hash:string})=>void}};
+ let metricoolScript:HTMLScriptElement|null=null,metricoolLastPage='';
+ export function metricoolPage(raw:string,referrer=''):string|null{
+  try{
+   const url=new URL(raw),page=pageContext(raw);
+   if(!page||url.search||url.hash||['contact','search','visualizer','privacy'].includes(page.page_type))return null;
+   if(referrer){
+    const ref=new URL(referrer);
+    if(ref.search||ref.hash||ref.username||ref.password)return null;
+    if(hosts.has(ref.hostname)){
+     const previous=pageContext(referrer);
+     if(!previous||['contact','search','visualizer'].includes(previous.page_type))return null;
+    }
+   }
+   return page.page_location;
+  }catch{return null;}
+ }
+ export function stopMetricool(revoke=false){
+  if(metricoolScript){metricoolScript.onload=null;metricoolScript.onerror=null;metricoolScript.remove();metricoolScript=null;}
+  if(revoke)metricoolLastPage='';
+ }
+ export function syncMetricoolPage(){
+  if(typeof window==='undefined')return false;
+  const page=()=>analyticsPreference()===true?metricoolPage(window.location.href,document.referrer):null;
+  const w=window as MetricoolWindow;
+  const send=()=>{
+   const target=page();
+   if(!target||target===metricoolLastPage||!w.beTracker?.t)return false;
+   try{w.beTracker.t({hash:metricoolHash});metricoolLastPage=target;return true;}catch{return false;}
+  };
+  if(!page()){stopMetricool(true);return false;}
+  if(w.beTracker?.t)return send();
+  if(metricoolScript)return false;
+  try{
+   const script=document.createElement('script');
+   metricoolScript=script;
+   script.async=true;
+   script.src='https://tracker.metricool.com/resources/be.js';
+   script.referrerPolicy='origin';
+   script.onload=()=>{stopMetricool();send();};
+   script.onerror=()=>stopMetricool();
+   document.head.appendChild(script);
+   return true;
+  }catch{stopMetricool();return false;}
+ }

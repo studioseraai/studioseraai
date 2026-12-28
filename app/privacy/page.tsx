@@ -12,7 +12,7 @@ export default function Page() {
       <section className="sg-light">
         <div className="sg-prose">
           <p>
-            Last updated: 23 December 2026
+            Last updated: 28 December 2026
           </p>
 
           <p>
@@ -30,6 +30,10 @@ export default function Page() {
             We do not send inquiry details, names, email addresses, telephone numbers,
             message content, or search text to analytics, and advertising personalization
             is disabled for this website's tag.
+          </p>
+          <p>
+            With your permission, we also use Metricool's cookieless website visitor tracker on selected public gallery pages. It measures page visits and country using the visitor's IP address during the connection. Metricool states it does not retain the IP address or store visitor cookies. We do not activate this tracker on search, contact, private workspace or query-string pages. Learn more about{' '}
+            <a href="https://help.metricool.com/use-of-cookies-in-metricool-v5dg7" target="_blank" rel="noopener noreferrer">Metricool's visitor measurement</a>.
           </p>
           <p>
             Analytics is optional. You can decline or change your choice at any time
